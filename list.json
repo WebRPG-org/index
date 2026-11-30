@@ -6938,9 +6938,9 @@
     "processedHeadSha": "1ecf94ab646bd6a3085e1a951b7f574036415b09",
     "meta": {
       "gameSlug": "bloodmoney",
-      "nsfw": true,
+      "nsfw": false,
       "playable": true,
-      "reviewedAt": "2026-11-26",
+      "reviewedAt": "2026-11-30",
       "reviewedSourceHeadSha": "d266986bfa3c811bbcf432805ea2208bdb54305a"
     }
   },
@@ -15729,9 +15729,9 @@
     "processedHeadSha": "b86b91d2e116e31755eafc5b7b45c2539665b082",
     "meta": {
       "gameSlug": "human-expenditure-program",
-      "nsfw": true,
+      "nsfw": false,
       "playable": true,
-      "reviewedAt": "2026-11-26",
+      "reviewedAt": "2026-11-30",
       "reviewedSourceHeadSha": "f43074dde921605f1747d79d8c40c35a374288c8"
     }
   },

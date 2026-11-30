@@ -50315,15 +50315,15 @@
       }
     },
     "bloodmoney": {
-      "assessedAt": "2026-11-26",
-      "assessmentNote": "itch.io original by SHROOMYCHRIST, released 2025-08-03, RPG Maker MV psychological horror clicker: earn $25,000 for surgery by clicking Harvey Harvington, buying ever crueler tools; 3 endings, about 20-30 min. NamuWiki documents it; thehouse2 lists 9.4 from 26,000+ votes; many web mirrors and guides. Rating 8: strong concept and very positive reception, but a short single-mechanic clicker; popularity 8: viral 2025 indie hit, not mainstream breakout.",
+      "assessedAt": "2026-11-30",
+      "assessmentNote": "itch.io original by SHROOMYCHRIST, released 2025-08-03, RPG Maker MV psychological horror clicker: earn $25,000 for surgery by clicking Harvey Harvington, buying ever crueler tools; 3 endings, about 20-30 min. NamuWiki documents it; thehouse2 lists 9.4 from 26,000+ votes; many web mirrors and guides. Rating 8: strong concept and very positive reception, but a short single-mechanic clicker; popularity 8: viral 2025 indie hit, not mainstream breakout. nsfw corrected 2026-11-30: graphic violence/gore alone does not count as nsfw per v1.1; no sexual content or explicit 18+ labelling found.",
       "assessmentSources": [
         "https://shroomychrist-studios.itch.io/bloodmoney",
         "https://en.namu.wiki/w/BLOODMONEY!",
         "https://thehouse2.org/bloodmoney"
       ],
       "contentAdvisory": {
-        "nsfw": true,
+        "nsfw": false,
         "warnings": [
           "graphic violence"
         ]
@@ -50359,7 +50359,7 @@
           "languages": [
             "en"
           ],
-          "nsfw": true,
+          "nsfw": false,
           "title": "BLOODMONEY!",
           "type": "internal"
         }
@@ -50511,15 +50511,15 @@
       }
     },
     "human-expenditure-program": {
-      "assessedAt": "2026-11-26",
-      "assessmentNote": "SHROOMYCHRIST horror visual novel, released 2025-09-12 on itch.io, sequel to BLOODMONEY!; about 30 min, 2 endings, 5 minigames; TV Tropes page; featured in GameZebo's November 2026 best horror games on itch.io. Rating 7 / popularity 7: well-received sequel riding BLOODMONEY!'s fame, but newer and less documented than the original.",
+      "assessedAt": "2026-11-30",
+      "assessmentNote": "SHROOMYCHRIST horror visual novel, released 2025-09-12 on itch.io, sequel to BLOODMONEY!; about 30 min, 2 endings, 5 minigames; TV Tropes page; featured in GameZebo's November 2026 best horror games on itch.io. Rating 7 / popularity 7: well-received sequel riding BLOODMONEY!'s fame, but newer and less documented than the original. nsfw corrected 2026-11-30: violence/disturbing themes alone do not count as nsfw per v1.1; no sexual content or explicit 18+ labelling found.",
       "assessmentSources": [
         "https://shroomychrist-studios.itch.io/human-expenditure-program",
         "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/HumanExpenditureProgram",
         "https://www.gamezebo.com/features/best-horror-games-on-itch-io/"
       ],
       "contentAdvisory": {
-        "nsfw": true,
+        "nsfw": false,
         "warnings": [
           "psychological horror",
           "violence"
@@ -50556,7 +50556,7 @@
           "languages": [
             "en"
           ],
-          "nsfw": true,
+          "nsfw": false,
           "title": "HUMAN EXPENDITURE PROGRAM",
           "type": "internal"
         }
