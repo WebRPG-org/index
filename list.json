@@ -10447,6 +10447,19 @@
     "invalidReason": "Upstream repository size 100695062 KB exceeds the 8388608 KB limit."
   },
   {
+    "id": "ubghyper-ubghyper-github-io",
+    "title": "DEAD PLATE",
+    "repo": "https://github.com/UBGHyper/ubghyper.github.io",
+    "owner": "UBGHyper",
+    "name": "ubghyper.github.io",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-11-30T16:15:21.052Z",
+    "source": "github-code-search",
+    "sourcePath": "g/Dead-Plate/index.html",
+    "plannedForkName": "UBGHyper-ubghyper.github.io"
+  },
+  {
     "id": "unblockableman-svg",
     "title": "DEAD PLATE",
     "repo": "https://github.com/UnblockableMan/svg",
@@ -32803,6 +32816,19 @@
       "reviewedAt": "2026-11-07"
     },
     "verificationDeferred": true
+  },
+  {
+    "id": "w7lio-rmr1e",
+    "title": "Yuka: Scattered Shards of the Yokai",
+    "repo": "https://github.com/w7lio/rmr1e",
+    "owner": "w7lio",
+    "name": "rmr1e",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-11-30T16:15:21.052Z",
+    "source": "github-code-search",
+    "sourcePath": "yuka-scattered-shards-of-the-yokai/index.html",
+    "plannedForkName": "w7lio-rmr1e"
   },
   {
     "id": "thermaplates-yure-party",
