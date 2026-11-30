@@ -21629,7 +21629,6 @@
     "discoveredAt": "2026-11-30T19:35:17.859Z",
     "source": "github-code-search",
     "sourcePath": "stores/gn-math/427-z.html",
-    "plannedForkName": "srcxs-svg",
     "checkedAt": "2026-11-30T19:45:43.670Z",
     "forkName": "UnblockableMan-svg",
     "invalidReason": "Repository has 777 HTML files, exceeding the 500 file limit."
