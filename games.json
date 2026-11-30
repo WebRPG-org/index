@@ -50785,6 +50785,122 @@
         "ja": "127 目撃者",
         "zh-Hans": "127 目击者"
       }
+    },
+    "married-in-red": {
+      "assessedAt": "2026-11-30",
+      "assessmentNote": "itch.io 4.8/5 from 1,703 ratings with 650+ comments, overwhelmingly positive; one independent review rated 2.5/5 (slow pacing, dialogue dumps). Rating 8, popularity 7. No Steam record; itch.io-only original. No official Chinese/Japanese title found, so translatedTitles and aliases are left out rather than invented.",
+      "assessmentSources": [
+        "https://racheldrawsthis.itch.io/married-in-red",
+        "https://studio-investigrave.fandom.com/wiki/Married_in_Red",
+        "https://www.thbk.me/@divinemage/collections/2EzWazfVwNk?postId=2EzdoQGi2c4"
+      ],
+      "contentAdvisory": {
+        "nsfw": false,
+        "warnings": [
+          "death",
+          "graphic blood",
+          "gore",
+          "violence",
+          "disturbing imagery and audio"
+        ]
+      },
+      "developers": [
+        {
+          "name": "racheldrawsthis",
+          "url": "https://racheldrawsthis.itch.io"
+        },
+        {
+          "name": "STUDIO INVESTIGRAVE"
+        },
+        {
+          "name": "Rix"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-11-30",
+        "sources": [
+          "https://racheldrawsthis.itch.io/married-in-red",
+          "https://github.com/Nick088Official/Married-in-Red-Web-Port",
+          "https://studio-investigrave.fandom.com/wiki/Married_in_Red",
+          "https://webrpg.org/Nick088Official-Married-in-Red-Web-Port/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Official itch.io page",
+          "type": "official",
+          "url": "https://racheldrawsthis.itch.io/married-in-red"
+        },
+        {
+          "label": "Source repository (GitHub, web port)",
+          "type": "source",
+          "url": "https://github.com/Nick088Official/Married-in-Red-Web-Port"
+        },
+        {
+          "label": "Studio Investigrave Wiki",
+          "type": "wiki",
+          "url": "https://studio-investigrave.fandom.com/wiki/Married_in_Red"
+        }
+      ],
+      "instances": [
+        {
+          "id": "nick088official-married-in-red-web-port",
+          "languages": [
+            "en"
+          ],
+          "notes": "Unofficial web port by Nick088Official of the itch.io original.",
+          "title": "MARRIED IN RED",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "overview": "Married in Red is a short 2D RPG thriller-story game with visual novel and point-and-click elements by STUDIO INVESTIGRAVE (racheldrawsthis) and Rix, set in South Korea. Classic RPG horror gameplay: explore 8 maps and complete to-do-list objective puzzles, with 30+ CGs, 3,500+ lines of character-driven dialogue and an original soundtrack. The web build is an unofficial port by Nick088Official; its title screen offers New Game / Continue / Quit in English, and a new game opens in the wedding chapel without errors. Rated 4.8/5 from 1,703 ratings on itch.io with 650+ comments, overwhelmingly positive. Content warnings: death, graphic blood, gore, violence, disturbing imagery and audio.",
+          "summary": "A short 2D RPG thriller-story game: Bok-su Go attends her old university friend Da-jeong Choi's wedding, and the celebration turns into a nightmare of betrayal and atonement. Made for a Korean game jam in March 2024; about 30-45 minutes, one ending."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "『Married in Red』は STUDIO INVESTIGRAVE（racheldrawsthis）と Rix による短編 2D RPG スリラー・ストーリーゲームで、ビジュアルノベルとポイント＆クリックの要素を含む。舞台は韓国。8 枚のマップを探索し、To-Do リスト形式の目標パズルを解くクラシックな RPG ホラーで、30 枚以上の CG、3500 行以上のキャラクター主導の会話、オリジナルサウンドトラックを収録。Web 版は Nick088Official による非公式移植で、タイトル画面は英語メニュー（New Game / Continue / Quit）、ニューゲームは結婚式場のチャペルから問題なく始まる。itch.io では 1703 件の評価で 4.8/5、コメント 650 件以上と非常に好評。内容警告：死、流血・ゴア表現、暴力、不穏な映像と音声。",
+          "summary": "短編 2D RPG スリラー・ストーリーゲーム。主人公 Bok-su Go は大学時代の友人 Da-jeong Choi の結婚式に出席するが、祝祭は裏切りと贖罪の悪夢へと変わる。2024 年 3 月の韓国ゲームジャム作品。プレイ時間は約 30〜45 分、エンディングは 1 つ。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "《Married in Red》是 STUDIO INVESTIGRAVE（racheldrawsthis）与 Rix 制作的短篇 2D RPG 惊悚叙事游戏，含视觉小说与点击式元素，故事发生在韩国。玩法为经典 RPG 恐怖类型：探索 8 张地图、按待办清单完成目标式解谜，穿插 30 多张 CG 与 3500 多行角色对话，配原创音乐。网页版为 Nick088Official 的非官方移植，标题画面为英文菜单（New Game / Continue / Quit），新游戏可正常进入婚礼教堂开场并移动，无报错。itch.io 评分 4.8/5（1703 个评分），评论 650 余条，口碑极佳；内容警告包括死亡、血腥画面、血浆、暴力与令人不安的图像音频。",
+          "summary": "短篇 2D RPG 惊悚叙事游戏。主角 Bok-su Go 去参加大学旧友 Da-jeong Choi 的婚礼，一场本该喜庆的婚礼却演变成关于背叛与赎罪的噩梦。2024 年 3 月韩国 Game Jam（主题“Atonement”）作品，流程约 30–45 分钟，只有一个结局。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/Nick088Official-Married-in-Red-Web-Port/cover.png"
+      },
+      "originalTitle": "MARRIED IN RED",
+      "popularity": 7,
+      "rating": 8,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "married-in-red",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "rpg",
+          "adventure"
+        ],
+        "mechanics": [
+          "point-and-click",
+          "objective-based puzzles"
+        ],
+        "themes": [
+          "horror",
+          "mystery",
+          "drama"
+        ]
+      }
     }
   }
 }

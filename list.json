@@ -18670,7 +18670,14 @@
     "sourceRepo": "Nick088Official/Married-in-Red-Web-Port",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "e611078a91dc3ab9659ae1fcc8c3a006a9b30d39",
-    "processedHeadSha": "1703ecb71fa09cb0437b931a52d4778befdec122"
+    "processedHeadSha": "1703ecb71fa09cb0437b931a52d4778befdec122",
+    "meta": {
+      "gameSlug": "married-in-red",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-11-30",
+      "reviewedSourceHeadSha": "e611078a91dc3ab9659ae1fcc8c3a006a9b30d39"
+    }
   },
   {
     "id": "literallycat-marsbarsthegamewebedition",
