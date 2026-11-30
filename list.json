@@ -10457,7 +10457,6 @@
     "discoveredAt": "2026-11-30T16:15:21.052Z",
     "source": "github-code-search",
     "sourcePath": "g/Dead-Plate/index.html",
-    "plannedForkName": "UBGHyper-ubghyper.github.io",
     "checkedAt": "2026-11-30T16:26:54.108Z",
     "forkName": "UBGHyper-ubghyper.github.io",
     "invalidReason": "Repository has 1586 HTML files, exceeding the 500 file limit."
@@ -21618,6 +21617,19 @@
     "invalidReason": "No RPG Maker MV/MZ HTML entry point loading js/main.js was found.",
     "deletedAt": "2026-09-17T23:45:58.819Z",
     "validationScore": 0
+  },
+  {
+    "id": "srcxs-svg",
+    "title": "OMORI",
+    "repo": "https://github.com/srcxs/svg",
+    "owner": "srcxs",
+    "name": "svg",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-11-30T19:35:17.859Z",
+    "source": "github-code-search",
+    "sourcePath": "stores/gn-math/427-z.html",
+    "plannedForkName": "srcxs-svg"
   },
   {
     "id": "starsnail-tokimori",
@@ -32834,7 +32846,6 @@
     "discoveredAt": "2026-11-30T16:15:21.052Z",
     "source": "github-code-search",
     "sourcePath": "yuka-scattered-shards-of-the-yokai/index.html",
-    "plannedForkName": "w7lio-rmr1e",
     "checkedAt": "2026-11-30T16:26:52.857Z",
     "forkName": "w7lio-rmr1e",
     "lastCheckError": "GitHub API 502: Server Error",
