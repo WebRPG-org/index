@@ -6548,7 +6548,6 @@
     "discoveredAt": "2026-12-01T05:31:34.817Z",
     "source": "github-code-search",
     "sourcePath": "r/67.html",
-    "plannedForkName": "ghastdev-Zunari",
     "checkedAt": "2026-12-01T05:40:45.643Z",
     "forkName": "ghastdev-Zunari",
     "invalidReason": "Repository has 642 HTML files, exceeding the 500 file limit."
