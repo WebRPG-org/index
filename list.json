@@ -6538,6 +6538,19 @@
     "invalidReason": "Upstream repository size 10386135 KB exceeds the 8388608 KB limit."
   },
   {
+    "id": "ghastdev-zunari",
+    "title": "BLOODMONEY!",
+    "repo": "https://github.com/ghastdev/Zunari",
+    "owner": "ghastdev",
+    "name": "Zunari",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-01T05:31:34.817Z",
+    "source": "github-code-search",
+    "sourcePath": "r/67.html",
+    "plannedForkName": "ghastdev-Zunari"
+  },
+  {
     "id": "gitgui26-first-cool-ads",
     "title": "BLOODMONEY!",
     "repo": "https://github.com/GitGUI26/first-cool-ads",
@@ -6929,7 +6942,6 @@
     "discoveredAt": "2026-12-01T02:15:17.920Z",
     "source": "github-code-search",
     "sourcePath": "games/html/454.html",
-    "plannedForkName": "MohanIShim47-MohanIShim47.github.io",
     "checkedAt": "2026-12-01T02:23:58.079Z",
     "forkName": "MohanIShim47-MohanIShim47.github.io",
     "invalidReason": "Repository has 716 HTML files, exceeding the 500 file limit."
