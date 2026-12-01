@@ -52,10 +52,10 @@ class GitHubApiError extends Error {
 
 // Decide whether another attempt could plausibly succeed.
 //
-// Rate limits, server errors and lost ref races recover on their own. A deleted
-// repository, a missing App permission or a payload the API refuses will fail
-// the same way every time, so those entries are retired instead of being
-// re-checked forever.
+// Rate limits, permission/configuration errors and lost ref races may recover.
+// Ambiguous failures use the bounded retry policy rather than immediately retiring
+// a previously verified runtime. Explicit missing repositories and rejected
+// payloads still retire immediately.
 function classifyFailure(error) {
   const status = error instanceof GitHubApiError ? error.status : 0;
 
@@ -63,15 +63,17 @@ function classifyFailure(error) {
     return "permanent";
   }
 
-  if (status === 403 || status === 429) {
-    return /rate limit|abuse|secondary|submitted too quickly|try again later/i.test(error.message)
+  if (status === 429) return "transient";
+
+  if (status === 403) {
+    return /rate limit|abuse|secondary|submitted too quickly|try again later|resource not accessible by integration/i.test(error.message)
       ? "transient"
       : "permanent";
   }
 
   if (status === 422) {
     // A ref race can be won on the next attempt; a rejected payload cannot.
-    return /not a fast forward/i.test(error.message) ? "transient" : "permanent";
+    return /not a fast forward|tree sha does not exist/i.test(error.message) ? "transient" : "permanent";
   }
 
   return "transient";

@@ -302,6 +302,16 @@ test("aggregation processes fork failures even with an empty prepare plan", asyn
   assert.equal(updated.checkedAt, "2026-09-16T01:00:00Z");
 });
 
+test("ambiguous App permission and tree races use bounded transient retries", async (t) => {
+  const w = await workspace(t, [entry]);
+  for (const [status,message,kind] of [[403,"Resource not accessible by integration","transient"],[422,"Tree SHA does not exist","transient"],[429,"Too Many Requests","transient"],[404,"Not Found","permanent"],[422,"Invalid payload","permanent"]]) {
+    await w.run("process-fork-repo.mjs", {}, {failRequest:"/repos/WebRPG-org/Alice-game",failRequestStatus:status,failRequestMessage:message});
+    const result=(await fs.readdir(path.join(w.dir,"workflow-results"))).find(name=>name.endsWith(".json"));
+    const data=await w.read("workflow-results/"+result);
+    assert.equal(data.failureKind,kind,message);
+  }
+});
+
 test("transient failures preserve verified links until the threshold", async (t) => {
   const list = [{ ...entry, status: "verified", pagesUrl: "https://webrpg.org/Alice-game/", cover: "https://webrpg.org/Alice-game/cover.png" }];
   const w = await workspace(t, list);
