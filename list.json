@@ -7115,6 +7115,19 @@
     "validationScore": 45
   },
   {
+    "id": "simmxv-classproject",
+    "title": "BLOODMONEY!",
+    "repo": "https://github.com/simmxv/ClassProject",
+    "owner": "simmxv",
+    "name": "ClassProject",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-01T22:10:20.145Z",
+    "source": "github-code-search",
+    "sourcePath": "games/Bloodmoney/clbloodmoney.html",
+    "plannedForkName": "simmxv-ClassProject"
+  },
+  {
     "id": "susk3y-slay3r123-games",
     "title": "BLOODMONEY!",
     "repo": "https://github.com/Susk3y-Slay3r123/games",
