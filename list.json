@@ -4371,7 +4371,13 @@
     "sourceRepo": "StoreBlank/A-little-game",
     "sourceDefaultBranch": "master",
     "sourceHeadSha": "0310dfbd815823170119691eba4456a64c342c2b",
-    "processedHeadSha": "c5bdcb7146c9e07182f7b47d85a5417220c85f93"
+    "processedHeadSha": "c5bdcb7146c9e07182f7b47d85a5417220c85f93",
+    "meta": {
+      "gameSlug": "a-little-game",
+      "playable": true,
+      "reviewedAt": "2026-12-01",
+      "reviewedSourceHeadSha": "0310dfbd815823170119691eba4456a64c342c2b"
+    }
   },
   {
     "id": "sness128-sness128-github-io",
@@ -12010,7 +12016,12 @@
     "sourceRepo": "anarchon42069/elementsrpg",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "9fba3e08b650e82342691e687b398fe67c440d3f",
-    "processedHeadSha": "717ee7d1c12abf36d47ed57ca34b5b775554acef"
+    "processedHeadSha": "717ee7d1c12abf36d47ed57ca34b5b775554acef",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2026-12-01",
+      "reviewedSourceHeadSha": "9fba3e08b650e82342691e687b398fe67c440d3f"
+    }
   },
   {
     "id": "na-na-ti-game-design",
@@ -13859,7 +13870,13 @@
     "sourceRepo": "NotDragnius/Summit",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "672cb797d43b088f16744d6de6916832d0f18412",
-    "processedHeadSha": "30a348c7e97b0bc1bef146969534e942eb48db3f"
+    "processedHeadSha": "30a348c7e97b0bc1bef146969534e942eb48db3f",
+    "meta": {
+      "gameSlug": "summit",
+      "playable": true,
+      "reviewedAt": "2026-12-01",
+      "reviewedSourceHeadSha": "672cb797d43b088f16744d6de6916832d0f18412"
+    }
   },
   {
     "id": "oliver-grant-game",

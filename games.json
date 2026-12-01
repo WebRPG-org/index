@@ -50901,6 +50901,174 @@
           "drama"
         ]
       }
+    },
+    "a-little-game": {
+      "assessedAt": "2026-12-01",
+      "assessmentNote": "No external coverage found (web search 2026-12-01); GitHub repo 0 stars / 0 forks; no Steam/itch/wiki record. Rating left blank: no reputation evidence. Popularity 1: no evidence of spread. Single-map game (MAP001, 122 events, ~300 dialogue lines, 95 choices); web playtest 2026-12-01 confirmed title screen, opening RL-themed dialogue, movement and no errors.",
+      "assessmentSources": [
+        "https://github.com/StoreBlank/A-little-game"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown"
+      },
+      "developers": [
+        {
+          "name": "StoreBlank",
+          "url": "https://github.com/StoreBlank"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-01",
+        "sources": [
+          "https://github.com/StoreBlank/A-little-game",
+          "https://webrpg.org/StoreBlank-A-little-game/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/StoreBlank/A-little-game"
+        }
+      ],
+      "instances": [
+        {
+          "id": "storeblank-a-little-game",
+          "languages": [
+            "en"
+          ],
+          "title": "A little game",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "overview": "A tiny RPG Maker MZ game by StoreBlank, released in February 2024. The whole game is a single map (MAP001) with 122 events, about 300 lines of dialogue and 95 choice branches. The opening spells out the premise: a reinforcement-learning minigrid world where the goal is to find the optimal policy and keep raising your Value; a crystal at the end of the maze marks the journey's end. Web playtest (2026-12-01): lakeside-temple title screen with an English menu, smooth movement, no errors. No Steam/itch record; GitHub 0 stars.",
+          "summary": "A small reinforcement-learning-themed maze game: you wake in a grass maze, a voice tells you to raise the “Value” in the corner, cross the maze to the treasure on the far right, and watch out for werewolves. You may only go right and up — going down lowers your Value."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "StoreBlank による RPG Maker MZ 製の小規模ゲーム（2024 年 2 月公開）。マップは 1 枚（MAP001）のみだが、イベント 122 件、台詞約 300 行、分岐 95 か所を備える。冒頭の会話が前提を説明する：強化学習の minigrid 世界で最適方策を見つけ、Value を上げ続けることが目的で、迷路の果てのクリスタルが旅の終わり。Web 版の実測では湖畔の神殿を背景にした英語タイトルの画面から始まり、移動は正常でエラーなし。Steam/itch への登録はなく、GitHub は 0 スター。",
+          "summary": "強化学習（RL）をテーマにした小さな迷路ゲーム。草原の迷路で目覚めた主人公は、左上の「Value」をできるだけ高め、迷路の最右端にある宝物を見つけ、狼男に気をつけるよう声に告げられる。進めるのは右と上のみで、下へ行くと Value が下がる。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "StoreBlank 2024 年 2 月发布的 RPG Maker MZ 小游戏，整个游戏只有一张地图（MAP001），但有 122 个事件、约 300 行对白与 95 处分支选项。开场对白点明主题：这是一个強化学习式的 minigrid 世界，目标是找到最优策略、不断提高 Value；迷宫尽头的水晶是旅程终点。实测（2026-12-01）：湖畔神庙背景的英文标题画面，移動流畅、无报错。无 Steam/itch 记录，GitHub 0 stars。",
+          "summary": "一款以強化学习（RL）为主题的单图迷宫小游戏：主角在一座绿色草地迷宫中醒来，耳边一个声音告诉他要尽可能提高左上角的“Value”，穿过迷宫找到最右侧的宝藏，途中当心狼人。只能向右、向上走，向下走会降低 Value。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/StoreBlank-A-little-game/cover.png"
+      },
+      "originalTitle": "A little game",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "a-little-game",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "adventure"
+        ],
+        "mechanics": [
+          "maze navigation",
+          "treasure hunt"
+        ],
+        "themes": [
+          "experimental"
+        ]
+      }
+    },
+    "summit": {
+      "assessedAt": "2026-12-01",
+      "assessmentNote": "No external coverage found (web search 2026-12-01); GitHub repo 0 stars / 0 forks; no Steam/itch/wiki record. Rating left blank: no reputation evidence. Popularity 1: no evidence of spread. In-game title is the RPG Maker default 'Game', so the slug is taken from the repository name 'Summit'. 17 maps, ~164 dialogue lines, 17 battle triggers; web playtest 2026-12-01 confirmed title screen, naming screen, opening quest dialogue, movement and no errors.",
+      "assessmentSources": [
+        "https://github.com/NotDragnius/Summit"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown"
+      },
+      "developers": [
+        {
+          "name": "NotDragnius",
+          "url": "https://github.com/NotDragnius"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-01",
+        "sources": [
+          "https://github.com/NotDragnius/Summit",
+          "https://webrpg.org/NotDragnius-Summit/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/NotDragnius/Summit"
+        }
+      ],
+      "instances": [
+        {
+          "id": "notdragnius-summit",
+          "languages": [
+            "en"
+          ],
+          "notes": "The in-game title is the RPG Maker default 'Game'; the slug is taken from the repository name 'Summit'.",
+          "title": "Game",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "overview": "An RPG Maker MZ game by NotDragnius, released in 2022. It has 17 maps (the village of Rockvale, Glenriver, a cave, tavern, inn and more), about 164 lines of dialogue and 17 battle triggers across the maps. The game opens with a naming screen (default name Hiro), then a conversation at home where the father gives the forest errand. The title screen shows temple ruins with an English menu. Web playtest (2026-12-01): title within about 30 seconds, new game, movement and dialogue all working, no errors. The title screen shows the RPG Maker default title “Game”, so the slug is taken from the repository name, Summit. No Steam/itch record; GitHub 0 stars.",
+          "summary": "A small fantasy RPG: Hiro wakes at home, his father sends him to the forest and warns of bees and spiders deep in the south-east corner. From the village of Rockvale you can travel to Glenriver and beyond, with battles along the way."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "NotDragnius による RPG Maker MZ 製ゲーム（2022 年公開）。マップは 17 枚（Rockvale 村、Glenriver、洞窟、酒場、宿屋など）で、全編に約 164 行の台詞と 17 か所の戦闘トリガーがある。命名画面（初期名 Hiro）から始まり、自宅で父親と会話して森への用事を受ける。タイトル画面は神殿遺跡を背景にした英語メニュー。Web 版の実測では約 30 秒でタイトルが表示され、ニューゲーム・移動・会話はいずれも正常でエラーなし。タイトル画面の表示名はツクールの初期タイトル「Game」のため、スラッグはリポジトリ名 Summit から取った。Steam/itch への登録はなく、GitHub は 0 スター。",
+          "summary": "小規模ファンタジー RPG。主人公 Hiro は自宅で目覚め、父親から森への用事を頼まれ、南東の奥には蜂や蜘蛛がいると警告される。Rockvale 村から Glenriver などへ向かい、道中で戦闘も発生する。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "NotDragnius 2022 年发布的 RPG Maker MZ 游戏，共 17 张地图（Rockvale 村、Glenriver、洞穴、酒馆、旅店等），全图约 164 行对白、17 处战斗触发。开场先是角色命名（默认名 Hiro），随后在家中与父亲对话接受去森林的任务；标题画面为神庙遗迹背景、英文菜单。实测（2026-12-01）：约 30 秒内出标题，新游戏、移動与对话均正常，无报错。标题画面显示的游戏名为 RPG Maker 默认标题“Game”，slug 取自仓库名 Summit。无 Steam/itch 记录，GitHub 0 stars。",
+          "summary": "小型奇幻 RPG：主角 Hiro 在家中醒来，父亲让他去森林办事，并警告森林东南角深处有蜜蜂与蜘蛛出没。从 Rockvale 村出发，可前往 Glenriver 等地，途中会遇到战斗。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/NotDragnius-Summit/cover.png"
+      },
+      "originalTitle": "Game",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "summit",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "turn-based battles"
+        ],
+        "themes": [
+          "fantasy"
+        ]
+      }
     }
   }
 }
