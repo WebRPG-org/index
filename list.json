@@ -5880,6 +5880,19 @@
     "verificationDeferred": true
   },
   {
+    "id": "adelaros-code-portfolio",
+    "title": "BEACH DAY FINAL",
+    "repo": "https://github.com/adelaros-code/Portfolio",
+    "owner": "adelaros-code",
+    "name": "Portfolio",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-02T01:18:01.211Z",
+    "source": "github-code-search",
+    "sourcePath": "BEACH DAY FINAL/index.html",
+    "plannedForkName": "adelaros-code-Portfolio"
+  },
+  {
     "id": "didgogns-minehero",
     "title": "Being the hero of Isekai, yet barely can do Minesweeper beginner",
     "repo": "https://github.com/didgogns/MineHero",
@@ -6446,6 +6459,19 @@
     "checkedAt": "2026-09-16T11:02:23.763Z",
     "forkName": "EnchantedDonutStudioz-cdn2",
     "invalidReason": "Upstream repository size 12499049 KB exceeds the 8388608 KB limit."
+  },
+  {
+    "id": "fernandalmau76-alt-bloodmoney-web-port",
+    "title": "BLOODMONEY!",
+    "repo": "https://github.com/fernandalmau76-alt/Bloodmoney-Web-Port",
+    "owner": "fernandalmau76-alt",
+    "name": "Bloodmoney-Web-Port",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-02T04:35:16.441Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "fernandalmau76-alt-Bloodmoney-Web-Port"
   },
   {
     "id": "firelight88077-the-updated-games",
@@ -8538,6 +8564,19 @@
     "invalidReason": "RPG Maker structure is incomplete near UGS-Files/clbloodmoney.html.",
     "deletedAt": "2026-06-18T12:35:49.537Z",
     "validationScore": 45
+  },
+  {
+    "id": "car-meow-toothbrush",
+    "title": "Cold Front",
+    "repo": "https://github.com/car-meow/toothbrush",
+    "owner": "car-meow",
+    "name": "toothbrush",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-02T04:35:16.441Z",
+    "source": "github-code-search",
+    "sourcePath": "singlefile-bubbls/UGS-Files/clcoldfront.html",
+    "plannedForkName": "car-meow-toothbrush"
   },
   {
     "id": "darby9123-arch-lolite-os",
