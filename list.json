@@ -6484,7 +6484,6 @@
     "discoveredAt": "2026-12-02T04:35:16.441Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "plannedForkName": "fernandalmau76-alt-Bloodmoney-Web-Port",
     "checkedAt": "2026-12-02T04:44:53.384Z",
     "forkName": "fernandalmau76-alt-Bloodmoney-Web-Port",
     "invalidReason": "No RPG Maker MV/MZ HTML entry point loading js/main.js was found.",
@@ -8594,7 +8593,6 @@
     "discoveredAt": "2026-12-02T04:35:16.441Z",
     "source": "github-code-search",
     "sourcePath": "singlefile-bubbls/UGS-Files/clcoldfront.html",
-    "plannedForkName": "car-meow-toothbrush",
     "checkedAt": "2026-12-02T04:44:51.915Z",
     "forkName": "car-meow-toothbrush",
     "invalidReason": "Repository has 2809 HTML files, exceeding the 500 file limit."
