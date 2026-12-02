@@ -1045,7 +1045,7 @@
     "source": "github-code-search",
     "sourcePath": "GameUI/Rmmz.CN/index.html",
     "forkName": "tylike-AI.Labs",
-    "checkedAt": "2026-11-28T22:59:02.360Z",
+    "checkedAt": "2026-12-02T11:27:50.755Z",
     "pagesUrl": "https://webrpg.org/tylike-AI.Labs/",
     "entryPath": "index.html",
     "validationScore": 108,
@@ -1061,7 +1061,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "c9acf4eddac71de5e884ddd866f4f67a2018e490"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tylike-AI.Labs/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "lisachouhc-drdresapre",
@@ -3844,7 +3845,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "teritaris-kakeyokonnectMZ",
-    "checkedAt": "2026-11-28T22:58:10.713Z",
+    "checkedAt": "2026-12-02T11:27:07.874Z",
     "pagesUrl": "https://webrpg.org/teritaris-kakeyokonnectMZ/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -3862,7 +3863,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "a103933e27e0ffcbde9deef58f793ff1cd2b5c9a"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/teritaris-kakeyokonnectMZ/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "teritaris-tenxym",
@@ -3876,7 +3878,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "teritaris-tenxym",
-    "checkedAt": "2026-11-28T22:58:26.664Z",
+    "checkedAt": "2026-12-02T11:27:20.410Z",
     "pagesUrl": "https://webrpg.org/teritaris-tenxym/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -3894,7 +3896,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "f3d7d358ca1379a8288c8d7ea78d3606ef2e7179"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/teritaris-tenxym/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "etxian-heroland",
@@ -4203,7 +4206,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "teritaris-tenchou",
-    "checkedAt": "2026-11-28T22:57:25.073Z",
+    "checkedAt": "2026-12-02T11:26:14.453Z",
     "pagesUrl": "https://webrpg.org/teritaris-tenchou/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -4214,7 +4217,7 @@
     "sourceRepo": "teritaris/tenchou",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "a91917531912a9eca61dc4743582e629ac13e4c6",
-    "processedHeadSha": "3f10b965c5a7625dc730594106c12709b2ff82f3",
+    "processedHeadSha": "8964900457df86e77dfdbb2c48a3f47602676475",
     "meta": {
       "gameSlug": "tensei-shitara-tenchou-datta-ken",
       "nsfw": false,
@@ -4222,10 +4225,7 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "a91917531912a9eca61dc4743582e629ac13e4c6"
     },
-    "verificationDeferred": true,
-    "lastCheckError": "The planned job produced no result; checkout, token creation, processing, or artifact upload failed.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-11-28T22:57:25.073Z"
+    "verificationDeferred": true
   },
   {
     "id": "isekaiagile-laboratory",
@@ -5702,7 +5702,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "UnboxingVideoReal-bambi-civ",
-    "checkedAt": "2026-11-28T22:59:22.750Z",
+    "checkedAt": "2026-12-02T11:28:01.097Z",
     "pagesUrl": "https://webrpg.org/UnboxingVideoReal-bambi-civ/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -5721,7 +5721,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "c4d3e344684ad51f82ce415c313e519b6f6169ea"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/UnboxingVideoReal-bambi-civ/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "unboxingvideoreal-bambi-civ-fangame-pc",
@@ -5735,7 +5736,7 @@
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "forkName": "UnboxingVideoReal-bambi-civ-fangame-pc",
-    "checkedAt": "2026-11-28T22:59:22.278Z",
+    "checkedAt": "2026-12-02T11:27:58.039Z",
     "pagesUrl": "https://webrpg.org/UnboxingVideoReal-bambi-civ-fangame-pc/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -5754,7 +5755,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "12fa96938b2d629a7cbfd52b975bc3cc53ac223b"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/UnboxingVideoReal-bambi-civ-fangame-pc/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "benjaminpants-benjaminpants-github-io",
@@ -6006,7 +6008,7 @@
     "discoveredAt": "2026-10-15T10:54:19.082Z",
     "source": "github-code-search",
     "sourcePath": "Bijou/index.html",
-    "checkedAt": "2026-11-28T22:57:50.817Z",
+    "checkedAt": "2026-12-02T11:26:34.734Z",
     "forkName": "NephiGinnett-Bijou",
     "pagesUrl": "https://webrpg.org/NephiGinnett-Bijou/",
     "entryPath": "index.html",
@@ -6024,7 +6026,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": true
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/NephiGinnett-Bijou/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "salaxios-sonar-js",
@@ -9287,7 +9290,7 @@
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "forkName": "szymor-elemental-saga",
-    "checkedAt": "2026-11-28T22:57:37.037Z",
+    "checkedAt": "2026-12-02T11:26:32.749Z",
     "pagesUrl": "https://webrpg.org/szymor-elemental-saga/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -9306,7 +9309,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "2c3f7bfb6a4fc7f0dda740fc31e04fc5fc29dda5"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/szymor-elemental-saga/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "szymor-games",
@@ -9320,7 +9324,7 @@
     "source": "github-code-search",
     "sourcePath": "elesaga/index.html",
     "forkName": "szymor-games",
-    "checkedAt": "2026-11-28T22:57:40.212Z",
+    "checkedAt": "2026-12-02T11:26:36.776Z",
     "pagesUrl": "https://webrpg.org/szymor-games/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -9339,7 +9343,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "eb348862f170b936b0822796bac34c028fe65010"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/szymor-games/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "dejely-bean-studios-crime-never-sleeps",
@@ -9472,7 +9477,7 @@
     "source": "github-code-search",
     "sourcePath": "client/index.html",
     "forkName": "teritaris-CryptoCasino",
-    "checkedAt": "2026-11-28T22:57:53.982Z",
+    "checkedAt": "2026-12-02T11:26:43.893Z",
     "pagesUrl": "https://webrpg.org/teritaris-CryptoCasino/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -9491,7 +9496,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "0c8e9fb3c21dd2256aa38ffcb65df2564d1f2fde"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/teritaris-CryptoCasino/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "telegd-ctf-shoottnup",
@@ -10811,7 +10817,7 @@
     "source": "github-code-search",
     "sourcePath": "juego/index.html",
     "forkName": "uppteam-uppteam.github.io",
-    "checkedAt": "2026-11-28T23:00:21.331Z",
+    "checkedAt": "2026-12-02T11:28:41.518Z",
     "pagesUrl": "https://webrpg.org/uppteam-uppteam.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -10830,7 +10836,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "d52282455927fe77f5e22cde1adda53357797d92"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/uppteam-uppteam.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "ruandersonvieira-educamais",
@@ -11453,7 +11460,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "ttoonnaa-DQ3Remake",
-    "checkedAt": "2026-11-28T22:59:39.879Z",
+    "checkedAt": "2026-12-02T11:28:13.484Z",
     "pagesUrl": "https://webrpg.org/ttoonnaa-DQ3Remake/",
     "entryPath": "index.html",
     "validationScore": 108,
@@ -11468,7 +11475,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/ttoonnaa-DQ3Remake/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "johnnypackard-unnamed-rpg",
@@ -12138,7 +12146,7 @@
     "discoveredAt": "2026-10-27T00:14:32.450Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-28T23:00:30.779Z",
+    "checkedAt": "2026-12-02T11:28:53.953Z",
     "forkName": "Na-Na-Ti-Game-Design",
     "pagesUrl": "https://webrpg.org/Na-Na-Ti-Game-Design/",
     "entryPath": "index.html",
@@ -12158,7 +12166,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "d077be6d6b255b38a9605dcb3d0abd81505dc113"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Na-Na-Ti-Game-Design/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "jacsongold-12dtm-rpgmakergame-repository",
@@ -12506,7 +12515,7 @@
     "source": "github-code-search",
     "sourcePath": "public/etudes01/index.html",
     "forkName": "tenebrous-world-tenebrous.github.io",
-    "checkedAt": "2026-11-28T22:58:03.798Z",
+    "checkedAt": "2026-12-02T11:26:57.033Z",
     "pagesUrl": "https://webrpg.org/tenebrous-world-tenebrous.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -12525,7 +12534,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "9e5eac95a67bec425c4a7c76451f4ee9e5888fde"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tenebrous-world-tenebrous.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "lokinious-rpg-maker-game-1",
@@ -14400,7 +14410,7 @@
     "source": "github-code-search",
     "sourcePath": "gettoschool/index.html",
     "forkName": "Talon24229-Talon24229.github.io",
-    "checkedAt": "2026-11-28T19:44:54.510Z",
+    "checkedAt": "2026-12-02T11:26:18.176Z",
     "pagesUrl": "https://webrpg.org/Talon24229-Talon24229.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -14419,7 +14429,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "59bac03c9eef5ea7d075b9be8d0c8fd87db57447"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Talon24229-Talon24229.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "hayde26904-hayde26904-github-io",
@@ -15015,7 +15026,7 @@
     "source": "github-code-search",
     "sourcePath": "links/GetToSchool/Project1/index.html",
     "forkName": "TheCyanHusky-TheCyanHusky.github.io",
-    "checkedAt": "2026-11-28T22:58:44.772Z",
+    "checkedAt": "2026-12-02T11:27:34.375Z",
     "pagesUrl": "https://webrpg.org/TheCyanHusky-TheCyanHusky.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -15034,7 +15045,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "45685c32ff1120bbceb7d8268314d9c9f2997b1c"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/TheCyanHusky-TheCyanHusky.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "kazedevid-girl-hunting",
@@ -15365,7 +15377,7 @@
     "source": "github-code-search",
     "sourcePath": "GoToSchool/index.html",
     "forkName": "VamyVamizy-VamyVamizy.github.io",
-    "checkedAt": "2026-11-28T22:59:55.880Z",
+    "checkedAt": "2026-12-02T11:28:19.310Z",
     "pagesUrl": "https://webrpg.org/VamyVamizy-VamyVamizy.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -15384,7 +15396,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "039ab66cf4339f54e486ff255cb023d71514ecda"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/VamyVamizy-VamyVamizy.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "dixonsolutions-potatoetomatoe3",
@@ -17076,7 +17089,7 @@
     "source": "github-code-search",
     "sourcePath": "kanaexe/index.html",
     "forkName": "waycrosspublicmedia-assets",
-    "checkedAt": "2026-11-28T23:00:12.738Z",
+    "checkedAt": "2026-12-02T11:28:31.242Z",
     "pagesUrl": "https://webrpg.org/waycrosspublicmedia-assets/",
     "entryPath": "index.html",
     "validationScore": 108,
@@ -17095,7 +17108,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "2331744b42e682e6e4514b47c1d15d746185a137"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/waycrosspublicmedia-assets/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "daknux-html",
@@ -17174,7 +17188,7 @@
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "forkName": "tranlamphuduc-Game-Zombie",
-    "checkedAt": "2026-11-28T23:00:03.057Z",
+    "checkedAt": "2026-12-02T11:28:31.446Z",
     "pagesUrl": "https://webrpg.org/tranlamphuduc-Game-Zombie/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -17191,7 +17205,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tranlamphuduc-Game-Zombie/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "okshaone-kiki-s-adventure-v1",
@@ -18464,7 +18479,7 @@
     "source": "github-code-search",
     "sourcePath": "LWP_InkDemo/index.html",
     "forkName": "theartofme-rmmv-ink",
-    "checkedAt": "2026-11-28T22:58:47.391Z",
+    "checkedAt": "2026-12-02T11:27:38.859Z",
     "pagesUrl": "https://webrpg.org/theartofme-rmmv-ink/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -18481,7 +18496,8 @@
       "playable": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/theartofme-rmmv-ink/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "wiktoryk-maciekthegame",
@@ -22619,7 +22635,7 @@
     "source": "github-code-search",
     "sourcePath": "RPGMAKERMV/www/index.html",
     "forkName": "U-K-L-RPGAME-Patreon-Example",
-    "checkedAt": "2026-11-28T22:59:04.448Z",
+    "checkedAt": "2026-12-02T11:27:52.361Z",
     "pagesUrl": "https://webrpg.org/U-K-L-RPGAME-Patreon-Example/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -22636,7 +22652,8 @@
       "playable": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/U-K-L-RPGAME-Patreon-Example/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "wfay42-enemy-corruption",
@@ -24502,7 +24519,7 @@
     "discoveredAt": "2026-10-27T00:14:32.450Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-28T22:57:36.377Z",
+    "checkedAt": "2026-12-02T11:26:13.318Z",
     "forkName": "yan-0929-yyy-RPG-Maker",
     "pagesUrl": "https://webrpg.org/yan-0929-yyy-RPG-Maker/",
     "entryPath": "index.html",
@@ -24522,7 +24539,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "b06c7e194b5d5be042a26a5d25b2fafcc37c7f61"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/yan-0929-yyy-RPG-Maker/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "thinkwee-thinkwee-github-io",
@@ -24536,11 +24554,11 @@
     "source": "github-code-search",
     "sourcePath": "source/game/index.html",
     "forkName": "thinkwee-thinkwee.github.io",
-    "checkedAt": "2026-11-28T22:58:49.052Z",
+    "checkedAt": "2026-12-02T11:27:43.783Z",
     "sourceRepo": "thinkwee/thinkwee.github.io",
     "sourceDefaultBranch": "hexo",
     "sourceHeadSha": "5999b1327dba83dacd963f9b0d8ecfc43b2e64f1",
-    "processedHeadSha": "e8861af5262a66d93fa389f5f7f08964150feebb",
+    "processedHeadSha": "bfee3a8e2327cdafec36dd50aea78495435acb92",
     "pagesUrl": "https://webrpg.org/thinkwee-thinkwee.github.io/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -24549,7 +24567,6 @@
     "validationScore": 108,
     "totalSize": 127602,
     "dataSize": 706420,
-    "syncedFromSource": true,
     "meta": {
       "playable": false,
       "reviewedAt": "2026-11-19",
@@ -26205,7 +26222,7 @@
     "source": "github-code-search",
     "sourcePath": "src/index.html",
     "forkName": "syberorange-dsefv",
-    "checkedAt": "2026-11-28T22:57:36.283Z",
+    "checkedAt": "2026-12-02T11:26:14.482Z",
     "pagesUrl": "https://webrpg.org/syberorange-dsefv/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -26222,7 +26239,8 @@
       "playable": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/syberorange-dsefv/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "alekevin12-rmmz-plus",
@@ -26705,7 +26723,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "TheWhiteCanvas-SaintSeiya_RMMV",
-    "checkedAt": "2026-11-28T22:58:31.845Z",
+    "checkedAt": "2026-12-02T11:27:29.932Z",
     "pagesUrl": "https://webrpg.org/TheWhiteCanvas-SaintSeiya_RMMV/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -26723,7 +26741,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "6f7130cbe0597d717dd89bdc280c21d323a52b23"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/TheWhiteCanvas-SaintSeiya_RMMV/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "jaegyoon-hero-raising",
@@ -26830,7 +26849,7 @@
     "source": "github-code-search",
     "sourcePath": "myhorror/index.html",
     "forkName": "takushisato-futakobusan",
-    "checkedAt": "2026-11-28T22:58:07.528Z",
+    "checkedAt": "2026-12-02T11:26:56.045Z",
     "pagesUrl": "https://webrpg.org/takushisato-futakobusan/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -26848,7 +26867,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "bdac0fb24b35fc85f676f4f1128ba5bbea0cd4f9"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/takushisato-futakobusan/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "cri-middleware-ssplayerforweb",
@@ -27034,7 +27054,7 @@
     "source": "github-code-search",
     "sourcePath": "Scene_Of_The_Crime/Game/index.html",
     "forkName": "TarifEKhan-Scene-of-the-crime",
-    "checkedAt": "2026-11-28T22:57:57.193Z",
+    "checkedAt": "2026-12-02T11:26:59.299Z",
     "pagesUrl": "https://webrpg.org/TarifEKhan-Scene-of-the-crime/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -27052,7 +27072,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "d199a241708b1b663e4c50c3ba3930e5bba34c93"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/TarifEKhan-Scene-of-the-crime/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "miegithub-scholars-journey",
@@ -27294,7 +27315,7 @@
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "forkName": "tcc-Iago-Lucas-game",
-    "checkedAt": "2026-11-28T22:58:15.731Z",
+    "checkedAt": "2026-12-02T11:27:14.411Z",
     "pagesUrl": "https://webrpg.org/tcc-Iago-Lucas-game/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -27311,7 +27332,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-12"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tcc-Iago-Lucas-game/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "ec-developer-hub-virusssss",
@@ -29728,7 +29750,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "teritaris-tenxym_en",
-    "checkedAt": "2026-11-28T22:58:28.807Z",
+    "checkedAt": "2026-12-02T11:27:23.231Z",
     "pagesUrl": "https://webrpg.org/teritaris-tenxym_en/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -29747,7 +29769,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "06e46281bcbc429f0f2f2561bd77a2e5501eedd8"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/teritaris-tenxym_en/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "nuyykatazou-theamazonia",
@@ -33753,7 +33776,7 @@
     "source": "github-code-search",
     "sourcePath": "ProjectMZ/index.html",
     "forkName": "unagiootoro-QuestSystemSample",
-    "checkedAt": "2026-11-28T22:59:39.183Z",
+    "checkedAt": "2026-12-02T11:28:11.327Z",
     "pagesUrl": "https://webrpg.org/unagiootoro-QuestSystemSample/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -33771,7 +33794,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "f2fb7a4ee5e82fca6cee0981f420532d33432838"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/unagiootoro-QuestSystemSample/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "savesub-slavetrader-en",
@@ -33905,7 +33929,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "watatarutaru-Kochobus",
-    "checkedAt": "2026-11-28T22:59:57.967Z",
+    "checkedAt": "2026-12-02T11:28:25.055Z",
     "pagesUrl": "https://webrpg.org/watatarutaru-Kochobus/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -33923,7 +33947,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "e3e29d180620bdd84eaa85e9c115bb41988e1265"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/watatarutaru-Kochobus/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "triacontane-novelgamesample",
@@ -34044,7 +34069,7 @@
     "source": "github-code-search",
     "sourcePath": "index.html",
     "forkName": "watatarutaru-TickleFantasia",
-    "checkedAt": "2026-11-28T23:00:13.427Z",
+    "checkedAt": "2026-12-02T11:28:38.075Z",
     "pagesUrl": "https://webrpg.org/watatarutaru-TickleFantasia/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
@@ -34063,7 +34088,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "61b097fe7cadfb3a648710fc36236573a94b98d9"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/watatarutaru-TickleFantasia/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "munokura-dq-like-sample-mz",
