@@ -16070,7 +16070,6 @@
     "discoveredAt": "2026-12-03T01:38:51.377Z",
     "source": "github-code-search",
     "sourcePath": "games/human-expenditure-program/index.html",
-    "plannedForkName": "prev1241-cautious-fishstick",
     "checkedAt": "2026-12-03T05:04:40.505Z",
     "forkName": "liamdeathboy-cautious-fishstick",
     "invalidReason": "Upstream repository size 11515664 KB exceeds the 8388608 KB limit."
