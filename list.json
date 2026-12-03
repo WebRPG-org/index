@@ -365,15 +365,14 @@
     "discoveredAt": "2026-11-26T11:55:21.991Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
-    "checkedAt": "2026-11-29T23:25:18.978Z",
+    "checkedAt": "2026-12-03T08:27:36.161Z",
     "forkName": "MARKUHA-220-127-eyewitness-archive",
     "pagesUrl": "https://webrpg.org/MARKUHA-220-127-eyewitness-archive/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
-    "verificationDeferred": true,
     "cover": "https://webrpg.org/MARKUHA-220-127-eyewitness-archive/cover.png",
     "validationScore": 108,
-    "totalSize": 502305,
+    "totalSize": 502309,
     "dataSize": 6839155,
     "processedHeadSha": "5f876b3db7046da8029c409ddf6c6a18480a782b",
     "meta": {
@@ -381,7 +380,9 @@
       "playable": true,
       "reviewedAt": "2026-11-27",
       "reviewedSourceHeadSha": "e173e5fe707b8b243b6bdb15c2984ac514081419"
-    }
+    },
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/MARKUHA-220-127-eyewitness-archive/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "juliomeru-createapk",
@@ -3831,7 +3832,7 @@
     "discoveredAt": "2026-10-02T21:51:00.712Z",
     "source": "github-code-search",
     "sourcePath": "resources/app/project/index.html",
-    "checkedAt": "2026-11-29T23:23:48.390Z",
+    "checkedAt": "2026-12-03T08:26:08.132Z",
     "forkName": "ddCeka-faraway-celesphia",
     "pagesUrl": "https://webrpg.org/ddCeka-faraway-celesphia/",
     "entryPath": "index.html",
@@ -3850,7 +3851,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "5557827a9158f4c494d0233e6e0925198a8cea86"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/ddCeka-faraway-celesphia/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "ciallo0721-cmd-ciallo0721-cmd-github-io",
@@ -4359,7 +4361,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "jogo.html.html",
-    "checkedAt": "2026-11-29T23:24:43.978Z",
+    "checkedAt": "2026-12-03T08:27:09.479Z",
     "forkName": "PedroMaxDEV-A-LENDA-DE-CAMUTANGA",
     "pagesUrl": "https://webrpg.org/PedroMaxDEV-A-LENDA-DE-CAMUTANGA/",
     "entryPath": "index.html",
@@ -4379,7 +4381,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "8a2a1bde71fbc30877cd00f708f0dae9f9bde2f9"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/PedroMaxDEV-A-LENDA-DE-CAMUTANGA/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "storeblank-a-little-game",
@@ -5108,7 +5111,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:20.925Z",
+    "checkedAt": "2026-12-03T08:26:42.736Z",
     "forkName": "masudinn-Animal-Hunting",
     "pagesUrl": "https://webrpg.org/masudinn-Animal-Hunting/",
     "entryPath": "index.html",
@@ -5128,7 +5131,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "2f48cc6291a55a7022dd2bb562a86e0024723673"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/masudinn-Animal-Hunting/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "rexgit-animated-enemies",
@@ -5258,7 +5262,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "game/index.html",
-    "checkedAt": "2026-11-29T23:23:28.768Z",
+    "checkedAt": "2026-12-03T08:25:45.114Z",
     "forkName": "Puteourien2-puteourien2.github.io",
     "pagesUrl": "https://webrpg.org/Puteourien2-puteourien2.github.io/",
     "entryPath": "index.html",
@@ -5278,7 +5282,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "bd801154a86cd6863edeffbce2a3ab408161d982"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Puteourien2-puteourien2.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "retro-muffins-arcadia",
@@ -8374,7 +8379,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "projeto/index.html",
-    "checkedAt": "2026-11-29T23:25:08.342Z",
+    "checkedAt": "2026-12-03T08:27:34.302Z",
     "forkName": "p-guilherme-cidadesustentavel",
     "pagesUrl": "https://webrpg.org/p-guilherme-cidadesustentavel/",
     "entryPath": "index.html",
@@ -8392,7 +8397,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/p-guilherme-cidadesustentavel/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "kuzhenlarn-kuzhenproject",
@@ -11253,7 +11259,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Dimmed Light/index.html",
-    "checkedAt": "2026-11-29T23:25:40.963Z",
+    "checkedAt": "2026-12-03T08:28:13.686Z",
     "forkName": "OscarGilley-OscarGilley.github.io",
     "pagesUrl": "https://webrpg.org/OscarGilley-OscarGilley.github.io/",
     "entryPath": "index.html",
@@ -11273,7 +11279,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "9927e81ec35a1740dfd672408e9be2623b81b921"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/OscarGilley-OscarGilley.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "zhuobinggang-dirt-rpg",
@@ -13717,7 +13724,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:23:30.464Z",
+    "checkedAt": "2026-12-03T08:25:43.327Z",
     "forkName": "ProximitiGames-FrayedSystem",
     "pagesUrl": "https://webrpg.org/ProximitiGames-FrayedSystem/",
     "entryPath": "index.html",
@@ -13737,7 +13744,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "381d3ffc1de9b213d1efde4977cf06224ee5a752"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/ProximitiGames-FrayedSystem/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "proximitigames-frayedsystemexe",
@@ -13750,7 +13758,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "FrayedSystem/www/index.html",
-    "checkedAt": "2026-11-29T23:23:30.527Z",
+    "checkedAt": "2026-12-03T08:25:41.760Z",
     "forkName": "ProximitiGames-FrayedSystemExe",
     "pagesUrl": "https://webrpg.org/ProximitiGames-FrayedSystemExe/",
     "entryPath": "index.html",
@@ -13770,7 +13778,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "12839f9f75056a84f7f3a098cfea904c39a452b3"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/ProximitiGames-FrayedSystemExe/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "hellowin-freerun",
@@ -14321,7 +14330,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:05.889Z",
+    "checkedAt": "2026-12-03T08:26:29.857Z",
     "forkName": "pipakin-GDG-GCF-Talk",
     "pagesUrl": "https://webrpg.org/pipakin-GDG-GCF-Talk/",
     "entryPath": "index.html",
@@ -14339,7 +14348,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/pipakin-GDG-GCF-Talk/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "ratchetgame-ratchetgame-github-io",
@@ -14474,7 +14484,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "game.html",
-    "checkedAt": "2026-11-29T23:24:23.342Z",
+    "checkedAt": "2026-12-03T08:26:43.658Z",
     "forkName": "M00NL16H7-m00nl16h7.github.io",
     "pagesUrl": "https://webrpg.org/M00NL16H7-m00nl16h7.github.io/",
     "entryPath": "index.html",
@@ -14494,7 +14504,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "c34fc4c685af3bc4265e35a9496b0395eddf3952"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/M00NL16H7-m00nl16h7.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "talon24229-talon24229-github-io",
@@ -17340,7 +17351,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
-    "checkedAt": "2026-11-29T23:25:38.682Z",
+    "checkedAt": "2026-12-03T08:28:01.396Z",
     "forkName": "okshaone-Kiki-s-adventure-v1",
     "pagesUrl": "https://webrpg.org/okshaone-Kiki-s-adventure-v1/",
     "entryPath": "index.html",
@@ -17360,7 +17371,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "d7968fd986ec9a086fd39163761c860c9472fe0a"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/okshaone-Kiki-s-adventure-v1/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "redhawkphyre-killer-nights",
@@ -19586,7 +19598,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:23:47.485Z",
+    "checkedAt": "2026-12-03T08:26:09.432Z",
     "forkName": "professor-eggs-Mighty-Game",
     "pagesUrl": "https://webrpg.org/professor-eggs-Mighty-Game/",
     "entryPath": "index.html",
@@ -19604,7 +19616,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-08"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/professor-eggs-Mighty-Game/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "m2wasabi-milkcocoa-adv-20151203",
@@ -20497,7 +20510,7 @@
     "discoveredAt": "2026-06-16T21:41:12.505Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:25:30.210Z",
+    "checkedAt": "2026-12-03T08:27:54.568Z",
     "forkName": "zhiwei-zhiwei-Game_RPGMaker_MagicnoMagic",
     "pagesUrl": "https://webrpg.org/zhiwei-zhiwei-Game_RPGMaker_MagicnoMagic/",
     "entryPath": "index.html",
@@ -20517,7 +20530,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "a5eca6097f4612eeced7e514f1b000cac4f838b8"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/zhiwei-zhiwei-Game_RPGMaker_MagicnoMagic/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "sunset513-ncu-fresh-map-draft",
@@ -20648,7 +20662,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:23:47.183Z",
+    "checkedAt": "2026-12-03T08:25:59.368Z",
     "forkName": "Potasiuombun-NHKGame-collab",
     "pagesUrl": "https://webrpg.org/Potasiuombun-NHKGame-collab/",
     "entryPath": "index.html",
@@ -20666,7 +20680,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-08"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Potasiuombun-NHKGame-collab/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "sabotai-sabotai-github-io",
@@ -24769,7 +24784,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:36.122Z",
+    "checkedAt": "2026-12-03T08:26:58.916Z",
     "forkName": "LiXiaYu-MVMota",
     "pagesUrl": "https://webrpg.org/LiXiaYu-MVMota/",
     "entryPath": "index.html",
@@ -24788,7 +24803,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "92db15e275cc909d85d9d4ad9dac4c4fda926908"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/LiXiaYu-MVMota/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "31mada-liyab-prime",
@@ -24928,7 +24944,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Project2/index.html",
-    "checkedAt": "2026-11-29T23:24:25.593Z",
+    "checkedAt": "2026-12-03T08:26:48.902Z",
     "forkName": "mattieFM-idkGame",
     "pagesUrl": "https://webrpg.org/mattieFM-idkGame/",
     "entryPath": "index.html",
@@ -24947,7 +24963,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "90e63668e506a4f42d1ea1d7db5cfdb344821ec0"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/mattieFM-idkGame/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "rinne-grid-tkoolmv-plugin-recollectionmode",
@@ -25333,7 +25350,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:39.982Z",
+    "checkedAt": "2026-12-03T08:27:06.122Z",
     "forkName": "LeMarsito02-core",
     "pagesUrl": "https://webrpg.org/LeMarsito02-core/",
     "entryPath": "index.html",
@@ -25353,7 +25370,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "52a27fa12b6f033729d96f72e1a7531c58d423c6"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/LeMarsito02-core/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "anthonygit1-qhatulab-frontend",
@@ -25506,7 +25524,7 @@
     "discoveredAt": "2026-06-16T21:41:12.505Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:25:39.421Z",
+    "checkedAt": "2026-12-03T08:28:09.672Z",
     "forkName": "eijialice-Raison-D-Etre",
     "pagesUrl": "https://webrpg.org/eijialice-Raison-D-Etre/",
     "entryPath": "index.html",
@@ -25526,7 +25544,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "f70c5f50a8e6e537d7a94e20f6e0121cdafa2df5"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/eijialice-Raison-D-Etre/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "rakkiisto-rakkiisto-rmmv",
@@ -26176,7 +26195,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "src/index.html",
-    "checkedAt": "2026-11-29T23:23:49.865Z",
+    "checkedAt": "2026-12-03T08:26:07.414Z",
     "forkName": "matheusPereiraKrumm-rise-of-shinigami",
     "pagesUrl": "https://webrpg.org/matheusPereiraKrumm-rise-of-shinigami/",
     "entryPath": "index.html",
@@ -26196,7 +26215,8 @@
       "reviewedAt": "2026-11-08",
       "reviewedSourceHeadSha": "a3b6adfb0ad96c6d179327dd28d0d7c0d9deef74"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/matheusPereiraKrumm-rise-of-shinigami/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "yoshikizh-rpgmaker-world",
@@ -26986,7 +27006,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "public/_source/rpg-forest/Sample Map/index.html",
-    "checkedAt": "2026-11-29T23:24:59.473Z",
+    "checkedAt": "2026-12-03T08:27:18.856Z",
     "forkName": "LoLoSenPai-AOB",
     "pagesUrl": "https://webrpg.org/LoLoSenPai-AOB/",
     "entryPath": "index.html",
@@ -27003,7 +27023,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "7b71bb3dd2fabf12d56776db7ebe6b41bb684527"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/LoLoSenPai-AOB/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "takushisato-futakobusan",
@@ -29188,12 +29209,11 @@
     "discoveredAt": "2026-11-16T21:39:38.649Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:25:21.691Z",
+    "checkedAt": "2026-12-03T08:27:59.337Z",
     "forkName": "hidayy21-rpg_talesofnova",
     "pagesUrl": "https://webrpg.org/hidayy21-rpg_talesofnova/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
-    "verificationDeferred": true,
     "cover": "https://webrpg.org/hidayy21-rpg_talesofnova/cover.png",
     "validationScore": 108,
     "totalSize": 833885,
@@ -29207,7 +29227,9 @@
       "playable": true,
       "reviewedAt": "2026-11-19",
       "reviewedSourceHeadSha": "197a45d5fdb0d27b68d53777d0195ce6c8e31740"
-    }
+    },
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/hidayy21-rpg_talesofnova/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "excel-top",
@@ -29622,7 +29644,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index_OLD.html",
-    "checkedAt": "2026-11-29T23:24:08.747Z",
+    "checkedAt": "2026-12-03T08:26:33.691Z",
     "forkName": "MarcusKim442-LostInWonder",
     "pagesUrl": "https://webrpg.org/MarcusKim442-LostInWonder/",
     "entryPath": "index.html",
@@ -29638,7 +29660,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/MarcusKim442-LostInWonder/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "kittenception-kbfkwfkwbfwk",
@@ -30006,7 +30029,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "cole/index.html",
-    "checkedAt": "2026-11-29T23:24:05.793Z",
+    "checkedAt": "2026-12-03T08:26:24.184Z",
     "forkName": "Pigg0Bot-S-rpgmaker-proj",
     "pagesUrl": "https://webrpg.org/Pigg0Bot-S-rpgmaker-proj/",
     "entryPath": "index.html",
@@ -30026,7 +30049,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "1ca45898f1b507b5a98bb7d2cff5f8d2e9c3ec03"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Pigg0Bot-S-rpgmaker-proj/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "graveyardshiftpd-tcoaar-project",
@@ -30195,7 +30219,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:25:03.340Z",
+    "checkedAt": "2026-12-03T08:27:37.201Z",
     "forkName": "PaulStubbs-TheCorporateLadder",
     "pagesUrl": "https://webrpg.org/PaulStubbs-TheCorporateLadder/",
     "entryPath": "index.html",
@@ -30214,7 +30238,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "4dc5ba0f2f44ebcf28bc6deabd1d158bf1cdf369"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/PaulStubbs-TheCorporateLadder/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "drclcomputers-the-curse-of-the-sceptrum",
@@ -30390,7 +30415,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "FarmHorrorGame/index.html",
-    "checkedAt": "2026-11-29T23:23:29.146Z",
+    "checkedAt": "2026-12-03T08:25:44.697Z",
     "forkName": "reismahnic-FarmHorrorGame",
     "pagesUrl": "https://webrpg.org/reismahnic-FarmHorrorGame/",
     "entryPath": "index.html",
@@ -30410,7 +30435,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "3c31a0502976ac78a9412c9acd68e7b94fed20a9"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/reismahnic-FarmHorrorGame/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "mazemakersbetsy-2023-s2",
@@ -30685,7 +30711,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:05.594Z",
+    "checkedAt": "2026-12-03T08:26:18.774Z",
     "forkName": "Polatrite-TheMindsEyeRPG",
     "pagesUrl": "https://webrpg.org/Polatrite-TheMindsEyeRPG/",
     "entryPath": "index.html",
@@ -30705,7 +30731,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "a36723e3c6c55e4d523711a42cb57c41c9c97aa6"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Polatrite-TheMindsEyeRPG/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "cloudxtreme-the-nights-watch",
@@ -30911,7 +30938,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "game2mz/index.html",
-    "checkedAt": "2026-11-29T23:24:51.568Z",
+    "checkedAt": "2026-12-03T08:27:16.911Z",
     "forkName": "Patrick-ayo-MISINFORMATION-GAME",
     "pagesUrl": "https://webrpg.org/Patrick-ayo-MISINFORMATION-GAME/",
     "entryPath": "index.html",
@@ -30931,7 +30958,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "26b53672674c7dfcf4508d16364fb1efbc8fb846"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Patrick-ayo-MISINFORMATION-GAME/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "patrick-ayo-mumbai-hacks",
@@ -32140,7 +32168,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Project2/index.html",
-    "checkedAt": "2026-11-29T23:25:50.853Z",
+    "checkedAt": "2026-12-03T08:28:20.758Z",
     "forkName": "ojoh1993-SCP_OOPArt",
     "pagesUrl": "https://webrpg.org/ojoh1993-SCP_OOPArt/",
     "entryPath": "index.html",
@@ -32159,7 +32187,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "44f29d735762ba1a840a51b037844bb67d8eb889"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/ojoh1993-SCP_OOPArt/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "versionaryy-versionary-game",
@@ -32273,7 +32302,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-29T23:24:31.644Z",
+    "checkedAt": "2026-12-03T08:26:55.874Z",
     "forkName": "MaterialRandom-ViajeTirNaNog1",
     "pagesUrl": "https://webrpg.org/MaterialRandom-ViajeTirNaNog1/",
     "entryPath": "index.html",
@@ -32293,7 +32322,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "a4afcbe48088911dd60fb485039b61f65b07141f"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/MaterialRandom-ViajeTirNaNog1/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "hu-prts-giselle",
@@ -32696,7 +32726,7 @@
     "discoveredAt": "2026-06-16T21:41:12.505Z",
     "source": "github-code-search",
     "sourcePath": "Weird Wyrd World/index.html",
-    "checkedAt": "2026-11-29T23:25:20.582Z",
+    "checkedAt": "2026-12-03T08:27:50.713Z",
     "forkName": "mysterymagination-WeirdWyrdWorld",
     "pagesUrl": "https://webrpg.org/mysterymagination-WeirdWyrdWorld/",
     "entryPath": "index.html",
@@ -32714,7 +32744,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-12"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/mysterymagination-WeirdWyrdWorld/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "plumelumyn-welcome-to-red-zone",
@@ -33763,7 +33794,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "_site/game/index.html",
-    "checkedAt": "2026-11-29T23:25:01.372Z",
+    "checkedAt": "2026-12-03T08:27:30.449Z",
     "forkName": "llb1026-llb1026.github.io",
     "pagesUrl": "https://webrpg.org/llb1026-llb1026.github.io/",
     "entryPath": "index.html",
@@ -33783,7 +33814,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "98a27e302631d72b2b9c8bfc6b61b4c621a54de3"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/llb1026-llb1026.github.io/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "painh-sparrow",
