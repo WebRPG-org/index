@@ -16047,6 +16047,19 @@
     "reachabilityDetail": "https://webrpg.org/Nick088Official-Human-Expanditure-Progran-Web-Port/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "prev1241-cautious-fishstick",
+    "title": "HUMAN EXPENDITURE PROGRAM",
+    "repo": "https://github.com/prev1241/cautious-fishstick",
+    "owner": "prev1241",
+    "name": "cautious-fishstick",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-03T01:38:51.377Z",
+    "source": "github-code-search",
+    "sourcePath": "games/human-expenditure-program/index.html",
+    "plannedForkName": "prev1241-cautious-fishstick"
+  },
+  {
     "id": "franck-audiger-hunterevolutionjs",
     "title": "Hunter x Hunter Evolution",
     "repo": "https://github.com/franck-audiger/HunterEvolutionJS",
