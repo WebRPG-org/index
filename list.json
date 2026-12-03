@@ -1084,7 +1084,7 @@
     "name": "drdresapre",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:33.960Z",
+    "checkedAt": "2026-12-03T15:07:05.679Z",
     "forkName": "lisachouHC-drdresapre",
     "pagesUrl": "https://webrpg.org/lisachouHC-drdresapre/",
     "entryPath": "index.html",
@@ -1104,7 +1104,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "df27ec68311ddb7c290452bb4eee2dd7840d5582"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/lisachouHC-drdresapre/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "lisachouhc-drdrescape-v2",
@@ -1114,7 +1115,7 @@
     "name": "drdrescape_V2",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:34.999Z",
+    "checkedAt": "2026-12-03T15:07:24.601Z",
     "forkName": "lisachouHC-drdrescape_V2",
     "pagesUrl": "https://webrpg.org/lisachouHC-drdrescape_V2/",
     "entryPath": "index.html",
@@ -1134,7 +1135,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "58f8c23d2156fa22c959ef7ea650e3164760340a"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/lisachouHC-drdrescape_V2/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "neonnoir-yuki-drkxq",
@@ -1566,7 +1568,7 @@
     "name": "hanabi-rpg-game-dev",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:28.106Z",
+    "checkedAt": "2026-12-03T15:08:44.295Z",
     "forkName": "say-hanabi-dev-hanabi-rpg-game-dev",
     "pagesUrl": "https://webrpg.org/say-hanabi-dev-hanabi-rpg-game-dev/",
     "entryPath": "index.html",
@@ -1586,7 +1588,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "bd14958be351685de2f3a26c54332ecf500edb3b"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/say-hanabi-dev-hanabi-rpg-game-dev/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "say-hanabi-dev-hanabi-rpg-game-frontend",
@@ -1596,7 +1599,7 @@
     "name": "hanabi-rpg-game-frontend",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:46.503Z",
+    "checkedAt": "2026-12-03T15:09:30.107Z",
     "forkName": "say-hanabi-dev-hanabi-rpg-game-frontend",
     "pagesUrl": "https://webrpg.org/say-hanabi-dev-hanabi-rpg-game-frontend/",
     "entryPath": "index.html",
@@ -1614,7 +1617,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/say-hanabi-dev-hanabi-rpg-game-frontend/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "miracleyoo-hcrs-online",
@@ -1624,7 +1628,7 @@
     "name": "HCRS-Online",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:35.413Z",
+    "checkedAt": "2026-12-03T15:07:31.071Z",
     "forkName": "miracleyoo-HCRS-Online",
     "pagesUrl": "https://webrpg.org/miracleyoo-HCRS-Online/",
     "entryPath": "index.html",
@@ -1642,7 +1646,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/miracleyoo-HCRS-Online/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "miracleyoo-hua-cai-ren-sheng",
@@ -1652,7 +1657,7 @@
     "name": "Hua-Cai-Ren-Sheng",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:55.908Z",
+    "checkedAt": "2026-12-03T15:08:02.613Z",
     "forkName": "miracleyoo-Hua-Cai-Ren-Sheng",
     "pagesUrl": "https://webrpg.org/miracleyoo-Hua-Cai-Ren-Sheng/",
     "entryPath": "index.html",
@@ -1672,7 +1677,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "98ec229944624636f9f8130309a8f9aa831e16de"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/miracleyoo-Hua-Cai-Ren-Sheng/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "q3226257-rpg-game",
@@ -1682,7 +1688,7 @@
     "name": "rpg-game",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:22.468Z",
+    "checkedAt": "2026-12-03T15:08:42.210Z",
     "forkName": "q3226257-rpg-game",
     "pagesUrl": "https://webrpg.org/q3226257-rpg-game/",
     "entryPath": "index.html",
@@ -1701,7 +1707,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "00662cf565cc0d11f17b070a075c375072f3b55f"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/q3226257-rpg-game/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "anthonytonyz-rougedemo",
@@ -1900,7 +1907,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-30T05:55:21.749Z",
+    "checkedAt": "2026-12-03T15:10:19.489Z",
     "forkName": "430230562-kerman-s-dream",
     "pagesUrl": "https://webrpg.org/430230562-kerman-s-dream/",
     "entryPath": "index.html",
@@ -1920,7 +1927,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "21780a46c51b2de3a4cff3b7152c8bb00bd5b033"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/430230562-kerman-s-dream/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "kata235-mv01",
@@ -2113,7 +2121,7 @@
     "name": "rabbit",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T02:37:39.087Z",
+    "checkedAt": "2026-12-03T15:07:05.930Z",
     "forkName": "kotpot197-rabbit",
     "pagesUrl": "https://webrpg.org/kotpot197-rabbit/",
     "entryPath": "index.html",
@@ -2132,7 +2140,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "fc7f08110b735c5d3bb3e199db73aa27a8bc8119"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/kotpot197-rabbit/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "easychen-gamedemo",
@@ -2201,7 +2210,7 @@
     "name": "Get-Free-JavaScript-Learning-Materials",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:31.645Z",
+    "checkedAt": "2026-12-03T15:07:05.371Z",
     "forkName": "klsdf-Get-Free-JavaScript-Learning-Materials",
     "pagesUrl": "https://webrpg.org/klsdf-Get-Free-JavaScript-Learning-Materials/",
     "entryPath": "index.html",
@@ -2220,7 +2229,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "57dcaf399f82af4a90c9a02c4d66929bc14a3ec3"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/klsdf-Get-Free-JavaScript-Learning-Materials/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "kyouka8234-magical-girl-celesphonia",
@@ -2230,7 +2240,7 @@
     "name": "mfsnclx",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:47.538Z",
+    "checkedAt": "2026-12-03T15:07:43.338Z",
     "forkName": "Kyouka8234-Magical-Girl-Celesphonia",
     "pagesUrl": "https://webrpg.org/Kyouka8234-Magical-Girl-Celesphonia/",
     "entryPath": "index.html",
@@ -2250,7 +2260,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "2d567e81bd309b29e9efa51dbad5361d4d7c3296"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/Kyouka8234-Magical-Girl-Celesphonia/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "tomoshibi06-mio",
@@ -2326,7 +2337,7 @@
     "name": "MagicSword",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:41.639Z",
+    "checkedAt": "2026-12-03T15:10:41.688Z",
     "forkName": "TKLNinja-MagicSword",
     "pagesUrl": "https://webrpg.org/TKLNinja-MagicSword/",
     "entryPath": "index.html",
@@ -2346,7 +2357,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "e612d701f165fe1a9357c769e295cf6a31f56035"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/TKLNinja-MagicSword/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "pieworkplace-tower-of-sorcerer-2018",
@@ -2356,7 +2368,7 @@
     "name": "Tower-of-Sorcerer-2018",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:31.107Z",
+    "checkedAt": "2026-12-03T15:08:52.770Z",
     "forkName": "pieworkplace-Tower-of-Sorcerer-2018",
     "pagesUrl": "https://webrpg.org/pieworkplace-Tower-of-Sorcerer-2018/",
     "entryPath": "index.html",
@@ -2376,7 +2388,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "298d4b96037116ceaf6e9d6719d576451e0b9454"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/pieworkplace-Tower-of-Sorcerer-2018/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "pieworkplace-mota-mv",
@@ -2386,7 +2399,7 @@
     "name": "mota-mv",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:51.392Z",
+    "checkedAt": "2026-12-03T15:07:47.205Z",
     "forkName": "pieworkplace-mota-mv",
     "pagesUrl": "https://webrpg.org/pieworkplace-mota-mv/",
     "entryPath": "index.html",
@@ -2406,7 +2419,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "13439360b7de13c6f5a52c950e164d09ad982ccc"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/pieworkplace-mota-mv/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "tw123777tw-pdlsdyzzh-4ce89b29",
@@ -2870,7 +2884,7 @@
     "name": "shanghai",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:14.953Z",
+    "checkedAt": "2026-12-03T15:10:11.073Z",
     "forkName": "thomazli-shanghai",
     "pagesUrl": "https://webrpg.org/thomazli-shanghai/",
     "entryPath": "index.html",
@@ -2890,7 +2904,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "17f73c617e4cbad89cc1df2bb326b4cc2c1b22e3"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/thomazli-shanghai/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "eric0308a-game-shao-cao-zhi",
@@ -2931,7 +2946,7 @@
     "name": "MiyoiPluginsTestDemo",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:21.660Z",
+    "checkedAt": "2026-12-03T15:10:15.683Z",
     "forkName": "sydomo-MiyoiPluginsTestDemo",
     "pagesUrl": "https://webrpg.org/sydomo-MiyoiPluginsTestDemo/",
     "entryPath": "index.html",
@@ -2950,7 +2965,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "0a553bdb146c5bf6125cb51f556239f8b6289e04"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/sydomo-MiyoiPluginsTestDemo/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "shd101wyy-shd101wyy-github-io",
@@ -3471,7 +3487,7 @@
     "name": "No-One-Betray",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:56.734Z",
+    "checkedAt": "2026-12-03T15:09:36.253Z",
     "forkName": "sGxOxDs-No-One-Betray",
     "pagesUrl": "https://webrpg.org/sGxOxDs-No-One-Betray/",
     "entryPath": "index.html",
@@ -3491,7 +3507,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "ce856a09224f2d29ec02a3b62fa988c38519bdfb"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/sGxOxDs-No-One-Betray/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "neonnoir-yuki-wlts",
@@ -3520,7 +3537,7 @@
     "name": "WulinWaiZhuan",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:46.447Z",
+    "checkedAt": "2026-12-03T15:09:27.977Z",
     "forkName": "realquantumcookie-WulinWaiZhuan",
     "pagesUrl": "https://webrpg.org/realquantumcookie-WulinWaiZhuan/",
     "entryPath": "index.html",
@@ -3538,7 +3555,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/realquantumcookie-WulinWaiZhuan/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "neonnoir-yuki-xrkxq",
@@ -9753,7 +9771,7 @@
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-30T05:55:43.094Z",
+    "checkedAt": "2026-12-03T15:10:42.646Z",
     "forkName": "4nddrs-Cyber-Tech",
     "pagesUrl": "https://webrpg.org/4nddrs-Cyber-Tech/",
     "entryPath": "index.html",
@@ -9773,7 +9791,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "486959d86b2a05b21e1f7ddd518958c334c3856e"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/4nddrs-Cyber-Tech/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "leowolf26-d-1",
@@ -12855,7 +12874,7 @@
     "name": "FairyMaze",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:36.487Z",
+    "checkedAt": "2026-12-03T15:10:35.741Z",
     "forkName": "tomoshibi06-FairyMaze",
     "pagesUrl": "https://webrpg.org/tomoshibi06-FairyMaze/",
     "entryPath": "index.html",
@@ -12873,7 +12892,8 @@
       "reviewedAt": "2026-11-07",
       "nsfw": true
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tomoshibi06-FairyMaze/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "tomoshibi06-fairymaze3",
@@ -12883,7 +12903,7 @@
     "name": "FairyMaze3",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:03.969Z",
+    "checkedAt": "2026-12-03T15:10:04.804Z",
     "forkName": "tomoshibi06-FairyMaze3",
     "pagesUrl": "https://webrpg.org/tomoshibi06-FairyMaze3/",
     "entryPath": "index.html",
@@ -12903,7 +12923,8 @@
       "nsfw": true,
       "reviewedSourceHeadSha": "96b5e2c91ce698aeae1763fa469da9512cb752fd"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/tomoshibi06-FairyMaze3/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "mdderuofa-fallen",
@@ -15395,7 +15416,7 @@
     "name": "gition",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:22.029Z",
+    "checkedAt": "2026-12-03T15:08:43.597Z",
     "forkName": "rem5462-gition",
     "pagesUrl": "https://webrpg.org/rem5462-gition/",
     "entryPath": "index.html",
@@ -15415,7 +15436,8 @@
       "reviewedAt": "2026-11-07",
       "reviewedSourceHeadSha": "bdaeac9df31247e1aab11994c2edb530f1e24a9e"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/rem5462-gition/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "igfcoimbra-gladius-saga",
@@ -20289,7 +20311,7 @@
     "name": "mota-mv-template",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:12.235Z",
+    "checkedAt": "2026-12-03T15:08:23.888Z",
     "forkName": "pieworkplace-mota-mv-template",
     "pagesUrl": "https://webrpg.org/pieworkplace-mota-mv-template/",
     "entryPath": "index.html",
@@ -20308,7 +20330,8 @@
       "nsfw": false,
       "reviewedSourceHeadSha": "dec6d0152e10ef73527f9f3bfeb9c4ca4cc82091"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/pieworkplace-mota-mv-template/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "katai5plate-mvblackout",
@@ -22085,11 +22108,14 @@
     "owner": "turg1991",
     "name": "Lowkey-Chopped-Elite",
     "engine": "RPG Maker MV",
-    "status": "indexed",
+    "status": "skipped_large",
     "discoveredAt": "2026-12-03T14:55:17.511Z",
     "source": "github-code-search",
     "sourcePath": "games/omori/index.html",
-    "plannedForkName": "turg1991-Lowkey-Chopped-Elite"
+    "plannedForkName": "turg1991-Lowkey-Chopped-Elite",
+    "checkedAt": "2026-12-03T15:07:06.518Z",
+    "forkName": "turg1991-Lowkey-Chopped-Elite",
+    "invalidReason": "Upstream repository size 17512626 KB exceeds the 8388608 KB limit."
   },
   {
     "id": "verdjs-site",
@@ -26869,7 +26895,7 @@
     "name": "RMMV",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:53:55.550Z",
+    "checkedAt": "2026-12-03T15:07:52.028Z",
     "forkName": "oden-RMMV",
     "pagesUrl": "https://webrpg.org/oden-RMMV/",
     "entryPath": "index.html",
@@ -26887,7 +26913,8 @@
       "playable": false,
       "reviewedAt": "2026-11-07"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/oden-RMMV/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "hikko624-rpg-maker-mv-kc3-lt",
@@ -28138,7 +28165,7 @@
     "name": "SIerQuest",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:03.284Z",
+    "checkedAt": "2026-12-03T15:09:42.235Z",
     "forkName": "sifue-SIerQuest",
     "pagesUrl": "https://webrpg.org/sifue-SIerQuest/",
     "entryPath": "index.html",
@@ -28158,7 +28185,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "1dce8393690da2f466eee703a4cc1170299d0bb6"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/sifue-SIerQuest/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "mikishida-sigilbeta",
@@ -29036,14 +29064,14 @@
     "discoveredAt": "2026-10-23T16:30:40.541Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "checkedAt": "2026-11-30T05:55:42.860Z",
+    "checkedAt": "2026-12-03T15:10:44.361Z",
     "forkName": "html-online-game-summer-memories",
     "pagesUrl": "https://webrpg.org/html-online-game-summer-memories/",
     "entryPath": "index.html",
     "coverPath": "cover.png",
     "cover": "https://webrpg.org/html-online-game-summer-memories/cover.png",
     "validationScore": 108,
-    "totalSize": 783385,
+    "totalSize": 783388,
     "dataSize": 46749866,
     "processedHeadSha": "f43d8e96250bcb6c98f7f0313dda072c5818a6bf",
     "meta": {
@@ -29051,7 +29079,8 @@
       "playable": false,
       "reviewedAt": "2026-11-12"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/html-online-game-summer-memories/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "excel-magic-tech",
@@ -34026,7 +34055,7 @@
     "name": "kinokonun",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:44.195Z",
+    "checkedAt": "2026-12-03T15:09:10.318Z",
     "forkName": "renrender0209-kinokonun",
     "pagesUrl": "https://webrpg.org/renrender0209-kinokonun/",
     "entryPath": "index.html",
@@ -34046,7 +34075,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "e3c9530b8ecae8c4def14f9925fabec148bf9ec3"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/renrender0209-kinokonun/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "waycrosspublicmedia-htmlfiles",
@@ -34118,7 +34148,7 @@
     "name": "SlaveTrader_EN",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:55:03.634Z",
+    "checkedAt": "2026-12-03T15:09:55.615Z",
     "forkName": "SaveSub-SlaveTrader_EN",
     "pagesUrl": "https://webrpg.org/SaveSub-SlaveTrader_EN/",
     "entryPath": "index.html",
@@ -34138,7 +34168,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "a8100f94a7c7503bcfe0fc764f54e0203efd3dc9"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/SaveSub-SlaveTrader_EN/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "ihatechickfila-tickling-escape-2",
@@ -34179,7 +34210,7 @@
     "name": "Elise_Tickleland_EN",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:37.402Z",
+    "checkedAt": "2026-12-03T15:09:08.759Z",
     "forkName": "SaveSub-Elise_Tickleland_EN",
     "pagesUrl": "https://webrpg.org/SaveSub-Elise_Tickleland_EN/",
     "entryPath": "index.html",
@@ -34199,7 +34230,8 @@
       "reviewedAt": "2026-11-12",
       "reviewedSourceHeadSha": "3663db6fa697575e96c24f597eebe13b8cca77c1"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/SaveSub-Elise_Tickleland_EN/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "john-smith-rpg-kuso",
@@ -34488,7 +34520,7 @@
     "name": "neetles",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:09.393Z",
+    "checkedAt": "2026-12-03T15:08:09.665Z",
     "forkName": "oden-neetles",
     "pagesUrl": "https://webrpg.org/oden-neetles/",
     "entryPath": "index.html",
@@ -34506,7 +34538,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-12"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/oden-neetles/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "hanakusogame-hanakusogame-github-io",
@@ -34680,7 +34713,7 @@
     "name": "Bremen",
     "engine": "RPG Maker MV",
     "status": "verified",
-    "checkedAt": "2026-11-30T05:54:05.813Z",
+    "checkedAt": "2026-12-03T15:08:07.612Z",
     "forkName": "oden-Bremen",
     "pagesUrl": "https://webrpg.org/oden-Bremen/",
     "entryPath": "index.html",
@@ -34698,7 +34731,8 @@
       "nsfw": false,
       "reviewedAt": "2026-11-12"
     },
-    "verificationDeferred": true
+    "reachable": true,
+    "reachabilityDetail": "https://webrpg.org/oden-Bremen/ served an RPG Maker entry point and its startup resources"
   },
   {
     "id": "katai5plate-rpgmv-overflow",
