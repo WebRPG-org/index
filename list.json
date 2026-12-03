@@ -6236,6 +6236,19 @@
     "validationScore": 45
   },
   {
+    "id": "akilesh-him-abyss",
+    "title": "BLOODMONEY!",
+    "repo": "https://github.com/akilesh-him/Abyss",
+    "owner": "akilesh-him",
+    "name": "Abyss",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-03T11:35:16.591Z",
+    "source": "github-code-search",
+    "sourcePath": "static/games/nebula-cdn/https_/cdn.jsdelivr.net/gh/GoatTech-42/NEBULA-CDN_HEAD/games/bloodmoney.html",
+    "plannedForkName": "akilesh-him-Abyss"
+  },
+  {
     "id": "aleixelpeix7-gameshub",
     "title": "BLOODMONEY!",
     "repo": "https://github.com/aleixelpeix7/GamesHub",
