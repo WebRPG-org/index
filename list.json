@@ -6265,7 +6265,6 @@
     "discoveredAt": "2026-12-03T11:35:16.591Z",
     "source": "github-code-search",
     "sourcePath": "static/games/nebula-cdn/https_/cdn.jsdelivr.net/gh/GoatTech-42/NEBULA-CDN_HEAD/games/bloodmoney.html",
-    "plannedForkName": "akilesh-him-Abyss",
     "checkedAt": "2026-12-03T11:45:39.040Z",
     "forkName": "akilesh-him-Abyss",
     "invalidReason": "Repository tree has 32159 entries, exceeding the 20000 entry limit."
@@ -22078,6 +22077,19 @@
     "invalidReason": "RPG Maker structure is incomplete near g/BLOODMONEY.html.",
     "deletedAt": "2026-06-15T17:35:59.972Z",
     "validationScore": 45
+  },
+  {
+    "id": "turg1991-lowkey-chopped-elite",
+    "title": "OMORI",
+    "repo": "https://github.com/turg1991/Lowkey-Chopped-Elite",
+    "owner": "turg1991",
+    "name": "Lowkey-Chopped-Elite",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-03T14:55:17.511Z",
+    "source": "github-code-search",
+    "sourcePath": "games/omori/index.html",
+    "plannedForkName": "turg1991-Lowkey-Chopped-Elite"
   },
   {
     "id": "verdjs-site",
