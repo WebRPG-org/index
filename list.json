@@ -5948,7 +5948,13 @@
     "sourceRepo": "adelaros-code/Portfolio",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "50fd32b85518011aed59941f7f1570d5949b5e22",
-    "processedHeadSha": "c387c362aff5668375c235383331c96390dd25f1"
+    "processedHeadSha": "c387c362aff5668375c235383331c96390dd25f1",
+    "meta": {
+      "gameSlug": "beach-day-final",
+      "playable": true,
+      "reviewedAt": "2026-12-03",
+      "reviewedSourceHeadSha": "50fd32b85518011aed59941f7f1570d5949b5e22"
+    }
   },
   {
     "id": "didgogns-minehero",

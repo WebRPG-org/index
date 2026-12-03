@@ -51069,6 +51069,92 @@
           "fantasy"
         ]
       }
+    },
+    "beach-day-final": {
+      "assessedAt": "2026-12-03",
+      "assessmentNote": "No external coverage found (web search 2026-12-03); GitHub repo 0 stars / 1 fork; no Steam/itch/wiki record. Rating left blank: no reputation evidence. Popularity 1: no evidence of spread. 23 maps, ~651 dialogue lines, 34 choice branches, 0 battle triggers; web playtest 2026-12-03 confirmed title screen, narrator intro, name entry, garden and Church scenes, movement and dialogue, no errors. Note: the game is deployed at the pagesUrl root; in the repo it lives in the 'BEACH DAY FINAL' folder.",
+      "assessmentSources": [
+        "https://github.com/adelaros-code/Portfolio"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown"
+      },
+      "developers": [
+        {
+          "name": "adelaros-code",
+          "url": "https://github.com/adelaros-code"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-03",
+        "sources": [
+          "https://github.com/adelaros-code/Portfolio",
+          "https://webrpg.org/adelaros-code-Portfolio/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/adelaros-code/Portfolio"
+        }
+      ],
+      "instances": [
+        {
+          "id": "adelaros-code-portfolio",
+          "languages": [
+            "en"
+          ],
+          "notes": "Deployed at the pagesUrl root; in the source repo the game lives in the 'BEACH DAY FINAL' folder.",
+          "title": "BEACH DAY FINAL",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "overview": "An RPG Maker MZ game by adelaros-code, released in November 2026 as part of a university HCI portfolio. It has 23 maps (a parking lot, beach, church, studio apartment, abandoned house, ocean and more), about 651 lines of dialogue and 34 choice branches, with no battle triggers. The game opens with the narrator Simxy greeting the player and a name-entry screen, then moves through a garden scene into a church photoshoot and an ocean chase. The portfolio page shows four screenshots (title screen, menu, garden dialogue, palace dialogue). Web playtest (2026-12-03): title screen within seconds, New Game, narrator intro, name entry, garden and Church scenes, movement and dialogue all working, no errors. No Steam/itch record; GitHub 0 stars.",
+          "summary": "A narrative adventure by adelaros-code, made as a university HCI capstone project: the narrator Simxy welcomes you, you name your character, then spend a beach day wandering a garden, a church photoshoot and the ocean shore, with dialogue choices along the way."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "adelaros-code による RPG Maker MZ 製ゲーム（2026 年 11 月公開、大学 HCI 課題のポートフォリオ作品）。マップは 23 枚（駐車場、ビーチ、教会、スタジオアパート、廃屋、海など）で、台詞約 651 行、分岐 34 か所、戦闘トリガーはなし。語り手 Simxy の挨拶と名前入力から始まり、庭園のシーンを経て教会での撮影現場、海洋の追跡へと進む。ポートフォリオには 4 枚のスクリーンショット（タイトル画面、メニュー、庭園での会話、宮殿での会話）が掲載されている。Web 版の実測（2026-12-03）では数秒でタイトルが表示され、ニューゲーム、語り手の導入、名前入力、庭園と教会のシーン、移動と会話はいずれも正常でエラーなし。Steam/itch への登録はなく、GitHub は 0 スター。",
+          "summary": "adelaros-code によるナラティブ・アドベンチャー。大学の HCI 課題として制作された作品で、語り手 Simxy がプレイヤーを迎え、名前を入力した後、庭園、教会での撮影現場、海辺を巡るビーチの一日を、会話の選択肢とともに描く。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "adelaros-code 2026 年 11 月发布的 RPG Maker MZ 游戏，属大学 HCI 课程作品集的一部分。共 23 张地图（停车场、海滩、教堂、单身公寓、废弃房屋、海洋等），约 651 行对白、34 处分支选项，无战斗触发。开场为旁白 Simxy 迎接玩家并输入角色名，随后进入花园场景、教堂拍摄现场与海洋追逐。作品集页面展示了 4 张截图（标题画面、菜单、花园对白、宫殿对白）。实测（2026-12-03）：数秒内出标题画面，新游戏、旁白开场、命名界面、花园与教堂场景、移动与对话均正常，无报错。无 Steam/itch 记录，GitHub 0 stars。",
+          "summary": "adelaros-code 制作的叙事冒险游戏，是大学 HCI 课程的结课作品：旁白 Simxy 迎接玩家、输入角色名后，在花园、教堂拍摄现场与海边度过一个海滩日，途中穿插对话选项。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/adelaros-code-Portfolio/cover.png"
+      },
+      "originalTitle": "BEACH DAY FINAL",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "beach-day-final",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "adventure"
+        ],
+        "mechanics": [
+          "dialogue choices",
+          "exploration"
+        ],
+        "themes": [
+          "slice-of-life",
+          "drama"
+        ]
+      }
     }
   }
 }
