@@ -191,6 +191,19 @@
     "reachabilityDetail": "https://webrpg.org/Destiny236-Narcissuweb/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "gho6-aurora1-github-io",
+    "title": "「Ｎａｒｃｉｓｓｕ」",
+    "repo": "https://github.com/Gho6/aurora1.github.io",
+    "owner": "Gho6",
+    "name": "aurora1.github.io",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-04T10:35:20.116Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "Gho6-aurora1.github.io"
+  },
+  {
     "id": "uryankarl-myphrpg-maze-webpage",
     "title": "【敌厄】囚徒的记忆迷宫",
     "repo": "https://github.com/UryanKarl/myphRPG-maze-webpage",
