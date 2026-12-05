@@ -78,6 +78,16 @@
             "zh-Hans"
           ],
           "nsfw": false
+        },
+        {
+          "id": "gho6-aurora1-github-io",
+          "languages": [
+            "zh-Hans"
+          ],
+          "notes": "PaienNate/Narcissuweb 的再部署；含 1st、2nd 与终章。标题画面为日文ナルキッソス + 英文 narcissu，菜单与对白为简体中文。",
+          "nsfw": false,
+          "title": "Narcissu（中文网页版）",
+          "type": "internal"
         }
       ],
       "externalLinks": [

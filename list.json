@@ -215,7 +215,14 @@
     "sourceRepo": "Gho6/aurora1.github.io",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "287522e1100cfb909abef6887cf58dcbb1fcec4e",
-    "processedHeadSha": "df16b57259f2b70d9d0a6ab3da3c0f51deb54a6e"
+    "processedHeadSha": "df16b57259f2b70d9d0a6ab3da3c0f51deb54a6e",
+    "meta": {
+      "gameSlug": "narcissu",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-05",
+      "reviewedSourceHeadSha": "287522e1100cfb909abef6887cf58dcbb1fcec4e"
+    }
   },
   {
     "id": "uryankarl-myphrpg-maze-webpage",
