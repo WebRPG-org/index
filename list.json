@@ -32022,6 +32022,19 @@
     "reachabilityDetail": "https://webrpg.org/xymol-tsmgi/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "hassanexpo-tullus",
+    "title": "Tullus : Duality",
+    "repo": "https://github.com/HassanExpo/Tullus",
+    "owner": "HassanExpo",
+    "name": "Tullus",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-05T12:45:12.989Z",
+    "source": "github-code-search",
+    "sourcePath": "v4/index.html",
+    "plannedForkName": "HassanExpo-Tullus"
+  },
+  {
     "id": "minnnpannn9585-justinproj01-rpgmaker",
     "title": "TURN OF THE BLADE",
     "repo": "https://github.com/minnnpannn9585/JustinProj01_rpgmaker",
