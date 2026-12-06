@@ -12895,6 +12895,19 @@
     "reachabilityDetail": "https://webrpg.org/katai5plate-rpgmv-game-kanban/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "eymc-group-eymc-group-github-io",
+    "title": "eymc-group.github.io",
+    "repo": "https://github.com/Eymc-Group/eymc-group.github.io",
+    "owner": "Eymc-Group",
+    "name": "eymc-group.github.io",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-06T18:40:16.331Z",
+    "source": "github-code-search",
+    "sourcePath": "games/imported/gn-462-dead-plate/index.html",
+    "plannedForkName": "Eymc-Group-eymc-group.github.io"
+  },
+  {
     "id": "ovate-rmmv-skit-system",
     "title": "FaceChat",
     "repo": "https://github.com/ovate/RMMV-Skit-System",
