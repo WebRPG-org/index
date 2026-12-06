@@ -27374,6 +27374,19 @@
     "reachabilityDetail": "https://webrpg.org/Archeia-RuselandNessy/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "dangerousbear-saganweb",
+    "title": "Sagan",
+    "repo": "https://github.com/dangerousbear/SaganWeb",
+    "owner": "dangerousbear",
+    "name": "SaganWeb",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-06T22:00:16.506Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "dangerousbear-SaganWeb"
+  },
+  {
     "id": "thewhitecanvas-saintseiya-rmmv",
     "title": "Saint Seiya RPG MV",
     "repo": "https://github.com/TheWhiteCanvas/SaintSeiya_RMMV",
