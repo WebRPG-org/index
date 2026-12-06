@@ -32070,7 +32070,13 @@
     "sourceRepo": "HassanExpo/Tullus",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "884b685571e16f671c8c8b54c6a4ba1e270b47e2",
-    "processedHeadSha": "4407936bcb6e354185fa3ce428dee966e8e69c29"
+    "processedHeadSha": "4407936bcb6e354185fa3ce428dee966e8e69c29",
+    "meta": {
+      "gameSlug": "tullus-duality",
+      "playable": true,
+      "reviewedAt": "2026-12-06",
+      "reviewedSourceHeadSha": "884b685571e16f671c8c8b54c6a4ba1e270b47e2"
+    }
   },
   {
     "id": "minnnpannn9585-justinproj01-rpgmaker",

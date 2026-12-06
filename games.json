@@ -51165,6 +51165,98 @@
           "drama"
         ]
       }
+    },
+    "tullus-duality": {
+      "assessedAt": "2026-12-06",
+      "assessmentNote": "No external coverage found (web search 2026-12-06 returned only unrelated games named 'Duality'); GitHub repo 0 stars / 1 fork, created 2026-11-28; no Steam/itch/wiki record. Rating left blank: no reputation evidence. Popularity 1: no evidence of spread. Deployed build: 70 maps, 592 events, ~162 dialogue lines, 13 choices; web playtest 2026-12-06 confirmed title screen, New Game into guild-room opening map, movement and NPC dialogue, no errors; title background video fails to play but static title is fine. Note: the game is deployed at the pagesUrl root; in the repo it lives in the 'v4' folder; deployed data (70 maps) is older than the repo v4/data (78 maps).",
+      "assessmentSources": [
+        "https://github.com/HassanExpo/Tullus"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown"
+      },
+      "developers": [
+        {
+          "name": "HassanExpo",
+          "url": "https://github.com/HassanExpo"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-06",
+        "sources": [
+          "https://github.com/HassanExpo/Tullus",
+          "https://webrpg.org/HassanExpo-Tullus/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/HassanExpo/Tullus"
+        }
+      ],
+      "instances": [
+        {
+          "id": "hassanexpo-tullus",
+          "languages": [
+            "en"
+          ],
+          "notes": "Deployed at the pagesUrl root; in the source repo the game lives in the 'v4' folder.",
+          "title": "Tullus: Duality",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Chinese and Japanese titles are transliterations; no official translations were found.",
+          "overview": "Tullus: Duality is an RPG Maker MZ game by HassanExpo, first released in late November 2026 (repository created 2026-11-28; current version v4). Chapter I, 'The Town That Wasn't', is the story so far: time has started to come apart, travellers at the Crossroads Inn remember different weeks, snow falls out of season, and the town of Saragosa shifts between seasons and decades as you walk through it. The deployed build has 70 maps (the Adventurers' Guild, Town 1 and 2, Ruins, Forest, Tower Top Floor, Castle and more), 592 events, about 162 dialogue lines and 13 choice branches, plus a quest journal (J key) and an Achievements menu. Web playtest (2026-12-06): the title screen ('TULLUS: DUALITY', New Game / Continue / Options / Achievements) appeared after about 60-70 seconds of loading; New Game opened into a guild-room map, and movement and NPC dialogue worked with no errors. Two title-background video elements failed to play ('Unable to play media'), but the static title displays fine. No Steam/itch record; GitHub 0 stars.",
+          "summary": "An RPG Maker MZ fantasy RPG about a world where time is coming apart. At the Altar of Certitude in Tower Tullus a pillar of light falls and the city flickers into ruin; the town of Saragosa shifts between seasons and decades, and beneath it lie ruins that exist in every state at once. You take a job from the Adventurers' Guild, recruit the cleric Evie, the knight Lance and the sorcerer Tav, and face the Time Beast tearing the timestream apart - then wake one hundred years earlier."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "HassanExpo による RPG Maker MZ 製ゲーム（2026 年 11 月末に初公開、リポジトリ作成は 2026-11-28、現行バージョンは v4）。第 I 章「存在しなかった町」がこれまでの物語：時間がほころび始め、十字路の宿の旅人はそれぞれ違う週を覚えており、季節外れの雪が降り、サラゴサの町は歩くたびに季節や年代を移り変わる。配信版はマップ 70 枚（冒険者ギルド、町 1・2、遺跡、森、塔の最上階、城など）、イベント 592 件、台詞約 162 行、分岐 13 か所で、クエストジャーナル（J キー）と実績メニューも備える。Web 版の実測（2026-12-06）：約 60〜70 秒の読み込み後にタイトル画面（「TULLUS: DUALITY」、New Game / Continue / Options / Achievements）が表示され、ニューゲームでギルドの一室に入り、移動と NPC との会話は正常でエラーなし。タイトル背景の動画 2 件は再生できなかった（「Unable to play media」）が、静止画のタイトルは正常に表示される。Steam/itch への登録はなく、GitHub は 0 スター。",
+          "summary": "時間がほころび始めた世界を描く RPG Maker MZ 製ファンタジー RPG。塔トゥルスの確信の祭壇で光の柱が落ち、街は一瞬廃墟へと明滅する。サラゴサの町は季節や年代を移り変わり、その地下にはあらゆる状態で同時に存在する遺跡が広がる。冒険者ギルドから依頼を受け、僧侶エヴィ、騎士ランス、魔術師タヴを仲間にし、時間の流れを引き裂くタイムビーストに挑む——そして百年前の世界で目覚める。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "HassanExpo 制作的 RPG Maker MZ 游戏，2026 年 11 月底首次发布（仓库创建于 2026-11-28，当前版本 v4）。第一章「不存在的城镇」是目前的剧情：时间开始崩解，十字路口旅店的旅人记得不同的星期，雪在不合时令的时候落下，萨拉戈萨镇随着你的脚步在季节与年代之间变幻。部署版共 70 张地图（冒险者公会、城镇 1 与 2、遗迹、森林、塔顶、城堡等）、592 个事件、约 162 行对白、13 处分支选项，另有任务日志（J 键）与成就菜单。实测（2026-12-06）：约 60–70 秒加载后出标题画面（「TULLUS: DUALITY」，New Game / Continue / Options / Achievements），新游戏进入公会房间开场地图，移动与 NPC 对话正常，无报错。标题背景视频有 2 处无法播放（「Unable to play media」），但静态标题显示正常。无 Steam/itch 记录，GitHub 0 stars。",
+          "summary": "一款关于时间开始崩解的世界的 RPG Maker MZ 奇幻 RPG。在图勒斯塔的确信祭坛上，一道光柱落下，城市在一瞬间闪烁成废墟；萨拉戈萨镇随着你的脚步在季节与年代之间变幻，镇下是同时以每种状态存在的遗迹。你从冒险者公会接下委托，招募牧师艾薇、骑士兰斯与术士塔芙，直面撕裂时间流的时间兽——然后在一百年前醒来。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/HassanExpo-Tullus/cover.png"
+      },
+      "originalTitle": "Tullus: Duality",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "tullus-duality",
+      "taxonomy": {
+        "contentType": "demo",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "exploration",
+          "quest journal",
+          "turn-based battles"
+        ],
+        "themes": [
+          "fantasy",
+          "mystery"
+        ]
+      },
+      "translatedTitles": {
+        "ja": "トゥルス：デュアリティ",
+        "zh-Hans": "图勒斯：二元性"
+      }
     }
   }
 }
