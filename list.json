@@ -27386,7 +27386,6 @@
     "discoveredAt": "2026-12-06T22:00:16.506Z",
     "source": "github-code-search",
     "sourcePath": "index.html",
-    "plannedForkName": "dangerousbear-SaganWeb",
     "checkedAt": "2026-12-07T06:43:58.682Z",
     "forkName": "dangerousbear-SaganWeb",
     "invalidReason": "No RPG Maker MV/MZ HTML entry point loading js/main.js was found.",
