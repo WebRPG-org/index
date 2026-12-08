@@ -10325,6 +10325,19 @@
     "validationScore": 0
   },
   {
+    "id": "damonrosshutchins-boop-dr-seuss-moives-games-test",
+    "title": "DEAD PLATE",
+    "repo": "https://github.com/damonrosshutchins-boop/Dr-seuss-Moives-Games-test",
+    "owner": "damonrosshutchins-boop",
+    "name": "Dr-seuss-Moives-Games-test",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-08T08:30:22.502Z",
+    "source": "github-code-search",
+    "sourcePath": "games/dead-plate/index.html",
+    "plannedForkName": "damonrosshutchins-boop-Dr-seuss-Moives-Games-test"
+  },
+  {
     "id": "diegutd-boop-dogs",
     "title": "DEAD PLATE",
     "repo": "https://github.com/diegutd-boop/dogs",
