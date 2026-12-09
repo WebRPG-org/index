@@ -16658,7 +16658,6 @@
     "discoveredAt": "2026-12-09T16:25:25.397Z",
     "source": "github-code-search",
     "sourcePath": "iframe/667-fix.html",
-    "plannedForkName": "idkdl-idkdl.github.io",
     "checkedAt": "2026-12-09T16:35:44.279Z",
     "forkName": "idkdl-idkdl.github.io",
     "invalidReason": "Repository has 2975 HTML files, exceeding the 500 file limit."
