@@ -16648,6 +16648,19 @@
     "reachabilityDetail": "https://webrpg.org/Donais04-ISATArchipelago/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "idkdl-idkdl-github-io",
+    "title": "IN STARS AND TIME v1.0.6.3",
+    "repo": "https://github.com/idkdl/idkdl.github.io",
+    "owner": "idkdl",
+    "name": "idkdl.github.io",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-09T16:25:25.397Z",
+    "source": "github-code-search",
+    "sourcePath": "iframe/667-fix.html",
+    "plannedForkName": "idkdl-idkdl.github.io"
+  },
+  {
     "id": "obitocourage-commits-solid-dollop",
     "title": "IN STARS AND TIME v1.0.6.3",
     "repo": "https://github.com/ObitoCourage-commits/solid-dollop",
