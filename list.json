@@ -16095,6 +16095,19 @@
     "reachabilityDetail": "https://webrpg.org/discus-sions-The-Fall-PREVIEW1/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "drwhomust-hazzy",
+    "title": "Hazzy",
+    "repo": "https://github.com/Drwhomust/hazzy",
+    "owner": "Drwhomust",
+    "name": "hazzy",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-10T05:45:22.647Z",
+    "source": "github-code-search",
+    "sourcePath": "HazzyGame/index.html",
+    "plannedForkName": "Drwhomust-hazzy"
+  },
+  {
     "id": "pbkn-hbd-rpg",
     "title": "HBD-RPG",
     "repo": "https://github.com/pbkn/hbd-rpg",
