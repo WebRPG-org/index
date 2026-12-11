@@ -16116,7 +16116,13 @@
     "sourceRepo": "Drwhomust/hazzy",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "9da340f2598254a4c842b212e6c4b2fb070f9fd7",
-    "processedHeadSha": "d324dea641c8a18806c4a81e241bec64ad6c183e"
+    "processedHeadSha": "d324dea641c8a18806c4a81e241bec64ad6c183e",
+    "meta": {
+      "gameSlug": "hazzy",
+      "playable": true,
+      "reviewedAt": "2026-12-11",
+      "reviewedSourceHeadSha": "9da340f2598254a4c842b212e6c4b2fb070f9fd7"
+    }
   },
   {
     "id": "pbkn-hbd-rpg",

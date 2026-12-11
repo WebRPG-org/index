@@ -51257,6 +51257,109 @@
         "ja": "トゥルス：デュアリティ",
         "zh-Hans": "图勒斯：二元性"
       }
+    },
+    "hazzy": {
+      "assessedAt": "2026-12-11",
+      "assessmentNote": "itch.io page (drnightcrawler.itch.io/hazzy) with devlogs, Discord and wiki; GitHub repo 3 stars / 1 fork, 496 commits, 17 releases, created 2024-08-23. README states development has stopped and the game is unfinished, ending on a cliffhanger; 2025-03-10 devlog says the RPG Maker version is too buggy to keep working on and is being rewritten ('Fixed hazmat suit', now Lua/LÖVE2D). Repo HazzyGame/data: 50 maps, 726 events, ~1032 dialogue lines — substantial content, not a shell. Web playtest 2026-12-11: ~30 s load to English title screen 'HAZZY' (the A is a red heart), New file → warning screen → long intro → How to play → name entry (default 'Hazzy') → 'NOW WAKE UP' → opening map; movement and menu worked, no errors; a disabled video element reports 'Unable to play media' but does not affect play. Rating left blank: no review or rating evidence found. Popularity 2: itch page + devlogs + Discord/wiki show some spread in the Kaiju Paradise community, but no press, Steam, or wider coverage. NSFW unknown: itch warns of bad language and transfur themes, but no explicit sexual content or 18+ marking was found.",
+      "assessmentSources": [
+        "https://github.com/Drwhomust/hazzy",
+        "https://drnightcrawler.itch.io/hazzy",
+        "https://drnightcrawler.itch.io/hazzy/devlog/903286/development-update-3102025"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown",
+        "warnings": [
+          "strong language",
+          "transformation themes"
+        ]
+      },
+      "developers": [
+        {
+          "name": "Drwhomust",
+          "url": "https://github.com/Drwhomust"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-11",
+        "sources": [
+          "https://github.com/Drwhomust/hazzy",
+          "https://drnightcrawler.itch.io/hazzy",
+          "https://webrpg.org/Drwhomust-hazzy/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/Drwhomust/hazzy"
+        },
+        {
+          "label": "itch.io page",
+          "type": "official",
+          "url": "https://drnightcrawler.itch.io/hazzy"
+        }
+      ],
+      "instances": [
+        {
+          "id": "drwhomust-hazzy",
+          "languages": [
+            "en"
+          ],
+          "notes": "Deployed at the pagesUrl root; in the source repo the game lives in the 'HazzyGame' folder.",
+          "title": "Hazzy",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Chinese and Japanese titles are transliterations; no official translations were found.",
+          "overview": "Hazzy is an RPG Maker MV fan game by Drwhomust, crossing the Roblox game Kaiju Paradise with Undertale. You play a scientist who went into an underground laboratory to collect samples and was transformed into a goo creature before reaching safety — but kept your mind — and must use your new body to escape the lab before the others mistake you for an ordinary goo trying to escape. The game warns up front that it takes control of your computer for fourth-wall breaks, and that it contains bad language and transformation ('transfur') themes. Its battle system is Undertale-style (SumRndmDde's plugin, modified by the author), and the soundtrack and some assets are Toby Fox's. The source repository (created 2024-08-23; 496 commits, 17 releases, 3 stars) holds 50 maps, 726 events and about 1,032 dialogue lines, so this is a substantial unfinished game rather than a shell — but the README states development has stopped and the game ends on a cliffhanger, and a March 2025 devlog says the RPG Maker version is too buggy to keep working on and is being rewritten from scratch ('Fixed hazmat suit', now in Lua/LÖVE2D). The game also has an itch.io page with devlogs, a Discord server and a wiki. Web playtest (2026-12-11): after about 30 seconds the English title screen ('HAZZY', the A drawn as a red heart; New file / Load file / Options / Exit) appeared; New file led through a warning screen, a long intro, a 'How to play' screen and a name entry (default 'Hazzy') into the opening map, where movement and the menu worked with no errors. No Steam record and no review scores were found.",
+          "summary": "An unfinished RPG Maker MV fan game crossing Kaiju Paradise with Undertale: a scientist transformed into a goo creature — mind intact — must escape the underground lab before being mistaken for an ordinary goo. Undertale-style battles, fourth-wall breaks, and a story that ends on a cliffhanger; development has stopped."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "Drwhomust による RPG Maker MV 製ファンゲーム。Roblox の『Kaiju Paradise』と『Undertale』を掛け合わせた作品。プレイヤーはサンプル採取のために地下研究所へ入った科学者で、安全な場所にたどり着く前にグー生命体へと変身させられてしまう——しかし意識は保たれたまま。普通のグーと間違えられる前に、新しい体を使って研究所から脱出しなければならない。ゲーム開始時に「第四の壁を破るためにコンピュータを制御する」「汚い言葉や変身（transfur）要素を含む」と警告される。バトルシステムは Undertale 風（SumRndmDde のプラグインを作者が改変）、音楽や一部素材は Toby Fox のもの。ソースリポジトリ（2024-08-23 作成、496 コミット、17 リリース、3 スター）にはマップ 50 枚、イベント 726 件、台詞約 1,032 行があり、空っぽのデモではなく実質的な内容のある未完成ゲームである。ただし README によれば開発は停止し、物語はクリフハンガーで終わる。2025 年 3 月の開発日誌では RPG Maker 版はバグが多すぎて作業を続けられず、ゼロから書き直し中（「Fixed hazmat suit」、現在は Lua/LÖVE2D）とされている。itch.io ページ（開発日誌あり）、Discord サーバー、Wiki もある。Web 版の実測（2026-12-11）：約 30 秒で英語のタイトル画面（「HAZZY」、A は赤いハート、New file / Load file / Options / Exit）が表示され、ニューゲームでは警告画面、長い導入、「How to play」、名前入力（初期値「Hazzy」）を経て開始マップに入り、移動とメニューは正常でエラーなし。Steam への登録やレビュースコアは見つからなかった。",
+          "summary": "『Kaiju Paradise』と『Undertale』を掛け合わせた未完成の RPG Maker MV 製ファンゲーム。グー生命体に変身させられながらも意識を保った科学者が、普通のグーと間違えられる前に地下研究所からの脱出を目指す。Undertale 風バトルと第四の壁破りがあり、物語はクリフハンガーで終わる。開発は停止している。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "Drwhomust 制作的 RPG Maker MV 同人游戏，融合了 Roblox 游戏《Kaiju Paradise》与《Undertale》。你扮演一名科学家，为采集样本进入地下实验室，却在抵达安全区之前被转化成了一只 goo 生物——但意识尚存——必须在被其他人当成普通 goo 之前，用这副新身体逃出实验室。游戏开场即警告：会通过控制你的电脑来实现打破第四面墙的效果，且包含粗话与变形（transfur）题材。战斗系统为 Undertale 风格（SumRndmDde 的插件，经作者修改），音乐与部分素材来自 Toby Fox。源仓库（创建于 2024-08-23，496 次提交、17 个版本、3 stars）内有 50 张地图、726 个事件、约 1032 行对白，是内容充实的未完成游戏，而非空壳——但 README 说明开发已停止，剧情止于悬念结尾；2025 年 3 月的开发日志称 RPG Maker 版 bug 太多难以继续，正在从头重写（代号「Fixed hazmat suit」，现用 Lua/LÖVE2D）。游戏另有 itch.io 页面（含开发日志）、Discord 服务器与 Wiki。实测（2026-12-11）：约 30 秒加载出英文标题画面（「HAZZY」，字母 A 画成一颗红心；New file / Load file / Options / Exit），新游戏依次经过警告画面、较长的开场剧情、「How to play」操作说明、名字输入（默认「Hazzy」）后进入开场地图，移动与菜单正常，无报错。未找到 Steam 记录与评测分数。",
+          "summary": "一款未完成的 RPG Maker MV 同人游戏，融合《Kaiju Paradise》与《Undertale》：被转化成 goo 生物却保留意识的科学家，必须在被当成普通 goo 之前逃出地下实验室。Undertale 风格战斗、打破第四面墙，剧情止于悬念，开发已停止。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/Drwhomust-hazzy/cover.png"
+      },
+      "originalTitle": "Hazzy",
+      "popularity": 2,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "hazzy",
+      "taxonomy": {
+        "contentType": "demo",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "exploration",
+          "turn-based battles"
+        ],
+        "themes": [
+          "fantasy",
+          "sci-fi"
+        ]
+      },
+      "translatedTitles": {
+        "ja": "ハジー",
+        "zh-Hans": "哈兹"
+      }
     }
   }
 }
