@@ -13837,6 +13837,19 @@
     "reachabilityDetail": "https://webrpg.org/batnow94-All-FNaFb-Locations-MV/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "someguy-git-all-fnafb-locations-mv",
+    "title": "FNaFb MV Maps",
+    "repo": "https://github.com/someguy-git/All-FNaFb-Locations-MV",
+    "owner": "someguy-git",
+    "name": "All-FNaFb-Locations-MV",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-12T12:10:17.655Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "someguy-git-All-FNaFb-Locations-MV"
+  },
+  {
     "id": "sombriks-foo-bar-tales",
     "title": "Foo Bar Tales",
     "repo": "https://github.com/sombriks/foo-bar-tales",
