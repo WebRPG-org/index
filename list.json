@@ -25534,6 +25534,19 @@
     "reachabilityDetail": "https://webrpg.org/sinonymousx-rpgMakerTest/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "onemoresn-scion",
+    "title": "Project3",
+    "repo": "https://github.com/onemoresn/Scion",
+    "owner": "onemoresn",
+    "name": "Scion",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-12T17:44:55.150Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "onemoresn-Scion"
+  },
+  {
     "id": "pascal-the-elf-project-h5",
     "title": "Project3",
     "repo": "https://github.com/pascal-the-elf/Project-H5",
