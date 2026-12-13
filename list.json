@@ -18886,6 +18886,19 @@
     "reachabilityDetail": "https://webrpg.org/LiberatedPixelCup-RPG_Maker_MZ_LPC_Starter_Kit/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "mulosbron-game-dev-skills",
+    "title": "LPC",
+    "repo": "https://github.com/mulosbron/game-dev-skills",
+    "owner": "mulosbron",
+    "name": "game-dev-skills",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-13T07:00:16.489Z",
+    "source": "github-code-search",
+    "sourcePath": "libraries/com.github.liberatedpixelcup.rpg_maker_mz_lpc_starter_kit/LPC/index.html",
+    "plannedForkName": "mulosbron-game-dev-skills"
+  },
+  {
     "id": "miguelarcjr-lucys-hotel",
     "title": "Lucy's Hotel 2",
     "repo": "https://github.com/miguelarcjr/lucys-hotel",
