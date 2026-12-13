@@ -51360,6 +51360,102 @@
         "ja": "ハジー",
         "zh-Hans": "哈兹"
       }
+    },
+    "scion": {
+      "aliases": {
+        "en": [
+          "Scion"
+        ]
+      },
+      "assessedAt": "2026-12-13",
+      "assessmentNote": "GitHub repo onemoresn/Scion: 3 commits, 0 stars, 1 fork, no README, created 2026-08-02; gameTitle in System.json is the generic 'Project3', locale en_US, so slug 'scion' comes from the repository name and 'Scion' is recorded as an English alias. Data: 16 maps (Intro 'Year 2500', Skylark settlement, Mission 1-3 floors, Verdant Reach + forest interiors, armor shop, studio apartment), 87 events, ~153 dialogue lines, encounters in Verdant Reach; only actor 1 (Lance) is named, other party slots are blank, and the Mission floor maps have no events yet, so this is an unfinished demo with real content, not a shell. Custom plugins: FitToScreen and LanceRusoTTS (local voice-clip TTS for Lance/Ruso/Blake). Web playtest 2026-12-13: ~30 s load to English title screen 'Project3' (New Game / Continue greyed / Options); New Game opened with a Year 2500 space intro, then the Skylark map with NPCs; movement and NPC dialogue worked, no errors. Web search found no Steam/itch/press record for this game (same-name results are unrelated), so popularity 1 and rating left blank (no review evidence). NSFW unknown: nothing adult seen in the opening or data sampled, later content not verified.",
+      "assessmentSources": [
+        "https://github.com/onemoresn/Scion",
+        "https://webrpg.org/onemoresn-Scion/"
+      ],
+      "contentAdvisory": {
+        "nsfw": "unknown"
+      },
+      "developers": [
+        {
+          "name": "onemoresn",
+          "url": "https://github.com/onemoresn"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-13",
+        "sources": [
+          "https://github.com/onemoresn/Scion",
+          "https://webrpg.org/onemoresn-Scion/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/onemoresn/Scion"
+        }
+      ],
+      "instances": [
+        {
+          "id": "onemoresn-scion",
+          "languages": [
+            "en"
+          ],
+          "notes": "Title screen and System.json gameTitle read 'Project3'; the source repository is named 'Scion'.",
+          "title": "Project3",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Chinese and Japanese titles are literal renderings of the in-game title 'Project3'; no official translations were found. 'Scion' is the repository name, recorded as an alias.",
+          "overview": "Project3 (repository name: Scion) is an unfinished English sci-fi RPG Maker MZ demo by onemoresn. It opens in the year 2500 with a spaceship intro, then puts you in control of Lance, described in dialogue as a crash survivor and the sole survivor of an expedition, arriving at Skylark, a settlement of metal shelters, landing pads, supply crates and glowing towers, where Blake handles regional travel. The source repository (3 commits, 0 stars, no README) contains 16 maps — the Intro, Skylark, three mission buildings (Voltex, Edot, Samata), the Verdant Reach forest with random encounters, an armor shop and a studio apartment — with 87 events and about 153 dialogue lines, plus a custom text-to-speech plugin voicing Lance, Ruso and Blake from local clips. It is clearly a work in progress: only Lance is named in the actor database, the other party slots are blank, and the mission floor maps have no events yet. Web playtest (2026-12-13): the English title screen loaded in about 30 seconds, New Game ran the opening cutscene into the Skylark map, and movement and NPC dialogue worked with no errors. No Steam, itch.io or press record was found.",
+          "summary": "An unfinished English sci-fi RPG Maker MZ demo: in the year 2500, crash survivor Lance reaches the Skylark settlement and takes on missions, with a custom voice-clip TTS plugin. Real content (16 maps, ~153 dialogue lines) but clearly a work in progress."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "overview": "『Project3』（リポジトリ名：Scion）は、onemoresn による未完成の英語SF RPG Maker MZ デモ。2500年の宇宙船イントロで始まり、墜落事故の生存者で探検隊唯一の生き残りとされる Lance を操作して、金属シェルター、着陸パッド、補給クレート、光るタワーからなる集落 Skylark に到着する。地域移動を担当するのは Blake。ソースリポジトリ（3コミット、0スター、READMEなし）には16枚のマップ——Intro、Skylark、3つのミッション棟（Voltex、Edot、Samata）、ランダムエンカウントのある森 Verdant Reach、防具屋、スタジオアパートメント——があり、イベント87件、台詞約153行、Lance・Ruso・Blake の声をローカル音声クリップで再生する自作TTSプラグインも含まれる。アクターデータベースで名前があるのは Lance のみで、他のパーティ枠は空欄、ミッション棟のフロアマップにはまだイベントがないなど、制作途中の作品である。Web版実測（2026-12-13）：英語タイトル画面が約30秒で表示され、ニューゲームでオープニングから Skylark マップに入り、移動とNPCとの会話がエラーなく動作した。Steam、itch.io、メディアでの記録は見つからなかった。",
+          "summary": "未完成の英語SF RPG Maker MZ デモ。2500年、墜落事故の生存者 Lance が集落 Skylark にたどり着き、ミッションに挑む。自作の音声クリップTTSプラグイン付き。16マップ・台詞約153行の実質的な内容があるが、制作途中である。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "overview": "《Project3》（仓库名 Scion）是 onemoresn 制作的未完成英文科幻 RPG Maker MZ demo。游戏以 2500 年的飞船开场开始，玩家操作 Lance——对白中称他是坠毁事故的幸存者、探险队唯一生还者——抵达由金属庇护所、停机坪、补给箱与发光高塔组成的聚落 Skylark，负责区域交通的是 Blake。源仓库（3 次提交、0 stars、无 README）内有 16 张地图：Intro、Skylark、三栋任务建筑（Voltex、Edot、Samata）、带随机遇敌的 Verdant Reach 森林、防具店与单间公寓，共 87 个事件、约 153 行对白，另有一个用本地语音片段为 Lance、Ruso、Blake 配音的自制 TTS 插件。作品明显尚在制作中：角色数据库里只有 Lance 有名字，其余队伍栏位为空，任务建筑的楼层地图还没有事件。实测（2026-12-13）：约 30 秒加载出英文标题画面，新游戏经开场过场进入 Skylark 地图，移动与 NPC 对话正常，无报错。未找到 Steam、itch.io 或媒体记录。",
+          "summary": "未完成的英文科幻 RPG Maker MZ demo：2500 年，坠毁幸存者 Lance 抵达 Skylark 聚落并接取任务，带自制语音片段 TTS 插件。16 张地图、约 153 行对白，内容真实但尚在制作中。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/onemoresn-Scion/cover.png"
+      },
+      "originalTitle": "Project3",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "scion",
+      "taxonomy": {
+        "contentType": "demo",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "exploration",
+          "turn-based battles"
+        ],
+        "themes": [
+          "sci-fi"
+        ]
+      },
+      "translatedTitles": {
+        "ja": "プロジェクト3",
+        "zh-Hans": "项目3"
+      }
     }
   }
 }

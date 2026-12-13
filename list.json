@@ -25557,7 +25557,13 @@
     "sourceRepo": "onemoresn/Scion",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "bc20b73bcbb1d89f5ce464da2c882cfedf814a99",
-    "processedHeadSha": "403c644548e36f72c5af78fea90e0e127e34412b"
+    "processedHeadSha": "403c644548e36f72c5af78fea90e0e127e34412b",
+    "meta": {
+      "gameSlug": "scion",
+      "playable": true,
+      "reviewedAt": "2026-12-13",
+      "reviewedSourceHeadSha": "bc20b73bcbb1d89f5ce464da2c882cfedf814a99"
+    }
   },
   {
     "id": "pascal-the-elf-project-h5",
