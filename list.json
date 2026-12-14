@@ -2284,6 +2284,19 @@
     "reachabilityDetail": "https://webrpg.org/klsdf-Get-Free-JavaScript-Learning-Materials/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "fantasyzeroxyz-test-rpgmz",
+    "title": "模拟器测试",
+    "repo": "https://github.com/FantasyzeroXYZ/test-rpgmz",
+    "owner": "FantasyzeroXYZ",
+    "name": "test-rpgmz",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-14T10:30:17.393Z",
+    "source": "github-code-search",
+    "sourcePath": "public/test.html",
+    "plannedForkName": "FantasyzeroXYZ-test-rpgmz"
+  },
+  {
     "id": "kyouka8234-magical-girl-celesphonia",
     "title": "魔法少女苍蓝星",
     "repo": "https://github.com/NeonNoirU/mfsnclx",
