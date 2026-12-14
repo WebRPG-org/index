@@ -2294,7 +2294,6 @@
     "discoveredAt": "2026-12-14T10:30:17.393Z",
     "source": "github-code-search",
     "sourcePath": "public/test.html",
-    "plannedForkName": "FantasyzeroXYZ-test-rpgmz",
     "checkedAt": "2026-12-14T13:59:52.598Z",
     "forkName": "FantasyzeroXYZ-test-rpgmz",
     "invalidReason": "No RPG Maker MV/MZ HTML entry point loading js/main.js was found.",
