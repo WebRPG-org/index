@@ -5824,6 +5824,19 @@
     "reachabilityDetail": "https://webrpg.org/GenGames-66JamSubmissions/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "mfonn-biocircuit-webpage",
+    "title": "Balancee",
+    "repo": "https://github.com/Mfonn/biocircuit-webpage",
+    "owner": "Mfonn",
+    "name": "biocircuit-webpage",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-14T07:10:15.364Z",
+    "source": "github-code-search",
+    "sourcePath": "Downloads/Balancee/index.html",
+    "plannedForkName": "Mfonn-biocircuit-webpage"
+  },
+  {
     "id": "maxwin-studios-balintataw",
     "title": "Balintataw",
     "repo": "https://github.com/MaxWin-Studios/balintataw",
