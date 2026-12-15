@@ -5864,7 +5864,12 @@
     "sourceRepo": "Mfonn/biocircuit-webpage",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "e9bf660e0b0803af592a3694975afd8e8dad94e5",
-    "processedHeadSha": "61b5bfe5b28ba7d792a23df270b5ee6a675a65f9"
+    "processedHeadSha": "61b5bfe5b28ba7d792a23df270b5ee6a675a65f9",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2026-12-15",
+      "reviewedSourceHeadSha": "e9bf660e0b0803af592a3694975afd8e8dad94e5"
+    }
   },
   {
     "id": "maxwin-studios-balintataw",
