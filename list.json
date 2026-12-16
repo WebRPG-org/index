@@ -25277,6 +25277,19 @@
     "reachabilityDetail": "https://webrpg.org/ThatTakashi-Tales-of-Arcadia/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "vamyvamizy-novaris",
+    "title": "Project1",
+    "repo": "https://github.com/VamyVamizy/Novaris",
+    "owner": "VamyVamizy",
+    "name": "Novaris",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-16T18:20:17.104Z",
+    "source": "github-code-search",
+    "sourcePath": "rmmz/distribution/Project1/index.html",
+    "plannedForkName": "VamyVamizy-Novaris"
+  },
+  {
     "id": "x451f-campus-rpg",
     "title": "Project1",
     "repo": "https://github.com/x451F/Campus-RPG",
