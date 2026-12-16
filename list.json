@@ -4810,6 +4810,19 @@
     "reachabilityDetail": "https://webrpg.org/okshaone-loop/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "mrhey111-aequoria",
+    "title": "Aequoria und die Große Waage",
+    "repo": "https://github.com/MrHEY111/aequoria",
+    "owner": "MrHEY111",
+    "name": "aequoria",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-16T15:00:30.267Z",
+    "source": "github-code-search",
+    "sourcePath": "v/4.2/index.html",
+    "plannedForkName": "MrHEY111-aequoria"
+  },
+  {
     "id": "frostytoast37-frostytoast37-github-io",
     "title": "AGBOUND (DEMO)",
     "repo": "https://github.com/FrostyToast37/frostytoast37.github.io",
