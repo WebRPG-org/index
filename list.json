@@ -10707,6 +10707,19 @@
     "validationScore": 50
   },
   {
+    "id": "love-buggedd-mattavern",
+    "title": "DEAD PLATE",
+    "repo": "https://github.com/love-buggedd/mattavern",
+    "owner": "love-buggedd",
+    "name": "mattavern",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-16T22:35:15.607Z",
+    "source": "github-code-search",
+    "sourcePath": "ports/external-ports/exzuyfiiruktyohwh.html",
+    "plannedForkName": "love-buggedd-mattavern"
+  },
+  {
     "id": "markovityk-osmium",
     "title": "DEAD PLATE",
     "repo": "https://github.com/MarkoVityk/Osmium",
