@@ -3697,6 +3697,19 @@
     "reachabilityDetail": "https://webrpg.org/Cos3915-kksalldemo/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "mattowen21-taipoliterarytrail2d",
+    "title": "香港文學在大埔（懷舊試玩版）",
+    "repo": "https://github.com/mattowen21/taipoliterarytrail2D",
+    "owner": "mattowen21",
+    "name": "taipoliterarytrail2D",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-17T21:00:26.044Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "mattowen21-taipoliterarytrail2D"
+  },
+  {
     "id": "cara-ko-rpg",
     "title": "小布RPG",
     "repo": "https://github.com/cara-ko/-RPG",
