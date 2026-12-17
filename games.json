@@ -51456,6 +51456,106 @@
         "ja": "プロジェクト3",
         "zh-Hans": "项目3"
       }
+    },
+    "aequoria-und-die-grosse-waage": {
+      "aliases": {
+        "de": [
+          "Aequoria und die Grosse Waage"
+        ]
+      },
+      "assessedAt": "2026-12-17",
+      "assessmentNote": "No external coverage found (web search 2026-12-17 returned only unrelated linear-equation teaching pages); GitHub repo 0 stars / 1 fork, created 2026-12-13, no README, description 'Lernspiel zu linearen Gleichungen (Webfassung)'; no Steam/itch/wiki record. Rating left blank: no reputation evidence. Popularity 1: no evidence of spread. Deployed build: 10 maps, 143 events, ~495 German dialogue lines, 22 choices, 9 scripted battles, complete ending; web playtest 2026-12-17 confirmed German title screen (v4.3, © 2026 F. Heyne, CC BY-NC-SA 4.0), New Game opening, naming and movement, no errors. Chinese/English/Japanese titles are translations, not official.",
+      "assessmentSources": [
+        "https://github.com/MrHEY111/aequoria"
+      ],
+      "contentAdvisory": {
+        "nsfw": false
+      },
+      "developers": [
+        {
+          "name": "MrHEY111",
+          "url": "https://github.com/MrHEY111"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-17",
+        "sources": [
+          "https://github.com/MrHEY111/aequoria",
+          "https://webrpg.org/MrHEY111-aequoria/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/MrHEY111/aequoria"
+        }
+      ],
+      "instances": [
+        {
+          "id": "mrhey111-aequoria",
+          "languages": [
+            "de"
+          ],
+          "title": "Aequoria und die Große Waage",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Chinese, English and Japanese titles are translations; no official translations were found.",
+          "overview": "A German learning game by MrHEY111 (repository description: a web version of a learning game about linear equations; title screen shows v4.3, © 2026 F. Heyne, CC BY-NC-SA 4.0; repository created 2026-12-13). The deployed build has 10 maps (the village of Aequoria, your home, the reckoning room, the smithy, the Whispering Forest, the old mine, the Cloud Tower and more), 143 events, about 495 lines of German dialogue, 22 choices and 9 scripted battles, with a complete ending ('~ ENDE ~' in the data). Equation problems are woven into quests: for example a villager carries 4 buckets per trip plus 3 in the evening, 23 in total, and you must pick 4x + 3 = 23 and solve for x, with targeted hints for wrong answers. Web playtest (2026-12-17): loaded straight to the German title screen (Neues Spiel / Fortsetzen / Optionen), New Game led through the opening narration, appearance and naming into the starting room; movement worked with no errors. No Steam/itch/media coverage found; GitHub 0 stars.",
+          "summary": "A German RPG Maker MZ educational RPG: the Great Scales have tipped and their three counterweights are stolen. As apprentice to Libra, master of the scales, you solve villagers' problems with linear equations across the village, forest, mine and cloud tower to recover the weights and face the thief Malus."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "中国語・英語・日本語のタイトルは意訳で、公式訳名は見つからなかった。",
+          "overview": "MrHEY111 によるドイツ語の学習ゲーム（リポジトリ説明：一次方程式の学習ゲーム Web 版。タイトル画面に v4.3、© 2026 F. Heyne、CC BY-NC-SA 4.0 と表示。リポジトリ作成は 2026-12-13）。配信版はマップ 10 枚（Aequoria 村、自宅、計算の間、鍛冶屋、ささやきの森、古い鉱山、雲の塔など）、イベント 143 件、ドイツ語の台詞約 495 行、選択肢 22 か所、スクリプト戦闘 9 回で、完全な結末（データ内に「~ ENDE ~」）を持つ。方程式の問題がクエストに組み込まれている。例えば村人が 1 回に 4 桶、夕方にさらに 3 桶、合計 23 桶を運ぶ場面では 4x + 3 = 23 を選んで x を求め、誤答には的を絞ったヒントが出る。Web 版実測（2026-12-17）：ドイツ語のタイトル画面（Neues Spiel / Fortsetzen / Optionen）に自動で読み込まれ、ニューゲームから導入ナレーション、外見・名前入力を経て開始マップに入り、移動も正常でエラーなし。Steam/itch/メディアの記録はなく、GitHub は 0 スター。",
+          "summary": "ドイツ語の RPG Maker MZ 製教育 RPG。大いなる天秤が傾き、3つの平衡のおもりが盗まれた。天秤の師 Libra の弟子として、村・森・鉱山・雲の塔で一次方程式を使って村人の悩みを解き、おもりを取り戻して盗人 Malus に立ち向かう。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "中、英、日标题为意译，无官方译名。",
+          "overview": "MrHEY111 制作的德语学习游戏（仓库描述：线性方程学习游戏 Web 版；标题画面标注 v4.3、© 2026 F. Heyne、CC BY-NC-SA 4.0；仓库创建于 2026-12-13）。部署版共 10 张地图（Aequoria 村、你的家、算术间、铁匠铺、低语森林、旧矿山、云塔等）、143 个事件、约 495 行德语对白、22 处选项与 9 场脚本战斗，剧情有完整结局（数据中含「~ ENDE ~」）。玩法把方程题嵌入任务：例如村民每趟提 4 桶水、傍晚再提 3 桶、共 23 桶，玩家要选出 4x + 3 = 23 并求出 x，答错会得到针对性的提示。实测（2026-12-17）：自动加载到德语标题画面（Neues Spiel / Fortsetzen / Optionen 等），新游戏经开场旁白、外观与取名后进入室内地图，移动正常，无报错。网搜未见 Steam/itch/媒体记录，GitHub 0 stars。",
+          "summary": "一款德语 RPG Maker MZ 教学 RPG：大天平倾斜、三块平衡砝码失窃，你作为天平大师 Libra 的学徒，在村庄、森林、矿山与云塔中用一元一次方程解开村民的难题，找回砝码并直面盗贼 Malus。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/MrHEY111-aequoria/cover.png"
+      },
+      "originalTitle": "Aequoria und die Große Waage",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "aequoria-und-die-grosse-waage",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "linear equations",
+          "quiz",
+          "turn-based battles",
+          "exploration"
+        ],
+        "themes": [
+          "educational",
+          "fantasy"
+        ]
+      },
+      "translatedTitles": {
+        "en": "Aequoria and the Great Scales",
+        "ja": "エクオリアと大いなる天秤",
+        "zh-Hans": "埃夸里亚与大天平"
+      }
     }
   }
 }

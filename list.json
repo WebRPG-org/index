@@ -4833,7 +4833,14 @@
     "sourceRepo": "MrHEY111/aequoria",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "5ee79f49a57e19963c198b89b0d290c0dcfa685b",
-    "processedHeadSha": "a19955784f53a8a84e77bf6589c52832a1ec6623"
+    "processedHeadSha": "a19955784f53a8a84e77bf6589c52832a1ec6623",
+    "meta": {
+      "gameSlug": "aequoria-und-die-grosse-waage",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-17",
+      "reviewedSourceHeadSha": "5ee79f49a57e19963c198b89b0d290c0dcfa685b"
+    }
   },
   {
     "id": "frostytoast37-frostytoast37-github-io",
@@ -25310,7 +25317,12 @@
     "sourceRepo": "VamyVamizy/Novaris",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "ebc7e4235164f7e61b7f1a194167106ad59eb344",
-    "processedHeadSha": "ca93c5e0adcdd732efe1359166afd7ddf002b30f"
+    "processedHeadSha": "ca93c5e0adcdd732efe1359166afd7ddf002b30f",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2026-12-17",
+      "reviewedSourceHeadSha": "ebc7e4235164f7e61b7f1a194167106ad59eb344"
+    }
   },
   {
     "id": "x451f-campus-rpg",
