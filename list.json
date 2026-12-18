@@ -5524,6 +5524,19 @@
     "reachabilityDetail": "https://webrpg.org/Retro-Muffins-Arcadia/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "leandroalecrim-arena",
+    "title": "Arena",
+    "repo": "https://github.com/leandroalecrim/Arena",
+    "owner": "leandroalecrim",
+    "name": "Arena",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-18T22:45:22.124Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "leandroalecrim-Arena"
+  },
+  {
     "id": "tjsp-lalecrim-arena",
     "title": "Arena",
     "repo": "https://github.com/tjsp-lalecrim/Arena",
