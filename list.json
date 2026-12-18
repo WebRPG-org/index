@@ -22626,7 +22626,6 @@
     "discoveredAt": "2026-12-18T07:20:18.849Z",
     "source": "github-code-search",
     "sourcePath": "math/omori/play.html",
-    "plannedForkName": "teamubichi-ubichi",
     "checkedAt": "2026-12-18T07:29:34.524Z",
     "forkName": "teamubichi-ubichi",
     "invalidReason": "Upstream repository size 42762951 KB exceeds the 8388608 KB limit."
