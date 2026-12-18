@@ -3719,7 +3719,14 @@
     "sourceRepo": "mattowen21/taipoliterarytrail2D",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "d4b914b26e53771a53ed448986e7c80b09c18036",
-    "processedHeadSha": "1633e0850ffe587e71cdec0077a2e84a63965a5a"
+    "processedHeadSha": "1633e0850ffe587e71cdec0077a2e84a63965a5a",
+    "meta": {
+      "gameSlug": "hong-kong-literature-in-tai-po",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-18",
+      "reviewedSourceHeadSha": "d4b914b26e53771a53ed448986e7c80b09c18036"
+    }
   },
   {
     "id": "cara-ko-rpg",

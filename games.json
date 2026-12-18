@@ -51556,6 +51556,122 @@
         "ja": "エクオリアと大いなる天秤",
         "zh-Hans": "埃夸里亚与大天平"
       }
+    },
+    "hong-kong-literature-in-tai-po": {
+      "aliases": {
+        "en": [
+          "Hong Kong Literature in Tai Po",
+          "Walking on the Theatre Street in Tai Po",
+          "Tai Po Literary Trail Virtual Exhibition"
+        ],
+        "zh-Hant": [
+          "香港文學在大埔",
+          "香港文學在大埔（2D試展版）",
+          "大埔文旅"
+        ]
+      },
+      "assessedAt": "2026-12-18",
+      "assessmentNote": "Official Education University of Hong Kong RCCLLC page describes this as the 2D RPG Maker MV trial exhibition of 'Hong Kong Literature in Tai Po' under the Tai Po Literary Trail project (jointly developed by Jiujikpark and the Sanseedou Cultural Circle team; restores Tai Po Theatre Street, displays a dozen-plus pictures on Tai Po literature, guides Hu Boqiang and Midnight Man; a 3D permanent exhibition is the stated ultimate goal), so contentType demo. Source repo mattowen21/taipoliterarytrail2D (description 'Walking on the Theatre Street in Tai Po', created 2026-12-17, 1 commit, 0 stars, 1 fork) appears to be a recent upload of that trial build. Deployed build: 6 maps (incl. good/normal/bad ending maps and a pre-title map), 60 events, ~570 Traditional Chinese dialogue lines, 15 choices, no battles. Web playtest 2026-12-18: click to activate, title screen in under a minute (Tai Po Theatre street scene, '大埔文旅 / 香港文學在大埔（2D試展版）', menu 新遊戲/繼續/選項), New Game opened on the street outside Tai Po Theatre with Traditional Chinese narration about detective Hu Boqiang pursuing the remnants of a crime group; movement normal, no errors. Popularity 3: institutionally promoted university literary project with physical exhibition legs, but no Steam/itch/review coverage of the game itself, so rating left blank. NSFW false: educational exhibition; full dialogue scan shows only historical mentions (e.g. a 1915 tiger shooting, wartime brothels/casinos in narration), no sexual content or 18+ marking. English base title is the official one; the trial-version suffix and the Chinese-simplified/Japanese titles are translations.",
+      "assessmentSources": [
+        "https://rccllc.eduhk.hk/en/projects/tai-po-literary-trail-en/tai-po-literary-trail-exhibition-en/",
+        "https://github.com/mattowen21/taipoliterarytrail2D",
+        "https://webrpg.org/mattowen21-taipoliterarytrail2D/"
+      ],
+      "contentAdvisory": {
+        "nsfw": false
+      },
+      "developers": [
+        {
+          "name": "mattowen21",
+          "url": "https://github.com/mattowen21"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-18",
+        "sources": [
+          "https://rccllc.eduhk.hk/en/projects/tai-po-literary-trail-en/tai-po-literary-trail-exhibition-en/",
+          "https://github.com/mattowen21/taipoliterarytrail2D",
+          "https://webrpg.org/mattowen21-taipoliterarytrail2D/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/mattowen21/taipoliterarytrail2D"
+        },
+        {
+          "label": "Tai Po Literary Trail Virtual Exhibition (EdUHK RCCLLC)",
+          "type": "official",
+          "url": "https://rccllc.eduhk.hk/en/projects/tai-po-literary-trail-en/tai-po-literary-trail-exhibition-en/"
+        }
+      ],
+      "instances": [
+        {
+          "id": "mattowen21-taipoliterarytrail2d",
+          "languages": [
+            "zh-Hant"
+          ],
+          "notes": "Title screen reads '大埔文旅 / 香港文學在大埔（2D試展版）'; System.json gameTitle is '香港文學在大埔（懷舊試玩版）', locale zh_TW.",
+          "title": "香港文學在大埔（懷舊試玩版）",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "The English base title is the official one; the trial-version suffix and the Simplified Chinese and Japanese titles are translations with no official equivalents found.",
+          "overview": "Hong Kong Literature in Tai Po (Nostalgia Trial Version) is the trial build of the virtual exhibition for the Tai Po Literary Trail, a New Territories East literary promotion project of the Research Centre for Chinese Literature and Literary Culture at The Education University of Hong Kong. The official page credits Jiujikpark and the centre's Sanseedou Cultural Circle team, and describes a 2D RPG Maker MV recreation of Tai Po Theatre Street displaying a dozen-plus pictures on Tai Po literature, guided by Hu Boqiang and Midnight Man from the Thirty-cent Novel Research Project; a 3D permanent exhibition is the stated ultimate goal. The deployed build has 6 maps (including good, normal and bad ending maps and a pre-title map), 60 events, about 570 lines of Traditional Chinese dialogue and 15 choices, with no battles. The story follows Hu Boqiang tracking the remnants of the Lai Hung crime group, weaving in Ip Ling-fung, Li Wo, the Tai Po Theatre and New Territories local history through exploration and questions, with wrong answers leading to different endings. Web playtest (2026-12-18): after clicking to activate, the title screen (Tai Po Theatre street scene, '大埔文旅 / 香港文學在大埔（2D試展版）', menu 新遊戲/繼續/選項) loaded within a minute; New Game opened on the street outside the theatre with Traditional Chinese narration, movement worked and there were no errors. The source repository mattowen21/taipoliterarytrail2D was created on 2026-12-17 (1 commit, 0 stars) and appears to be a recent upload of the trial build. No Steam, itch.io or review record was found.",
+          "summary": "An RPG Maker MV 2D virtual trial exhibition from EdUHK's Tai Po Literary Trail project: follow detective Hu Boqiang's pursuit of a crime group's remnants through a recreated Tai Po Theatre Street, reading Tai Po's literary and local history as you walk."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "英語の主タイトルは公式訳名。体験版の接尾辞と簡体字中国語・日本語タイトルは意訳で、公式の対応訳名は見つからなかった。",
+          "overview": "『香港文學在大埔（懷舊試玩版）』は、香港教育大学・中国文学文化研究センターの「大埔文學徑——新界東文学推廣計画」のバーチャル展覧会の試展版である。公式ページによれば「Jiujikpark」とセンターのチーム Sanseedou Cultural Circle の共同開発で、RPG Maker MV により大埔戲院街の情景を 2D で再現し、大埔文学に関する十数点の画像を展示、「三毫子小説研究計画」の登場人物・胡伯強と半夜人が案内役を務める。最終目標は 3D 常設展とされる。配信版はマップ 6 枚（グッド／ノーマル／バッドの各エンディングマップとタイトル前マップを含む）、イベント 60 件、繁体字中国語の台詞約 570 行、選択肢 15 か所で、戦闘はない。物語は胡伯強が黎轟犯罪集団の残党を追う手がかりを軸に、葉靈鳳、李我、大埔戲院、新界の郷土史などの資料を探索と問答に織り込み、誤答で結末が変わる。実測（2026-12-18）：画面をクリックして有効化後 1 分以内にタイトル画面（大埔戲院の街並み、「大埔文旅／香港文學在大埔（2D試展版）」、メニュー新遊戲／繼續／選項）に入り、ニューゲームは戲院前の通りで始まって繁体字のナレーションが流れ、移動も正常でエラーはなかった。ソースリポジトリ mattowen21/taipoliterarytrail2D は 2026-12-17 作成（1 コミット、0 スター）で、試展版の最近のアップロードとみられる。Steam／itch／レビューの記録は見つからなかった。",
+          "summary": "香港教育大学「大埔文學徑」プロジェクトの RPG Maker MV 製 2D バーチャル試展。探員・胡伯強が犯罪集団の残党を追う物語を入口に、再現された大埔戲院街を歩きながら大埔の文学と郷土史を読む。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "英文主标题为官方译名，试玩版后缀及简体中文、日文标题为翻译，无官方对应译名。",
+          "overview": "《香港文學在大埔（懷舊試玩版）》是香港教育大学中国文学文化研究中心「大埔文學徑——新界东文学推广计划」的虚拟展览试展版，官方页面称由「Jiujikpark」与中心团队 Sanseedou Cultural Circle 共同开发，用 RPG Maker MV 以 2D 形式重现大埔戏院街场景，展示十余幅与大埔文学相关的图片，并以「三毫子小说研究计划」的角色胡伯强与半夜人作导览；计划的最终目标是 3D 常设展。部署版共 6 张地图（含好/普通/坏三种结局地图与标题前地图）、60 个事件、约 570 行繁体中文对白、15 处选项，无战斗。剧情承接胡伯强追击黎轰犯罪集团残党的线索，把叶灵凤、李我、大埔戏院与新界地方史等材料编进探索与问答里，答错会导向不同结局。实测（2026-12-18）：点击画面激活后一分钟内进入标题画面（大埔戏院街景，「大埔文旅 / 香港文學在大埔（2D試展版）」，菜单新遊戲/繼續/選項），新游戏在戏院门前街道开场，繁体中文旁白，移动正常，无报错。源仓库 mattowen21/taipoliterarytrail2D 创建于 2026-12-17（1 次提交、0 stars），应为该试展版的近期上传。未见 Steam/itch/评测记录。",
+          "summary": "香港教育大学「大埔文學徑」计划的 RPG Maker MV 2D 虚拟试展：以探员胡伯强追查犯罪集团残党为引，漫步重现的大埔戏院街，边走边读大埔的文学与地方史。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/mattowen21-taipoliterarytrail2D/cover.png"
+      },
+      "originalTitle": "香港文學在大埔（懷舊試玩版）",
+      "popularity": 3,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "hong-kong-literature-in-tai-po",
+      "taxonomy": {
+        "contentType": "demo",
+        "genres": [
+          "adventure"
+        ],
+        "mechanics": [
+          "exploration",
+          "dialogue choices",
+          "multiple endings",
+          "virtual exhibition"
+        ],
+        "themes": [
+          "educational",
+          "mystery"
+        ]
+      },
+      "translatedTitles": {
+        "en": "Hong Kong Literature in Tai Po (Nostalgia Trial Version)",
+        "ja": "大埔の香港文学（懐旧体験版）",
+        "zh-Hans": "香港文学在大埔（怀旧试玩版）"
+      }
     }
   }
 }
