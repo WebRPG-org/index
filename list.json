@@ -35609,6 +35609,19 @@
     "reachabilityDetail": "https://webrpg.org/oden-Bremen/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "mmkalll-studio-esagames-homepage",
+    "title": "ヘビ貿易",
+    "repo": "https://github.com/mmKALLL/studio-esagames-homepage",
+    "owner": "mmKALLL",
+    "name": "studio-esagames-homepage",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-19T08:54:39.068Z",
+    "source": "github-code-search",
+    "sourcePath": "hebi-boueki/index.html",
+    "plannedForkName": "mmKALLL-studio-esagames-homepage"
+  },
+  {
     "id": "katai5plate-rpgmv-overflow",
     "title": "マインド・オーバーフロー",
     "repo": "https://github.com/katai5plate/rpgmv_overflow",
