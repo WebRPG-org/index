@@ -20905,6 +20905,19 @@
     "reachabilityDetail": "https://webrpg.org/katai5plate-mvblackout/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "marcio-salmazo-teambots-myshadow",
+    "title": "My Shadow",
+    "repo": "https://github.com/Marcio-Salmazo/Teambots-MyShadow",
+    "owner": "Marcio-Salmazo",
+    "name": "Teambots-MyShadow",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-18T22:45:22.124Z",
+    "source": "github-code-search",
+    "sourcePath": "Projeto RPG Maker/index.html",
+    "plannedForkName": "Marcio-Salmazo-Teambots-MyShadow"
+  },
+  {
     "id": "katai5plate-rpgmv-starter-for-me",
     "title": "mygame",
     "repo": "https://github.com/katai5plate/rpgmv-starter-for-me",
