@@ -20928,7 +20928,12 @@
     "sourceRepo": "Marcio-Salmazo/Teambots-MyShadow",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "40593e4016d520e2374e819d239b3b795bc70914",
-    "processedHeadSha": "4ccfd02a8302f82d62ba0d890edb498ff92c3e89"
+    "processedHeadSha": "4ccfd02a8302f82d62ba0d890edb498ff92c3e89",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2026-12-19",
+      "reviewedSourceHeadSha": "40593e4016d520e2374e819d239b3b795bc70914"
+    }
   },
   {
     "id": "katai5plate-rpgmv-starter-for-me",
