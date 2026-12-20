@@ -35632,7 +35632,14 @@
     "sourceRepo": "mmKALLL/studio-esagames-homepage",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "62121cb457c96c17fc1095e7ff77d569f0207954",
-    "processedHeadSha": "b5922def154f0393253c4e2bcd13641267ad11be"
+    "processedHeadSha": "b5922def154f0393253c4e2bcd13641267ad11be",
+    "meta": {
+      "gameSlug": "hebi-boueki",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-20",
+      "reviewedSourceHeadSha": "62121cb457c96c17fc1095e7ff77d569f0207954"
+    }
   },
   {
     "id": "katai5plate-rpgmv-overflow",

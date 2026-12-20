@@ -51672,6 +51672,130 @@
         "ja": "大埔の香港文学（懐旧体験版）",
         "zh-Hans": "香港文学在大埔（怀旧试玩版）"
       }
+    },
+    "hebi-boueki": {
+      "aliases": {
+        "en": [
+          "Hebi Boueki"
+        ],
+        "ja": [
+          "ヘビ貿易 - 砂漠の交易やりこみRPG"
+        ]
+      },
+      "assessedAt": "2026-12-20",
+      "assessmentNote": "ヘビ貿易 (Hebi Boueki) is MIDORIKAWA's well-known Japanese free trading RPG: the Google Play / App Store app edition (published by Nukazuke Paripiman in collaboration with the author) describes it as a legendary free game with over 3.4 million plays that even famous streamers got hooked on, in which a snake living in the desert sells water and food, buys cheap and sells dear across areas, and aims to become a billionaire; the desert field changes randomly each run and areas cannot be revisited once left. Rating 9: Google Play rating about 4.83/5 across roughly 990 ratings (store mirror), App Store 5.0 on a small sample. Popularity 7: millions of claimed plays, streamer uptake and maintained iOS/Android ports, but still a niche Japanese free-game title with no Steam/itch presence found. This instance is the smartphone app build (Cordova plugins, in-game ad-revive text, app notices on New Game) rehosted under hebi-boueki/ in mmKALLL/studio-esagames-homepage, a Studio Esagames homepage repo with no relation to the author stated; deployed data has 276 maps, 712 common events and about 9,382 dialogue lines in CommonEvents alone. Web playtest 2026-12-20: Touch Start prompt, then Japanese title screen ヘビ貿易 (ニューゲーム/コンティニュー/オプション), New Game shows app notices and an author credit to MIDORIKAWA, then opens directly on a desert oasis map with a wooden hut; click and arrow-key movement both work, no errors. NSFW false: general-audience trading game, app-store listing carries no adult marking and a keyword scan of the dialogue found no sexual content. English and Simplified Chinese titles are literal translations; no official equivalents found.",
+      "assessmentSources": [
+        "https://play.google.com/store/apps/details?id=com.midorikawa.snake",
+        "https://apps.apple.com/jp/app/%E3%83%98%E3%83%93%E8%B2%BF%E6%98%93/id1601556431",
+        "https://github.com/mmKALLL/studio-esagames-homepage",
+        "https://webrpg.org/mmKALLL-studio-esagames-homepage/"
+      ],
+      "contentAdvisory": {
+        "nsfw": false
+      },
+      "developers": [
+        {
+          "name": "MIDORIKAWA"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-20",
+        "sources": [
+          "https://play.google.com/store/apps/details?id=com.midorikawa.snake",
+          "https://apps.apple.com/jp/app/%E3%83%98%E3%83%93%E8%B2%BF%E6%98%93/id1601556431",
+          "https://github.com/mmKALLL/studio-esagames-homepage",
+          "https://webrpg.org/mmKALLL-studio-esagames-homepage/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Google Play — ヘビ貿易 (app edition)",
+          "type": "store",
+          "url": "https://play.google.com/store/apps/details?id=com.midorikawa.snake"
+        },
+        {
+          "label": "App Store — ヘビ貿易 (app edition)",
+          "type": "store",
+          "url": "https://apps.apple.com/jp/app/%E3%83%98%E3%83%93%E8%B2%BF%E6%98%93/id1601556431"
+        },
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/mmKALLL/studio-esagames-homepage"
+        }
+      ],
+      "instances": [
+        {
+          "id": "mmkalll-studio-esagames-homepage",
+          "languages": [
+            "ja"
+          ],
+          "notes": "Smartphone app build (Cordova plugins, app notices and ad-revive text) rehosted under hebi-boueki/ in the Studio Esagames homepage repo; title screen and all text Japanese after an English 'Touch Start' prompt.",
+          "nsfw": false,
+          "title": "ヘビ貿易",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "English and Simplified Chinese titles are literal translations; no official equivalents were found. The Japanese title is the original.",
+          "overview": "Hebi Boueki (ヘビ貿易, 'Snake Trading') is a Japanese free trading RPG by MIDORIKAWA, described by its app-store listings as a legendary free game with over 3.4 million plays that even famous streamers got hooked on. You play a snake living in the desert, selling water and food, buying goods cheaply in one area and selling them dear in another to grow your funds toward billionaire status. The desert field changes randomly between runs, areas cannot be revisited once you move on, and trading is mixed with exploration and battles, so each run becomes a search for a better trade route; items such as plastic bottles for making water and a pickaxe for mining gold dust feed into the resource management. The deployed build here is the smartphone app edition (published on iOS/Android by Nukazuke Paripiman in collaboration with the author) rehosted inside the Studio Esagames homepage repository, with 276 maps, 712 common events and roughly 9,382 lines of dialogue in the common events alone. Web playtest (2026-12-20): after an English 'Touch Start' prompt, the Japanese title screen (ニューゲーム/コンティニュー/オプション) loaded; New Game first shows app notices and an author credit, then opens directly on a desert oasis map with a wooden hut, green snakes and slime-like creatures. Both click-to-move and arrow keys worked, with no errors.",
+          "summary": "MIDORIKAWA's hit Japanese free trading RPG: as a desert snake, buy water and food cheap, sell them dear across a randomly shifting desert, and trade your way to billionaire status."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "英語・簡体字中国語タイトルは直訳で、公式の対応訳名は見つからなかった。日本語タイトルが原題。",
+          "overview": "『ヘビ貿易』は MIDORIKAWA 制作の日本のフリーゲームで、アプリ版のストア説明では「プレイ数340万突破、有名実況者もハマった伝説のフリーゲーム」と紹介されている。砂漠に住むヘビとなり、水や食料を売りさばき、安く仕入れて別のエリアで高く売ることで資金を増やし、億万長者を目指す交易RPGである。フィールドは周回ごとにランダムに変化し、一度移動したエリアには戻れないため、探索や戦闘を交えながら最適な交易ルートを探るやりこみが核になる。ペットボトルで水を作る、つるはしで砂金を掘るといったアイテム活用も資源管理の一部である。ここで配信されているのは、ぬか漬けパリピマンが原作者との共同で出したスマートフォンアプリ版を Studio Esagames のホームページ用リポジトリ内に再配置したもので、マップ276枚、コモンイベント712件、コモンイベント内だけでも台詞約9,382行を含む。実測（2026-12-20）：英語の「Touch Start」を経て日本語のタイトル画面（ニューゲーム／コンティニュー／オプション）に入り、ニューゲームでは注意事項と作者クレジットの後に、木小屋のある砂漠のオアシスのマップで直接開始した。クリック移動と方向キー移動のどちらも正常で、エラーはなかった。",
+          "summary": "MIDORIKAWA の人気フリー交易RPG。砂漠のヘビとして水や食料を安く仕入れて高く売り、ランダムに変わる砂漠を渡りながら億万長者を目指す。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "英文与简体中文标题为直译，未找到官方对应译名；日文标题为原名。",
+          "overview": "《ヘビ貿易》（蛇贸易）是 MIDORIKAWA 制作的日本免费交易 RPG，应用版商店介绍称其为「播放量突破 340 万、连知名主播都沉迷的传说级免费游戏」。玩家扮演住在沙漠里的蛇，贩卖水和食物，在一个地区低价进货、到另一个地区高价卖出，不断扩大资金、以成为亿万富翁为目标。沙漠地图每轮随机变化，离开的地区无法返回，交易之间还穿插探索与战斗，核心乐趣在于反复摸索最优交易路线；用塑料瓶造水、用镐挖金沙等道具利用也是资源管理的一部分。本站部署的是由ぬか漬けパリピマン与原作者合作推出的智能手机应用版，被重新托管在 Studio Esagames 的主页仓库中，含 276 张地图、712 个公共事件，仅公共事件内就有约 9,382 行对白。实测（2026-12-20）：先出现英文「Touch Start」，随后进入日文标题画面（ニューゲーム／コンティニュー／オプション）；新游戏先显示应用注意事项与作者署名，之后直接在一张带木屋的沙漠绿洲地图开场，点击移动与方向键移动均正常，无报错。",
+          "summary": "MIDORIKAWA 的人气免费交易 RPG：扮演沙漠中的蛇，低买高卖水与食物，在随机变化的沙漠里一路交易成为亿万富翁。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/mmKALLL-studio-esagames-homepage/cover.png"
+      },
+      "originalTitle": "ヘビ貿易",
+      "popularity": 7,
+      "publishers": [
+        {
+          "name": "ぬか漬けパリピマン"
+        }
+      ],
+      "rating": 9,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "hebi-boueki",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "simulation",
+          "rpg"
+        ],
+        "mechanics": [
+          "trading",
+          "resource management",
+          "randomized field",
+          "exploration",
+          "battles",
+          "replayable runs"
+        ],
+        "themes": []
+      },
+      "translatedTitles": {
+        "en": "Snake Trading",
+        "zh-Hans": "蛇贸易"
+      }
     }
   }
 }
