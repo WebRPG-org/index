@@ -32334,6 +32334,19 @@
     "reachabilityDetail": "https://webrpg.org/getsentry-hackweek-trialbytriage/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "hanny658-trip-among-delightful-algorithm-arenas",
+    "title": "Trip Among Delightful Algorithm Arenas",
+    "repo": "https://github.com/Hanny658/Trip-among-delightful-algorithm-arenas",
+    "owner": "Hanny658",
+    "name": "Trip-among-delightful-algorithm-arenas",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-21T03:45:20.500Z",
+    "source": "github-code-search",
+    "sourcePath": "index.html",
+    "plannedForkName": "Hanny658-Trip-among-delightful-algorithm-arenas"
+  },
+  {
     "id": "ryanbram-ryanbram-github-io",
     "title": "Triple Triad",
     "repo": "https://github.com/RyanBram/ryanbram.github.io",
