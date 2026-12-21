@@ -50668,6 +50668,16 @@
           "nsfw": false,
           "title": "Arena",
           "type": "internal"
+        },
+        {
+          "id": "leandroalecrim-arena",
+          "languages": [
+            "pt"
+          ],
+          "notes": "作者 GitHub 账号由 tjsp-lalecrim 改名为 leandroalecrim，同一仓库（2026-10-25 创建，旧地址重定向至 leandroalecrim/Arena）被索引机器人以新 id 重新发现；pagesUrl 与 tjsp-lalecrim-arena 实例相同（同一 fork 部署）。",
+          "nsfw": false,
+          "title": "Arena",
+          "type": "internal"
         }
       ],
       "introductions": {

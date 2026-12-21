@@ -5547,7 +5547,14 @@
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "1b75c9ea47097de959f028ec24260b3493405d5a",
     "processedHeadSha": "a5c7e1302c2649352feb27236d478ec4381a5c3a",
-    "syncedFromSource": true
+    "syncedFromSource": true,
+    "meta": {
+      "gameSlug": "the-elder-scrolls-arena",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-21",
+      "reviewedSourceHeadSha": "1b75c9ea47097de959f028ec24260b3493405d5a"
+    }
   },
   {
     "id": "tjsp-lalecrim-arena",
