@@ -10981,6 +10981,19 @@
     "validationScore": 45
   },
   {
+    "id": "summy-org-iron-key",
+    "title": "DEAD PLATE",
+    "repo": "https://github.com/Summy-org/Iron-Key",
+    "owner": "Summy-org",
+    "name": "Iron-Key",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-21T07:20:29.652Z",
+    "source": "github-code-search",
+    "sourcePath": "games/games/IKS-Dead-Plate.html",
+    "plannedForkName": "Summy-org-Iron-Key"
+  },
+  {
     "id": "t4ctica1yt-tactics-v2",
     "title": "DEAD PLATE",
     "repo": "https://github.com/T4ctica1YT/TACTICS-V2",
