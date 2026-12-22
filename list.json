@@ -32389,7 +32389,14 @@
     "sourceRepo": "Hanny658/Trip-among-delightful-algorithm-arenas",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "55b9a36524af403e6a9e1aef9c00387b3ae78f2d",
-    "processedHeadSha": "a2d167528691597d2dca252c4b0eb201da610314"
+    "processedHeadSha": "a2d167528691597d2dca252c4b0eb201da610314",
+    "meta": {
+      "gameSlug": "trip-among-delightful-algorithm-arenas",
+      "nsfw": false,
+      "playable": true,
+      "reviewedAt": "2026-12-22",
+      "reviewedSourceHeadSha": "55b9a36524af403e6a9e1aef9c00387b3ae78f2d"
+    }
   },
   {
     "id": "ryanbram-ryanbram-github-io",

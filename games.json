@@ -51806,6 +51806,109 @@
         "en": "Snake Trading",
         "zh-Hans": "蛇贸易"
       }
+    },
+    "trip-among-delightful-algorithm-arenas": {
+      "aliases": {
+        "en": [
+          "Tadaa!",
+          "Ta Daa!!!"
+        ]
+      },
+      "assessedAt": "2026-12-22",
+      "assessmentNote": "Trip Among Delightful Algorithm Arenas (a.k.a. Tadaa!) is a University of Melbourne COMP10002 coursework mini-game (source repo description: 'Archive of the mini-game I did for COMP10002'; README: on the way to an algorithms lecture, a CIS student lands in a town where the locals speak C, and even the slime in the West Forest has questions about pointers). The prologue offers two routes: 'Experience the whole story (Under Construction)' through the university into town, guild registration, a first quest and the West Forest, with the current story ending at the capital; and 'Proceed to End-boss Battle', a direct jump to Shaanan for a nine-question quiz on algorithms and C. Deployed build: 11 maps, 51 events, about 1,218 dialogue lines and 45 choice prompts, no scripted battle commands (quizzes are map events). Web playtest 2026-12-22: click to activate, English title screen ('Trip Among Delightful Algorithm Arenas' / 'Ta Daa!!!', New Game / Continue greyed / Options, University of Melbourne credit line) in about ten-plus seconds; New Game shows the two-route choice, the story route opens with English narration about an afternoon Algorithms and Data Structures lecture, then after a short loading screen reaches an outdoor stone plaza/street map with NPCs; click movement and follower movement normal, no errors. contentType demo: the story route is explicitly under construction and ends at the capital. Popularity 1: repository created 2026-12-21, 0 stars / 1 fork, and web search found no Steam/itch/media coverage, so rating left blank. NSFW false: university coursework game; a keyword scan of all dialogue found no sexual, adult or profane content. Simplified Chinese and Japanese titles are translations; no official equivalents found.",
+      "assessmentSources": [
+        "https://github.com/Hanny658/Trip-among-delightful-algorithm-arenas",
+        "https://webrpg.org/Hanny658-Trip-among-delightful-algorithm-arenas/"
+      ],
+      "contentAdvisory": {
+        "nsfw": false
+      },
+      "developers": [
+        {
+          "name": "Hanny658",
+          "url": "https://github.com/Hanny658"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-22",
+        "sources": [
+          "https://github.com/Hanny658/Trip-among-delightful-algorithm-arenas",
+          "https://webrpg.org/Hanny658-Trip-among-delightful-algorithm-arenas/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/Hanny658/Trip-among-delightful-algorithm-arenas"
+        }
+      ],
+      "instances": [
+        {
+          "id": "hanny658-trip-among-delightful-algorithm-arenas",
+          "languages": [
+            "en"
+          ],
+          "notes": "English throughout: title screen, route choice, narration and dialogue; University of Melbourne credit line on the title screen.",
+          "nsfw": false,
+          "title": "Trip Among Delightful Algorithm Arenas",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Simplified Chinese and Japanese titles are translations; no official equivalents were found. The English title is the original.",
+          "overview": "Trip Among Delightful Algorithm Arenas (a.k.a. Tadaa!) is an RPG Maker MV mini-game made for the University of Melbourne subject COMP10002. On the way to an algorithms lecture, a CIS student lands in a town where the locals speak C — even the slime in the West Forest has questions about pointers. The prologue offers two routes: the story route (marked under construction) takes you through the university into town to register at the guild, accept the first quest and head to the West Forest, with the current story ending at the capital; the other route jumps straight to the end boss Shaanan for a nine-question quiz on algorithms and C. The deployed build has 11 maps, 51 events and about 1,218 lines of dialogue, with the quizzes implemented as map events rather than battles. Web playtest (2026-12-22): after clicking to activate, the English title screen loaded in about ten-plus seconds; New Game presented the two-route choice, the story route opened with narration about an afternoon Algorithms and Data Structures lecture, and after a short loading screen reached an outdoor stone plaza and street map with NPCs. Movement worked normally and there were no errors.",
+          "summary": "A COMP10002 coursework RPG: a CIS student lands in a town where everyone speaks C, and algorithm quizzes — from a pointer-asking slime to a nine-question end boss — gate the way."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "簡体字中国語・日本語タイトルは翻訳で、公式の対応訳名は見つからなかった。英語タイトルが原題。",
+          "overview": "『Trip Among Delightful Algorithm Arenas』（通称 Tadaa!）は、メルボルン大学の科目 COMP10002 向けに作られた RPG Maker MV のミニゲームである。アルゴリズムの講義へ向かう途中の CIS の学生が、住民が C 言語を話す町にたどり着く。西の森のスライムでさえポインタについて質問してくる。プロローグでは2つのルートが選べる。ストーリールート（工事中と明記）は大学から町へ進み、ギルドに登録して最初のクエストを受け、西の森へ向かうもので、現在の物語は首都で終わる。もう一方はラスボスの Shaanan へ直行し、アルゴリズムと C 言語に関する9問のクイズに挑む。配信ビルドはマップ11枚、イベント51件、台詞約1,218行で、クイズは戦闘ではなくマップイベントとして実装されている。実測（2026-12-22）：クリックで有効化後、十数秒で英語のタイトル画面に入り、ニューゲームで2ルートの選択肢が表示された。ストーリールートは午後の Algorithms and Data Structures の講義に関するナレーションで始まり、短いロード画面の後、NPC のいる石畳の広場と通りの屋外マップに到達した。移動は正常で、エラーはなかった。",
+          "summary": "COMP10002 の課題RPG。C言語を話す町に迷い込んだ学生が、ポインタを聞くスライムから9問のラスボスまで、アルゴリズムクイズを突破していく。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "简体中文与日文标题为翻译，未找到官方对应译名；英文标题为原名。",
+          "overview": "《Trip Among Delightful Algorithm Arenas》（又称 Tadaa!）是为墨尔本大学课程 COMP10002 制作的 RPG Maker MV 小游戏。一名 CIS 学生在去上算法课的路上落入一座小镇，镇上居民都说 C 语言——连西边森林里的史莱姆都会问指针问题。序章提供两条路线：剧情路线（标注为施工中）带你穿过大学进入小镇，在公会注册、接下第一个任务并前往西边森林，目前剧情在首都结束；另一条路线直接跳到最终 Boss Shaanan，挑战九道关于算法与 C 语言的问答题。部署版含 11 张地图、51 个事件、约 1,218 行对白，问答以地图事件而非战斗实现。实测（2026-12-22）：点击激活后约十余秒进入英文标题画面；新游戏出现双路线选择，剧情路线以关于下午 Algorithms and Data Structures 课程的旁白开场，短暂加载后到达有 NPC 的石砖广场与街道户外地图，移动正常，无报错。",
+          "summary": "COMP10002 课程 RPG：CIS 学生落入人人说 C 语言的小镇，从问指针的史莱姆到九题最终 Boss，一路靠算法问答闯关。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/Hanny658-Trip-among-delightful-algorithm-arenas/cover.png"
+      },
+      "originalTitle": "Trip Among Delightful Algorithm Arenas",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "trip-among-delightful-algorithm-arenas",
+      "taxonomy": {
+        "contentType": "demo",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "quiz",
+          "exploration",
+          "quests",
+          "route choice"
+        ],
+        "themes": [
+          "educational",
+          "fantasy"
+        ]
+      },
+      "translatedTitles": {
+        "ja": "愉快なアルゴリズムアリーナの旅",
+        "zh-Hans": "漫游愉悦的算法竞技场"
+      }
     }
   }
 }
