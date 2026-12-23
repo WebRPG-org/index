@@ -21492,7 +21492,6 @@
     "discoveredAt": "2026-12-23T00:00:25.125Z",
     "source": "github-code-search",
     "sourcePath": "App/app/src/main/assets/index.html",
-    "plannedForkName": "jvdwijk-Omori-Dual-Space",
     "checkedAt": "2026-12-23T00:11:18.378Z",
     "forkName": "jvdwijk-Omori-Dual-Space",
     "invalidReason": "No RPG Maker MV/MZ HTML entry point loading js/main.js was found.",
