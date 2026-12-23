@@ -21482,6 +21482,19 @@
     "validationScore": 0
   },
   {
+    "id": "jvdwijk-omori-dual-space",
+    "title": "nwcompat",
+    "repo": "https://github.com/jvdwijk/Omori-Dual-Space",
+    "owner": "jvdwijk",
+    "name": "Omori-Dual-Space",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2026-12-23T00:00:25.125Z",
+    "source": "github-code-search",
+    "sourcePath": "App/app/src/main/assets/index.html",
+    "plannedForkName": "jvdwijk-Omori-Dual-Space"
+  },
+  {
     "id": "jjbr18-nyaruru",
     "title": "nyaruru",
     "repo": "https://github.com/jjbR18/nyaruru",
