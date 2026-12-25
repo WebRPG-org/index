@@ -44,7 +44,7 @@ async function workspace(t, list = [entry], fixture = {}) {
   const read = async (name) => JSON.parse(await fs.readFile(path.join(dir, name), "utf8"));
   const run = async (script, env = {}, nextFixture = fixture) => {
     await write("fixture.json", nextFixture);
-    const output = await exec(process.execPath, ["--import", preload, path.join(root, "scripts", script)], { cwd: dir, env: { ...process.env, WEBRPG_APP_TOKEN: "mock", WEBRPG_SEARCH_TOKEN: "mock", WEBRPG_FORK_TOKEN: "mock", DRY_RUN: "false", REPO_NAME: "Alice-game", TEST_FIXTURE: path.join(dir, "fixture.json"), TEST_SNAPSHOT: path.join(dir, "snapshot.json"), SEARCH_DELAY_SECONDS: "0", CREATE_DELAY_SECONDS: "0", ...env } });
+    const output = await exec(process.execPath, ["--import", preload, path.join(root, "scripts", script)], { cwd: dir, env: { ...process.env, WEBRPG_APP_TOKEN: "mock", WEBRPG_SEARCH_TOKEN: "mock", WEBRPG_FORK_TOKEN: "mock", DRY_RUN: "false", REPO_NAME: "Alice-game", TEST_FIXTURE: path.join(dir, "fixture.json"), TEST_SNAPSHOT: path.join(dir, "snapshot.json"), SEARCH_DELAY_SECONDS: "0", CREATE_DELAY_SECONDS: "0", GITHUB_API_RETRY_BASE_DELAY_MS: "0", ...env } });
     return { ...output, snapshot: await read("snapshot.json") };
   };
   return { dir, read, write, run };
@@ -304,12 +304,71 @@ test("aggregation processes fork failures even with an empty prepare plan", asyn
 
 test("ambiguous App permission and tree races use bounded transient retries", async (t) => {
   const w = await workspace(t, [entry]);
-  for (const [status,message,kind] of [[403,"Resource not accessible by integration","transient"],[422,"Tree SHA does not exist","transient"],[429,"Too Many Requests","transient"],[404,"Not Found","permanent"],[422,"Invalid payload","permanent"]]) {
+  for (const [status,message,kind] of [
+    [403,"Resource not accessible by integration","transient"],
+    [422,"Tree SHA does not exist","transient"],
+    [422,"Sorry, your request timed out.  It's likely that your input was too large to process.","transient"],
+    [429,"Too Many Requests","transient"],
+    [404,"Not Found","permanent"],
+    [422,"Invalid payload","permanent"],
+  ]) {
     await w.run("process-fork-repo.mjs", {}, {failRequest:"/repos/WebRPG-org/Alice-game",failRequestStatus:status,failRequestMessage:message});
     const result=(await fs.readdir(path.join(w.dir,"workflow-results"))).find(name=>name.endsWith(".json"));
     const data=await w.read("workflow-results/"+result);
     assert.equal(data.failureKind,kind,message);
   }
+});
+
+test("githubRequest retries transient 5xx and 422 timeout errors until a retry succeeds", async (t) => {
+  const files = gameFiles({ prepared: true });
+  for (const [status, message] of [
+    [502, "Server Error"],
+    [503, "Service Unavailable"],
+    [504, "Gateway Timeout"],
+    [422, "Sorry, your request timed out.  It's likely that your input was too large to process."],
+  ]) {
+    const w = await workspace(t, [entry]);
+    const { snapshot } = await w.run("process-fork-repo.mjs", {}, {
+      files,
+      failRequest: "/repos/WebRPG-org/Alice-game",
+      failRequestStatus: status,
+      failRequestMessage: message,
+      failRequestTimes: 2,
+    });
+    const data = await w.read("workflow-results/Alice-game.json");
+    assert.equal(data.status, "verified", `HTTP ${status} should recover after retries`);
+    const repoGets = snapshot.requests.filter((req) => req.method === "GET" && req.pathname === "/repos/WebRPG-org/Alice-game");
+    assert.equal(repoGets.length, 3, `HTTP ${status} should retry twice before succeeding`);
+  }
+});
+
+test("githubRequest bounds transient retries and does not retry permanent 422 errors", async (t) => {
+  const w = await workspace(t, [entry]);
+  const transientRun = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+  });
+  const transientResult = await w.read("workflow-results/Alice-game.json");
+  assert.equal(transientResult.status, "check_error");
+  assert.equal(transientResult.failureKind, "transient");
+  assert.equal(
+    transientRun.snapshot.requests.filter((req) => req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    3,
+  );
+
+  const permanentRun = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestStatus: 422,
+    failRequestMessage: "Invalid payload",
+  });
+  const permanentResult = await w.read("workflow-results/Alice-game.json");
+  assert.equal(permanentResult.status, "check_error");
+  assert.equal(permanentResult.failureKind, "permanent");
+  assert.equal(
+    permanentRun.snapshot.requests.filter((req) => req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    1,
+  );
 });
 
 test("transient failures preserve verified links until the threshold", async (t) => {

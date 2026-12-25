@@ -25,6 +25,9 @@ const maxHtmlFiles = parseNonNegativeInt(process.env.MAX_HTML_FILES || "500");
 const maxHtmlTotalBytes = parseNonNegativeInt(process.env.MAX_HTML_TOTAL_BYTES || "52428800");
 const verifyDeployment = parseBoolean(process.env.VERIFY_DEPLOYMENT, true);
 const reachabilityTimeoutMs = parsePositiveInt(process.env.REACHABILITY_TIMEOUT_MS || "15000");
+const githubMaxRetries = parseNonNegativeInt(process.env.GITHUB_API_MAX_RETRIES || "3");
+const githubRetryBaseDelayMs = parseNonNegativeInt(process.env.GITHUB_API_RETRY_BASE_DELAY_MS || "2000");
+const githubRetryMaxDelayMs = parseNonNegativeInt(process.env.GITHUB_API_RETRY_MAX_DELAY_MS || "15000");
 
 const CHALLENGE_MARKERS = [
   "just a moment",
@@ -72,8 +75,8 @@ function classifyFailure(error) {
   }
 
   if (status === 422) {
-    // A ref race can be won on the next attempt; a rejected payload cannot.
-    return /not a fast forward|tree sha does not exist/i.test(error.message) ? "transient" : "permanent";
+    // A ref race or API timeout can succeed on the next attempt; a rejected payload cannot.
+    return /not a fast forward|tree sha does not exist|timed out/i.test(error.message) ? "transient" : "permanent";
   }
 
   return "transient";
@@ -963,31 +966,71 @@ async function resetForkToSource(branch, sourceHeadSha) {
 }
 
 async function githubRequest(apiPath, options = {}) {
-  const response = await fetch(`${apiBase}${apiPath}`, {
-    method: options.method || "GET",
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "WebRPG-index/1.0",
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-
-  const text = await response.text();
-  const data = parseResponseBody(text);
+  const method = options.method || "GET";
   const ok = options.ok || [200];
 
-  if (ok.includes(response.status)) {
-    if (response.status === 404) {
-      return { status: 404 };
+  for (let attempt = 0; attempt <= githubMaxRetries; attempt += 1) {
+    const response = await fetch(`${apiBase}${apiPath}`, {
+      method,
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "WebRPG-index/1.0",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+
+    const text = await response.text();
+    const data = parseResponseBody(text);
+
+    if (ok.includes(response.status)) {
+      if (response.status === 404) {
+        return { status: 404 };
+      }
+      return data;
     }
-    return data;
+
+    const message = data?.message || response.statusText || "";
+    if (attempt < githubMaxRetries && isRetryableGitHubResponse(response.status, message)) {
+      const delayMs = getGitHubRetryDelayMs(response, attempt, githubRetryBaseDelayMs, githubRetryMaxDelayMs);
+      console.log(`[github-retry] ${method} ${apiPath} failed with HTTP ${response.status} (${message.slice(0, 80)}); waiting ${delayMs}ms before retry ${attempt + 1}/${githubMaxRetries}`);
+      await sleep(delayMs);
+      continue;
+    }
+
+    throw new GitHubApiError(response.status, message);
+  }
+}
+
+function isRetryableGitHubResponse(status, message) {
+  if (status === 502 || status === 503 || status === 504) {
+    return true;
   }
 
-  const message = data?.message || response.statusText;
-  throw new GitHubApiError(response.status, message);
+  return status === 422 && /timed out/i.test(message || "");
+}
+
+function getGitHubRetryDelayMs(response, attempt, baseDelayMs, maxDelayMs) {
+  if (baseDelayMs === 0) {
+    return 0;
+  }
+
+  const retryAfterSeconds = Number.parseInt(response.headers?.get?.("retry-after") || "", 10);
+  if (Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0) {
+    return Math.min(retryAfterSeconds * 1000, maxDelayMs);
+  }
+
+  return Math.min(baseDelayMs * (2 ** attempt), maxDelayMs);
+}
+
+function sleep(ms) {
+  if (ms <= 0) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => { setTimeout(resolve, ms); });
 }
 
 function shouldSkipPath(repoPath) {

@@ -7,6 +7,7 @@ const blobs = new Map(Object.entries(fixture.blobs || {}));
 const trees = new Map();
 const commits = new Map();
 let sequence = 0;
+let failRequestHits = 0;
 let head = "head";
 let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
 const orgRepos = fixture.orgRepos || [];
@@ -35,7 +36,12 @@ globalThis.fetch = async (url, options = {}) => {
   const pathname = decodeURIComponent(parsed.pathname);
   const body = options.body ? JSON.parse(options.body) : undefined;
   requests.push({ url, pathname, method, body });
-  if (fixture.failRequest && pathname.includes(fixture.failRequest)) return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
+  if (fixture.failRequest && pathname.includes(fixture.failRequest)) {
+    if (fixture.failRequestTimes === undefined || failRequestHits < fixture.failRequestTimes) {
+      failRequestHits += 1;
+      return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
+    }
+  }
   if (parsed.hostname === "webrpg.org") {
     const override = fixture.siteResponses?.[pathname] || fixture.siteResponse;
     if (override?.networkError) throw new Error("simulated network error");
