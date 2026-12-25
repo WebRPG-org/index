@@ -15,7 +15,7 @@ test("injects one no-framework shell before the original game DOM",()=>{
   assert.match(r.html,/data-game="narcissu" data-instance="owner-game"/);
   assert.doesNotMatch(r.html, /<details id="webrpg-shell"[^>]*style=/);
   assert.match(r.html,/https:\/\/webrpg\.org\/ja\/game\/narcissu\//);
-  assert.match(r.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"><\/script>/);
+  assert.match(r.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
   assert.ok(r.html.indexOf('id="webrpg-shell"')<r.html.indexOf('<script src="js/main.js">'));
   assert.ok(r.html.indexOf('toolkit@v1.1.0/shell.js')<r.html.indexOf('<script src="js/main.js">'));
   assert.equal((r.html.match(/id="webrpg-shell"/g)||[]).length,1);
@@ -63,4 +63,17 @@ test("does not require edits to games.json and respects arbitrary language headi
  assert.match(a.html,/<title>旧标题<\/title>/);
  assert.match(a.html,/id="webrpg-touch-controls"[^>]*hidden/);
  assert.match(a.html,/data-wr-action="gamepad" hidden/);
+});
+test("upgrades an existing synchronous shell.js block to defer in place",()=>{
+ const a=injectGameShell(raw,{entry,match});
+ const legacy=a.html.replace('shell.js" defer></script>','shell.js"></script>');
+ assert.notEqual(legacy,a.html);
+ const upgraded=injectGameShell(legacy,{entry,match});
+ assert.equal(upgraded.status,"enhanced");
+ assert.equal(upgraded.html,a.html);
+ assert.match(upgraded.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
+ assert.equal((upgraded.html.match(/WebRPG Shell:START/g)||[]).length,1);
+ const again=injectGameShell(upgraded.html,{entry,match});
+ assert.equal(again.status,"unchanged");
+ assert.equal(again.html,upgraded.html);
 });

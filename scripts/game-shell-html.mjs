@@ -66,7 +66,7 @@ function buildShell({ title, gameSlug, instanceId, detailLocale }) {
     actionIcon("gamepad",PAD_ICON,"Show virtual controls",true)+'</nav>'+
     '<span class="wr-notice" role="status" aria-live="polite" hidden></span></details>'+
     buildControls()+
-    '<script src="'+SHELL_JS_URL+'"></script>';
+    '<script src="'+SHELL_JS_URL+'" defer></script>';
 }
 export function injectGameShell(html, { entry, match = null } = {}) {
   if (typeof html !== "string") return { html, changed:false, status:"invalid-html" };
