@@ -2,6 +2,17 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
+export const PROTECTED_ORG_REPOS = new Set([
+  "webrpg-org.github.io",
+  "index",
+  "toolkit",
+  ".github",
+]);
+
+export function isProtectedOrgRepo(name) {
+  return PROTECTED_ORG_REPOS.has(String(name || "").trim().toLowerCase());
+}
+
 export function sourceKey(entry) {
   if (!entry.owner || !entry.name) throw new Error("A list entry needs an owner and name.");
   return `${entry.owner}/${entry.name}`.toLowerCase();
@@ -33,7 +44,10 @@ export function getUniqueSources(entries, forkRecords = new Map()) {
     const planned = group.find((item) => item.plannedForkName)?.plannedForkName;
     return { key, source: `${entry.owner}/${entry.name}`, owner: entry.owner, name: entry.name, repo: entry.repo, entryId: entry.id, entry, forkName: recorded || planned, recorded: Boolean(recorded) };
   });
-  const used = new Set(entries.filter((item) => item.forkName).map((item) => item.forkName.toLowerCase()));
+  const used = new Set([
+    ...PROTECTED_ORG_REPOS,
+    ...entries.filter((item) => item.forkName).map((item) => item.forkName.toLowerCase()),
+  ]);
   for (const record of forkRecords.values()) used.add(record.forkName.toLowerCase());
   const assigned = new Set(sources.filter((item) => item.recorded).map((item) => item.key));
   // A new source sorting before an older queued source cannot steal the older
