@@ -377,3 +377,74 @@ test("unrelated target repositories are reported instead of claimed", async (t) 
   await w.run("plan-fork-repos.mjs");
   assert.deepEqual((await w.read("workflow-plan/plan.json")).targets, []);
 });
+
+test("hidden entries keep hidden status across errors, missing artifacts, and stale fork failures", async (t) => {
+  const hiddenEntry = { ...entry, status: "hidden", hiddenReason: "Author request" };
+  const w = await workspace(t, [hiddenEntry]);
+
+  // Transient check_error (even past retryLimit) must keep status hidden and advance checkedAt.
+  await w.write("workflow-results/result.json", { entryId: entry.id, indexedSource: "alice/game", forkName: "Alice-game", status: "check_error", failureKind: "transient", checkedAt: "2026-09-16T01:00:00Z", error: "Rate limit" });
+  await w.run("update-list-from-results.mjs", { RETRY_LIMIT: "1" });
+  let updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+  assert.equal(updated.checkedAt, "2026-09-16T01:00:00Z");
+  assert.equal(updated.consecutiveFailures, 1);
+  assert.equal(updated.lastCheckError, "Rate limit");
+  assert.equal(updated.deletedAt, undefined);
+
+  // Permanent 404 failure must not overwrite hidden with unavailable.
+  await w.write("workflow-results/result.json", { entryId: entry.id, indexedSource: "alice/game", forkName: "Alice-game", status: "check_error", failureKind: "permanent", checkedAt: "2026-09-16T02:00:00Z", error: "GitHub API 404: Not Found" });
+  await w.run("update-list-from-results.mjs");
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+  assert.equal(updated.checkedAt, "2026-09-16T02:00:00Z");
+  assert.equal(updated.consecutiveFailures, 2);
+
+  // Missing-artifact planned job must not overwrite hidden with check_error.
+  await fs.rm(path.join(w.dir, "workflow-results/result.json"));
+  await w.write("workflow-plan/plan.json", { checkedAt: "2026-09-16T03:00:00Z", targets: [{ repo: "Alice-game", entryId: entry.id, indexedSource: "alice/game" }] });
+  await w.run("update-list-from-results.mjs", { RETRY_LIMIT: "1" });
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+  assert.equal(updated.checkedAt, "2026-09-16T03:00:00Z");
+  assert.equal(updated.consecutiveFailures, 3);
+  assert.match(updated.lastCheckError, /produced no result/);
+
+  // Stale permanent fork failure report must not overwrite hidden with unavailable.
+  await w.write("workflow-plan/plan.json", { targets: [] });
+  await w.write("workflow-failures/report.json", { checkedAt: "2026-09-16T04:00:00Z", failures: [{ source: "Alice/game", kind: "permanent", message: "Not Found" }] });
+  await w.run("update-list-from-results.mjs");
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+});
+
+test("hidden fork deletion persists deletedAt while detached hidden entries omit it", async (t) => {
+  const hiddenEntry = { ...entry, status: "hidden", hiddenReason: "Author request", lastCheckError: "old error", consecutiveFailures: 2, lastFailedAt: "2026-09-16T01:00:00Z" };
+  const w = await workspace(t, [hiddenEntry], { repo: { fork: true, parent: { full_name: "Alice/game" } } });
+  const { snapshot } = await w.run("process-fork-repo.mjs");
+  assert.equal(snapshot.requests.filter((item) => item.method === "DELETE").length, 1);
+  const result = await w.read("workflow-results/Alice-game.json");
+  assert.equal(result.status, "hidden");
+  assert.ok(result.deletedAt);
+
+  await w.run("update-list-from-results.mjs");
+  const updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+  assert.equal(updated.deletedAt, result.deletedAt);
+  assert.equal(updated.lastCheckError, undefined);
+  assert.equal(updated.consecutiveFailures, undefined);
+  assert.equal(updated.lastFailedAt, undefined);
+
+  // Detached hidden repository (no upstream, not deleted) omits deletedAt.
+  const detached = await workspace(t, [{ ...entry, status: "hidden" }], { files: gameFiles() });
+  await detached.run("process-fork-repo.mjs");
+  await detached.run("update-list-from-results.mjs");
+  const detachedUpdated = (await detached.read("list.json"))[0];
+  assert.equal(detachedUpdated.status, "hidden");
+  assert.equal(detachedUpdated.deletedAt, undefined);
+});

@@ -103,7 +103,7 @@ const updated = list.map((entry) => {
   // dead name and the entry stayed `indexed` forever.
   const forkFailure = forkFailuresBySource.get(key);
 
-  if (forkFailure && forkFailure.kind === "permanent" && !result && !forkRecords.has(key)) {
+  if (entry.status !== "hidden" && forkFailure && forkFailure.kind === "permanent" && !result && !forkRecords.has(key)) {
     forkFailuresRetired += 1;
     retired.push(`${entry.title} — unavailable: the source repository could not be forked`);
 
@@ -205,6 +205,7 @@ const updated = list.map((entry) => {
       checkedAt,
       forkName,
       hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
+      deletedAt: result.deletedAt || entry.deletedAt,
       lastCheckError: undefined,
       consecutiveFailures: undefined,
       lastFailedAt: undefined,
@@ -225,6 +226,20 @@ const updated = list.map((entry) => {
     consecutiveFailures,
     lastFailedAt: checkedAt,
   };
+
+  if (entry.status === "hidden") {
+    return cleanObject({
+      ...entry,
+      ...failureFields,
+      status: "hidden",
+      hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
+      deletedAt: entry.deletedAt,
+      validationScore: undefined,
+      totalSize: undefined,
+      dataSize: undefined,
+      ...clearedDerivedFields,
+    });
+  }
 
   // The check cannot succeed however often it runs: the repository is gone, the
   // App cannot read it, or the request is rejected outright.
