@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "webrpg-bot[bot]"
           git config user.email "webrpg-bot[bot]@users.noreply.github.com"
-          git add list.json candidate-queue.json
+          git add list.json candidate-queue.json rejected-candidates.json
           if git diff --cached --quiet; then
             echo "No list.json changes to commit."
           else

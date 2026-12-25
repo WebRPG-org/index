@@ -12,9 +12,15 @@ const searchMaxPages = parsePositiveInt(process.env.SEARCH_MAX_PAGES || "10");
 const searchPerPage = parsePositiveInt(process.env.SEARCH_PER_PAGE || "100");
 const searchDelayMs = parseNonNegativeInt(process.env.SEARCH_DELAY_SECONDS || "8") * 1000;
 const queuePath = process.env.CANDIDATE_QUEUE_PATH || "candidate-queue.json";
+const rejectedPath = process.env.REJECTED_CANDIDATES_PATH || "rejected-candidates.json";
+const rejectedCacheTtlDays = parsePositiveInt(process.env.REJECTED_CACHE_TTL_DAYS || "30");
+const rejectedCacheMaxEntries = parsePositiveInt(process.env.REJECTED_CACHE_MAX_ENTRIES || "5000");
 const candidateLimit = parsePositiveInt(process.env.MAX_CANDIDATES_PER_RUN || "32");
 const skipOrg = process.env.SKIP_ORG || "WebRPG-org";
-const now = new Date().toISOString();
+const nowDate = parseNow(process.env.INDEX_NOW);
+const nowMs = nowDate.getTime();
+const now = nowDate.toISOString();
+const rejectedExpiresAt = new Date(nowMs + rejectedCacheTtlDays * 24 * 60 * 60 * 1000).toISOString();
 const queries = [
   { query: "rpg_core.js extension:html", engine: "RPG Maker MV" },
   { query: "rmmz_core.js extension:html", engine: "RPG Maker MZ" },
@@ -26,12 +32,16 @@ if (!token) {
 }
 
 const list = JSON.parse(await fs.readFile(listPath, "utf8"));
-const existingRepoKeys = new Set(list.map((entry) => `${entry.owner}/${entry.name}`.toLowerCase()));
+const existingRepoKeys = new Set(list.map((entry) => sourceKey(entry)));
 const pending = JSON.parse(await fs.readFile(queuePath, "utf8").catch((error) => {
   if (error.code === "ENOENT") return "[]";
   throw error;
 }));
 const candidates = new Map(pending.filter((item) => !existingRepoKeys.has(sourceKey(item))).map((item) => [sourceKey(item), item]));
+const rejectedCache = await loadRejectedCache();
+pruneRejectedCache(rejectedCache, existingRepoKeys, nowMs, rejectedCacheMaxEntries);
+
+const discovered = new Map();
 
 for (const { query, engine, kind = "html" } of queries) {
   for (let page = 1; page <= searchMaxPages; page += 1) {
@@ -41,8 +51,7 @@ for (const { query, engine, kind = "html" } of queries) {
 
     for (const item of items) {
       const repo = item.repository;
-      const fullName = repo.full_name;
-      const repoKey = fullName.toLowerCase();
+      const repoKey = sourceKey({ owner: repo.owner.login, name: repo.name });
 
       if (existingRepoKeys.has(repoKey)) {
         continue;
@@ -54,15 +63,14 @@ for (const { query, engine, kind = "html" } of queries) {
         continue;
       }
 
-      if (!candidates.has(repoKey)) {
-        candidates.set(repoKey, { owner: repo.owner.login, name: repo.name, repo: repo.html_url, discoveredAt: now, paths: [] });
+      if (!discovered.has(repoKey)) {
+        discovered.set(repoKey, { owner: repo.owner.login, name: repo.name, repo: repo.html_url, discoveredAt: now, paths: [] });
       }
-      const candidate = candidates.get(repoKey);
-      candidate.paths ||= [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: "html" }];
-      const previous = candidate.paths.find((entry) => entry.path === item.path);
+      const match = discovered.get(repoKey);
+      const previous = match.paths.find((entry) => entry.path === item.path);
       if (previous) Object.assign(previous, { sha: item.sha, engine, kind });
-      if (candidate.paths.length < 20 && !previous) {
-        candidate.paths.push({ path: item.path, sha: item.sha, engine, kind });
+      if (match.paths.length < 20 && !previous) {
+        match.paths.push({ path: item.path, sha: item.sha, engine, kind });
       }
     }
 
@@ -71,6 +79,27 @@ for (const { query, engine, kind = "html" } of queries) {
     }
 
     await sleep(searchDelayMs);
+  }
+}
+
+let skippedRejectedCount = 0;
+for (const [repoKey, match] of discovered) {
+  if (!candidates.has(repoKey) && isRejectedCacheHit(rejectedCache.get(repoKey), match.paths, nowMs)) {
+    skippedRejectedCount += 1;
+    continue;
+  }
+  if (!candidates.has(repoKey)) {
+    candidates.set(repoKey, match);
+  } else {
+    const candidate = candidates.get(repoKey);
+    candidate.paths ||= [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: "html" }];
+    for (const item of match.paths) {
+      const previous = candidate.paths.find((entry) => entry.path === item.path);
+      if (previous) Object.assign(previous, { sha: item.sha, engine: item.engine, kind: item.kind });
+      if (candidate.paths.length < 20 && !previous) {
+        candidate.paths.push({ path: item.path, sha: item.sha, engine: item.engine, kind: item.kind });
+      }
+    }
   }
 }
 
@@ -87,6 +116,13 @@ for (const [key, candidate] of [...candidates].slice(0, candidateLimit)) {
       if (usedIds.has(id)) id = `${id}-${shortHash(key)}`;
       usedIds.add(id);
       additions.push({ id, title: extractTitle(entry.html) || candidate.name, repo: candidate.repo, owner: candidate.owner, name: candidate.name, engine: entry.engine, status: "indexed", discoveredAt: candidate.discoveredAt || now, source: "github-code-search", sourcePath: entry.path });
+      existingRepoKeys.add(key);
+      rejectedCache.delete(key);
+    } else {
+      const record = makeRejectedRecord(candidate, now, rejectedExpiresAt);
+      if (record.pathShas.length > 0) {
+        rejectedCache.set(sourceKey(candidate), record);
+      }
     }
     candidates.delete(key);
   } catch (error) {
@@ -96,6 +132,8 @@ for (const [key, candidate] of [...candidates].slice(0, candidateLimit)) {
   }
 }
 await saveQueue();
+pruneRejectedCache(rejectedCache, existingRepoKeys, nowMs, rejectedCacheMaxEntries);
+await saveRejectedCache();
 
 const merged = normalizeList([...list, ...additions]);
 merged.sort((left, right) => left.title.localeCompare(right.title, "zh-Hans") || left.repo.localeCompare(right.repo, "en"));
@@ -104,17 +142,123 @@ await fs.writeFile(listPath, `${JSON.stringify(merged, null, 2)}\n`, "utf8");
 const duplicateCount = merged.filter((entry) => entry.status === "duplicate_name").length;
 console.log(`New entries added: ${additions.length}`);
 console.log(`Entries marked duplicate_name: ${duplicateCount}`);
+console.log(`Skipped rejected candidates: ${skippedRejectedCount}`);
+console.log(`Rejected cache entries: ${rejectedCache.size}`);
 
 await writeStepSummary([
   "# GitHub RPG Maker index",
   "",
   `New entries added: \`${additions.length}\``,
   `Entries marked duplicate_name: \`${duplicateCount}\``,
+  `Skipped rejected candidates: \`${skippedRejectedCount}\``,
+  `Rejected cache entries: \`${rejectedCache.size}\``,
   `Search queries: \`${queries.map((item) => item.query).join("`, `")}\``,
 ]);
 
 async function saveQueue() {
   await fs.writeFile(queuePath, `${JSON.stringify([...candidates.values()], null, 2)}\n`, "utf8");
+}
+
+async function loadRejectedCache() {
+  const raw = JSON.parse(await fs.readFile(rejectedPath, "utf8").catch((error) => {
+    if (error.code === "ENOENT") return "{}";
+    throw error;
+  }));
+  const cache = new Map();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return cache;
+  }
+  for (const [key, record] of Object.entries(raw)) {
+    if (!record || typeof record !== "object") continue;
+    cache.set(key.toLowerCase(), {
+      pathShas: normalizePathShas(record.pathShas),
+      rejectedAt: record.rejectedAt,
+      expiresAt: record.expiresAt,
+    });
+  }
+  return cache;
+}
+
+async function saveRejectedCache() {
+  const serialized = {};
+  for (const [key, record] of [...rejectedCache.entries()].sort(([left], [right]) => compareStrings(left, right))) {
+    serialized[key] = {
+      pathShas: normalizePathShas(record.pathShas),
+      rejectedAt: record.rejectedAt,
+      expiresAt: record.expiresAt,
+    };
+  }
+  await fs.writeFile(rejectedPath, `${JSON.stringify(serialized, null, 2)}\n`, "utf8");
+}
+
+function makeRejectedRecord(candidate, rejectedAt, expiresAt) {
+  const rawPaths = candidate.paths || (candidate.path && candidate.sha ? [{ path: candidate.path, sha: candidate.sha }] : []);
+  return {
+    pathShas: normalizePathShas(rawPaths),
+    rejectedAt,
+    expiresAt,
+  };
+}
+
+function normalizePathShas(entries) {
+  const byPath = new Map();
+  for (const item of entries || []) {
+    if (item?.path && item?.sha) {
+      byPath.set(item.path, item.sha);
+    }
+  }
+  return [...byPath.entries()]
+    .sort(([left], [right]) => compareStrings(left, right))
+    .map(([filePath, sha]) => ({ path: filePath, sha }));
+}
+
+function isExpired(record, currentMs) {
+  const expiresMs = Date.parse(record?.expiresAt || "");
+  return !Number.isFinite(expiresMs) || expiresMs <= currentMs;
+}
+
+function isRejectedCacheHit(record, matchedPaths, currentMs) {
+  if (!record || isExpired(record, currentMs) || !matchedPaths?.length) {
+    return false;
+  }
+  const cachedByPath = new Map((record.pathShas || []).map((entry) => [entry.path, entry.sha]));
+  return matchedPaths.every((entry) => entry?.path && entry?.sha && cachedByPath.get(entry.path) === entry.sha);
+}
+
+function pruneRejectedCache(cache, existingKeys, currentMs, maxEntries) {
+  for (const [key, record] of [...cache.entries()]) {
+    if (existingKeys.has(key) || isExpired(record, currentMs)) {
+      cache.delete(key);
+    }
+  }
+  if (cache.size <= maxEntries) {
+    return;
+  }
+  const ordered = [...cache.entries()].sort(([leftKey, left], [rightKey, right]) => {
+    const leftMs = Date.parse(left?.rejectedAt || "");
+    const rightMs = Date.parse(right?.rejectedAt || "");
+    const safeLeft = Number.isFinite(leftMs) ? leftMs : 0;
+    const safeRight = Number.isFinite(rightMs) ? rightMs : 0;
+    return safeLeft - safeRight || compareStrings(leftKey, rightKey);
+  });
+  for (const [key] of ordered.slice(0, cache.size - maxEntries)) {
+    cache.delete(key);
+  }
+}
+
+function compareStrings(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function parseNow(value) {
+  if (!value) {
+    return new Date();
+  }
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new Error(`Expected a valid ISO timestamp for INDEX_NOW, got ${value}.`);
+  }
+  return parsed;
 }
 
 async function inspectCandidate(candidate) {

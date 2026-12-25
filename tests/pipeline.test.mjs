@@ -377,3 +377,141 @@ test("unrelated target repositories are reported instead of claimed", async (t) 
   await w.run("plan-fork-repos.mjs");
   assert.deepEqual((await w.read("workflow-plan/plan.json")).targets, []);
 });
+
+test("rejected non-game candidates are cached and skipped with zero blob requests on repeat runs", async (t) => {
+  const nonGameHtml = "<html><head><title>Tool Docs</title></head><body>rpg_core.js docs</body></html>";
+  const fixture = {
+    blobs: { bob1: nonGameHtml, carol1: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Carol", "tool", "carol1", "docs/index.html"),
+        searchItem("Bob", "tool", "bob1", "index.html"),
+      ],
+    },
+  };
+  const w = await workspace(t, [], fixture);
+  const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" });
+  assert.equal(first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 2);
+  assert.deepEqual(await w.read("list.json"), []);
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  const cacheAfterFirst = await w.read("rejected-candidates.json");
+  const rawAfterFirst = await fs.readFile(path.join(w.dir, "rejected-candidates.json"), "utf8");
+  assert.deepEqual(Object.keys(cacheAfterFirst), ["bob/tool", "carol/tool"]);
+  assert.deepEqual(cacheAfterFirst["bob/tool"].pathShas, [{ path: "index.html", sha: "bob1" }]);
+  assert.deepEqual(cacheAfterFirst["carol/tool"].pathShas, [{ path: "docs/index.html", sha: "carol1" }]);
+  assert.equal(cacheAfterFirst["bob/tool"].rejectedAt, "2026-01-01T00:00:00.000Z");
+  assert.equal(cacheAfterFirst["bob/tool"].expiresAt, "2026-01-31T00:00:00.000Z");
+
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 0);
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  const rawAfterSecond = await fs.readFile(path.join(w.dir, "rejected-candidates.json"), "utf8");
+  assert.equal(rawAfterSecond, rawAfterFirst);
+});
+
+test("changing a cached blob SHA re-enqueues the repo and clears cache once indexed", async (t) => {
+  const nonGameHtml = "<html><head><title>WIP</title></head><body>rpg_core.js</body></html>";
+  const validHtml = gameFiles()["index.html"];
+  const w = await workspace(t, []);
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs: { wip1: nonGameHtml },
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "wip", "wip1")] },
+  });
+  assert.ok((await w.read("rejected-candidates.json"))["bob/wip"]);
+
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs: { wip2: validHtml },
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "wip", "wip2")] },
+  });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 1);
+  assert.equal((await w.read("list.json")).length, 1);
+  assert.equal((await w.read("list.json"))[0].owner, "Bob");
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
+test("adding a new matched path across queries invalidates the negative cache", async (t) => {
+  const nonGameHtml = "<html><head><title>Tool</title></head><body>docs</body></html>";
+  const w = await workspace(t, []);
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs: { p1: nonGameHtml },
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "tool", "p1", "z-old.html")] },
+  });
+
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs: { p1: nonGameHtml, p2: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [searchItem("Bob", "tool", "p1", "z-old.html")],
+      "rmmz_core.js extension:html": [searchItem("Bob", "tool", "p2", "a-new.html")],
+    },
+  });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 2);
+  const cache = await w.read("rejected-candidates.json");
+  assert.deepEqual(cache["bob/tool"].pathShas, [
+    { path: "a-new.html", sha: "p2" },
+    { path: "z-old.html", sha: "p1" },
+  ]);
+  assert.equal(cache["bob/tool"].rejectedAt, "2026-01-02T00:00:00.000Z");
+});
+
+test("expired negative-cache entries are re-inspected or evicted past TTL", async (t) => {
+  const nonGameHtml = "<html><head><title>Tool</title></head><body>docs</body></html>";
+  const w = await workspace(t, []);
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z", REJECTED_CACHE_TTL_DAYS: "7" }, {
+    blobs: { bob1: nonGameHtml, gone1: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Bob", "tool", "bob1"),
+        searchItem("Gone", "tool", "gone1"),
+      ],
+    },
+  });
+  const initialCache = await w.read("rejected-candidates.json");
+  assert.equal(initialCache["bob/tool"].expiresAt, "2026-01-08T00:00:00.000Z");
+  assert.ok(initialCache["gone/tool"]);
+
+  const afterExpiry = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-09T00:00:00.000Z", REJECTED_CACHE_TTL_DAYS: "7" }, {
+    blobs: { bob1: nonGameHtml },
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "tool", "bob1")] },
+  });
+  assert.equal(afterExpiry.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 1);
+  const refreshedCache = await w.read("rejected-candidates.json");
+  assert.deepEqual(Object.keys(refreshedCache), ["bob/tool"]);
+  assert.equal(refreshedCache["bob/tool"].rejectedAt, "2026-01-09T00:00:00.000Z");
+  assert.equal(refreshedCache["bob/tool"].expiresAt, "2026-01-16T00:00:00.000Z");
+});
+
+test("transient API errors and 404 responses are not cached in rejected-candidates.json", async (t) => {
+  const fixture = {
+    blobs: {},
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "flaky", "flaky1")] },
+    failRequest: "/git/blobs/flaky1",
+    failRequestStatus: 500,
+  };
+  const w = await workspace(t, []);
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, fixture);
+  assert.equal((await w.read("candidate-queue.json"))[0].owner, "Bob");
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T01:00:00.000Z" }, {
+    blobs: {},
+    searchResults: { "rpg_core.js extension:html": [searchItem("Bob", "flaky", "flaky1")] },
+  });
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
+test("exceeding REJECTED_CACHE_MAX_ENTRIES evicts the oldest rejectedAt entries deterministically", async (t) => {
+  const nonGameHtml = "<html><head><title>Tool</title></head><body>docs</body></html>";
+  const w = await workspace(t, []);
+  await w.write("rejected-candidates.json", {
+    "zeta/old": { pathShas: [{ path: "index.html", sha: "z1" }], rejectedAt: "2026-01-01T00:00:00.000Z", expiresAt: "2026-02-01T00:00:00.000Z" },
+    "alpha/mid": { pathShas: [{ path: "index.html", sha: "a1" }], rejectedAt: "2026-01-02T00:00:00.000Z", expiresAt: "2026-02-02T00:00:00.000Z" },
+  });
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-03T00:00:00.000Z", REJECTED_CACHE_MAX_ENTRIES: "2" }, {
+    blobs: { n1: nonGameHtml },
+    searchResults: { "rpg_core.js extension:html": [searchItem("Middle", "new", "n1")] },
+  });
+  const cache = await w.read("rejected-candidates.json");
+  assert.deepEqual(Object.keys(cache), ["alpha/mid", "middle/new"]);
+  assert.equal(cache["zeta/old"], undefined);
+});

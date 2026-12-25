@@ -12,6 +12,8 @@ The list is sorted by `title`. Language metadata is intentionally omitted until 
 
 The `Index GitHub RPG Maker repositories` workflow runs every three hours and searches GitHub code for RPG Maker MV/MZ HTML entries and MZ `main.js` loaders. It adds repositories that are not already in `list.json`. Candidates are saved in `candidate-queue.json`; at most 32 repositories are inspected per run (`MAX_CANDIDATES_PER_RUN`). Same-name repositories are queued independently, and failed candidates move to the back of the queue.
 
+Confirmed non-game repositories are recorded in `rejected-candidates.json` (configurable via `REJECTED_CANDIDATES_PATH`) keyed by lowercase `owner/name` with their sorted inspected `{ path, sha }` pairs, `rejectedAt`, and `expiresAt` (`REJECTED_CACHE_TTL_DAYS`, default `30`). Subsequent runs collect all search matches for a repository across queries and skip re-enqueuing it when its TTL has not expired and every matched `{ path, sha }` matches the cached record. Changing a blob SHA, adding a new matched path, or passing `expiresAt` causes the repository to be re-enqueued and re-inspected; entries entering `list.json` are removed from the cache, API errors and HTTP 404 responses are not cached, and excess entries beyond `REJECTED_CACHE_MAX_ENTRIES` (default `5000`) evict the oldest `rejectedAt` records first.
+
 The `Fork listed repositories` workflow runs automatically after the index workflow succeeds. It reads `list.json`, deduplicates source repositories, and forks missing repositories into `WebRPG-org`.
 
 Add a repository or organization secret named `WEBRPG_FORK_TOKEN` to create forks. The same token can be used for code search, or you can add a separate `WEBRPG_SEARCH_TOKEN`.
