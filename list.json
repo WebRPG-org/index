@@ -981,6 +981,19 @@
     "deletedAt": "2026-09-20T15:40:03.589Z"
   },
   {
+    "id": "takoyaki1237-bell-suzu",
+    "title": "超短いRPG",
+    "repo": "https://github.com/takoyaki1237/bell-suzu",
+    "owner": "takoyaki1237",
+    "name": "bell-suzu",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-25T04:20:20.657Z",
+    "source": "github-code-search",
+    "sourcePath": "games/super-short-rpg/index.html",
+    "plannedForkName": "takoyaki1237-bell-suzu"
+  },
+  {
     "id": "laplace321-ffxivfangame",
     "title": "赤魔技能演示",
     "repo": "https://github.com/Laplace321/FFXIVFanGame",
