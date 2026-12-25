@@ -10,6 +10,7 @@ let sequence = 0;
 let head = "head";
 let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
 const orgRepos = fixture.orgRepos || [];
+const apiResponses = (fixture.apiResponses || []).map((rule) => ({ ...rule, responses: [...(rule.responses || [])] }));
 
 function blobSha(content) {
   return crypto.createHash("sha1").update(`blob ${Buffer.byteLength(content)}\0`).update(content).digest("hex");
@@ -35,7 +36,13 @@ globalThis.fetch = async (url, options = {}) => {
   const pathname = decodeURIComponent(parsed.pathname);
   const body = options.body ? JSON.parse(options.body) : undefined;
   requests.push({ url, pathname, method, body });
-  if (fixture.failRequest && pathname.includes(fixture.failRequest)) return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
+  const matchedRule = apiResponses.find((rule) => (url.includes(rule.match) || pathname.includes(rule.match)) && rule.responses.length > 0);
+  if (matchedRule) {
+    const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
+    if (next.networkError) throw new Error(next.message || "simulated network error");
+    return response(next.body ?? { message: next.message || "Simulated API response" }, next.status ?? 200, next.headers || {});
+  }
+  if (fixture.failRequest && pathname.includes(fixture.failRequest)) return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
   if (parsed.hostname === "webrpg.org") {
     const override = fixture.siteResponses?.[pathname] || fixture.siteResponse;
     if (override?.networkError) throw new Error("simulated network error");
