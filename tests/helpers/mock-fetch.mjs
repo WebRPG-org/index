@@ -12,6 +12,7 @@ let head = "head";
 let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
 const orgRepos = fixture.orgRepos || [];
 const deletedRepos = new Set();
+const apiResponses = (fixture.apiResponses || []).map((rule) => ({ ...rule, responses: [...(rule.responses || [])] }));
 
 function blobSha(content) {
   return crypto.createHash("sha1").update(`blob ${Buffer.byteLength(content)}\0`).update(content).digest("hex");
@@ -123,6 +124,12 @@ globalThis.fetch = async (url, options = {}) => {
   const pathname = decodeURIComponent(parsed.pathname);
   const body = options.body ? JSON.parse(options.body) : undefined;
   requests.push({ url, pathname, method, body });
+  const matchedRule = apiResponses.find((rule) => (url.includes(rule.match) || pathname.includes(rule.match)) && rule.responses.length > 0);
+  if (matchedRule) {
+    const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
+    if (next.networkError) throw new Error(next.message || "simulated network error");
+    return response(next.body ?? { message: next.message || "Simulated API response" }, next.status ?? 200, next.headers || {});
+  }
   const matchesFailure = Boolean(
     fixture.failRequest
     && pathname.includes(fixture.failRequest)
@@ -131,12 +138,12 @@ globalThis.fetch = async (url, options = {}) => {
   );
   if (matchesFailure && !fixture.failRequestAfterExecute) {
     failRequestHits += 1;
-    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
   }
   const res = await executeRequest(url, parsed, method, pathname, body);
   if (matchesFailure && fixture.failRequestAfterExecute) {
     failRequestHits += 1;
-    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 504);
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 504, fixture.failRequestHeaders || {});
   }
   return res;
 };

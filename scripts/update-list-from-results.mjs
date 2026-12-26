@@ -72,6 +72,71 @@ const updated = list.map((entry) => {
   forkKey = String(forkName).toLowerCase();
   const checkedAt = (result && result.checkedAt) || now;
 
+  // Current hidden state in list.json is authoritative and must be enforced
+  // before any status transition (including stale verified/success results,
+  // duplicate checks, fork failures, and error branches).
+  if (entry.status === "hidden") {
+    if (!result) {
+      unchanged += 1;
+      const fork = forkRecords.get(key);
+      return fork ? { ...entry, forkName: fork.forkName, plannedForkName: undefined } : entry;
+    }
+
+    if (result.status === "hidden") {
+      hidden += 1;
+      return cleanObject({
+        ...entry,
+        status: "hidden",
+        checkedAt,
+        forkName,
+        hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
+        deletedAt: result.deletedAt || entry.deletedAt,
+        validationScore: undefined,
+        totalSize: undefined,
+        dataSize: undefined,
+        lastCheckError: undefined,
+        consecutiveFailures: undefined,
+        lastFailedAt: undefined,
+        ...clearedDerivedFields,
+      });
+    }
+
+    if (result.status === "verified" || result.status === "invalid_structure" || result.status === "skipped_large") {
+      hidden += 1;
+      return cleanObject({
+        ...entry,
+        status: "hidden",
+        checkedAt: result.deletedAt ? checkedAt : entry.checkedAt,
+        forkName: forkName || entry.forkName,
+        hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
+        deletedAt: result.deletedAt || entry.deletedAt,
+        validationScore: undefined,
+        totalSize: undefined,
+        dataSize: undefined,
+        ...clearedDerivedFields,
+      });
+    }
+
+    errors += 1;
+    const consecutiveFailures = (Number(entry.consecutiveFailures) || 0) + 1;
+    const lastCheckError = result.error || result.invalidReason || `Unexpected status: ${result.status}`;
+    return cleanObject({
+      ...entry,
+      checkedAt,
+      forkName,
+      lastCheckError,
+      consecutiveFailures,
+      lastFailedAt: checkedAt,
+      status: "hidden",
+      hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
+      deletedAt: entry.deletedAt,
+      validationScore: undefined,
+      totalSize: undefined,
+      dataSize: undefined,
+      ...clearedDerivedFields,
+    });
+  }
+
   if (forkKey) {
     const owner = forkOwners.get(forkKey);
 
@@ -144,6 +209,7 @@ const updated = list.map((entry) => {
       plannedForkName: undefined,
       invalidReason: undefined,
       duplicateReason: undefined,
+      hiddenReason: undefined,
       deletedAt: undefined,
       reachable: result.reachable,
       reachabilityDetail: result.reachabilityDetail,
@@ -198,18 +264,11 @@ const updated = list.map((entry) => {
   }
 
   if (result.status === "hidden") {
-    hidden += 1;
-    return cleanObject({
-      ...entry,
-      status: "hidden",
-      checkedAt,
-      forkName,
-      hiddenReason: entry.hiddenReason || "Manually hidden via list.json.",
-      lastCheckError: undefined,
-      consecutiveFailures: undefined,
-      lastFailedAt: undefined,
-      ...clearedDerivedFields,
-    });
+    // Only list.json can mark an entry hidden. If the current entry is no
+    // longer hidden (explicitly unhidden back to indexed), ignore the stale
+    // hidden result instead of re-hiding it.
+    unchanged += 1;
+    return entry;
   }
 
   // not_fork, source_unavailable, check_error and anything unexpected.
