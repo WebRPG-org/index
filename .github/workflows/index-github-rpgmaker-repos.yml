@@ -39,6 +39,7 @@ jobs:
           node-version: "20"
 
       - name: Search GitHub code
+        id: search
         env:
           WEBRPG_SEARCH_TOKEN: ${{ secrets.WEBRPG_SEARCH_TOKEN || secrets.WEBRPG_FORK_TOKEN || github.token }}
           SEARCH_MAX_PAGES: "10"
@@ -48,6 +49,7 @@ jobs:
         run: node scripts/index-github-rpgmaker-repos.mjs
 
       - name: Commit index updates
+        if: steps.search.outcome == 'success'
         run: |
           git config user.name "webrpg-bot[bot]"
           git config user.email "webrpg-bot[bot]@users.noreply.github.com"
@@ -56,6 +58,41 @@ jobs:
             echo "No list.json changes to commit."
           else
             git commit -m "Index GitHub RPG Maker repositories"
+            for attempt in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push attempt ${attempt} failed; rebasing onto origin/main."
+              git fetch origin main
+              git rebase origin/main
+            done
+            exit 1
+          fi
+
+      - name: Persist partial candidate queue on failure
+        if: failure() && steps.search.outcome == 'failure'
+        run: |
+          if [ ! -f candidate-queue.json ]; then
+            echo "No candidate-queue.json to persist."
+            exit 0
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const queue = JSON.parse(fs.readFileSync("candidate-queue.json", "utf8"));
+            if (!Array.isArray(queue) || !queue.every((item) => item && typeof item === "object" && typeof item.owner === "string" && typeof item.name === "string")) {
+              throw new Error("candidate-queue.json must be a JSON array of candidate objects.");
+            }
+          '
+          if git ls-files --error-unmatch list.json >/dev/null 2>&1; then
+            git checkout -- list.json
+          fi
+          git config user.name "webrpg-bot[bot]"
+          git config user.email "webrpg-bot[bot]@users.noreply.github.com"
+          git add candidate-queue.json
+          if git diff --cached --quiet; then
+            echo "No candidate-queue.json changes to persist."
+          else
+            git commit -m "Persist partial candidate queue after index failure"
             for attempt in 1 2 3; do
               if git push; then
                 exit 0
