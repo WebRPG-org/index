@@ -506,3 +506,100 @@ test("hidden fork deletion persists deletedAt while detached hidden entries omit
   assert.equal(detachedUpdated.status, "hidden");
   assert.equal(detachedUpdated.deletedAt, undefined);
 });
+
+test("stale verified or non-hidden worker results cannot resurrect a currently hidden entry", async (t) => {
+  const hiddenEntry = { ...entry, status: "hidden", hiddenReason: "Author request", checkedAt: "2026-09-16T00:00:00Z" };
+  const w = await workspace(t, [hiddenEntry]);
+
+  // Planned worker finished with a stale verified/available result after list.json was manually hidden.
+  await w.write("workflow-plan/plan.json", { checkedAt: "2026-09-16T01:00:00Z", targets: [{ repo: "Alice-game", entryId: entry.id, indexedSource: "alice/game" }] });
+  await w.write("workflow-results/result.json", {
+    entryId: entry.id,
+    indexedSource: "alice/game",
+    forkName: "Alice-game",
+    status: "verified",
+    checkedAt: "2026-09-16T01:05:00Z",
+    pagesUrl: "https://webrpg.org/Alice-game/",
+    entryPath: "index.html",
+    projectRoot: ".",
+    cover: "https://webrpg.org/Alice-game/cover.png",
+    coverPath: "cover.png",
+    reachable: true,
+    reachabilityDetail: "HTTP 200",
+    validationScore: 100,
+    totalSize: 1024,
+    dataSize: 512,
+  });
+  await w.run("update-list-from-results.mjs");
+  let updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.hiddenReason, "Author request");
+  assert.equal(updated.checkedAt, "2026-09-16T00:00:00Z");
+  assert.equal(updated.deletedAt, undefined);
+  for (const field of ["pagesUrl", "entryPath", "projectRoot", "cover", "coverPath", "reachable", "reachabilityDetail", "validationScore", "totalSize", "dataSize"]) {
+    assert.equal(updated[field], undefined, field);
+  }
+
+  // Existing deletedAt is preserved when a stale verified result arrives.
+  const deletedHidden = { ...hiddenEntry, deletedAt: "2026-09-15T12:00:00Z" };
+  await w.write("list.json", [deletedHidden]);
+  await w.run("update-list-from-results.mjs");
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.deletedAt, "2026-09-15T12:00:00Z");
+  assert.equal(updated.pagesUrl, undefined);
+
+  // Stale invalid_structure with deletedAt keeps status hidden and records deletedAt.
+  await w.write("list.json", [hiddenEntry]);
+  await w.write("workflow-results/result.json", {
+    entryId: entry.id,
+    indexedSource: "alice/game",
+    forkName: "Alice-game",
+    status: "invalid_structure",
+    checkedAt: "2026-09-16T02:00:00Z",
+    invalidReason: "Missing files",
+    deletedAt: "2026-09-16T02:00:01Z",
+  });
+  await w.run("update-list-from-results.mjs");
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "hidden");
+  assert.equal(updated.deletedAt, "2026-09-16T02:00:01Z");
+  assert.equal(updated.checkedAt, "2026-09-16T02:00:00Z");
+});
+
+test("explicit unhide to indexed resists stale hidden results and allows re-verification", async (t) => {
+  const unhiddenEntry = { ...entry, status: "indexed", hiddenReason: "Author request", deletedAt: "2026-09-15T12:00:00Z" };
+  const w = await workspace(t, [unhiddenEntry]);
+
+  // A stale hidden worker result must not re-hide an explicitly unhidden entry.
+  await w.write("workflow-plan/plan.json", { checkedAt: "2026-09-16T01:00:00Z", targets: [{ repo: "Alice-game", entryId: entry.id, indexedSource: "alice/game" }] });
+  await w.write("workflow-results/result.json", {
+    entryId: entry.id,
+    indexedSource: "alice/game",
+    forkName: "Alice-game",
+    status: "hidden",
+    checkedAt: "2026-09-16T01:05:00Z",
+    deletedAt: "2026-09-16T01:05:01Z",
+  });
+  await w.run("update-list-from-results.mjs");
+  let updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "indexed");
+
+  // Once re-verified, the entry transitions to verified and clears hiddenReason and deletedAt.
+  await w.write("workflow-results/result.json", {
+    entryId: entry.id,
+    indexedSource: "alice/game",
+    forkName: "Alice-game",
+    status: "verified",
+    checkedAt: "2026-09-16T02:00:00Z",
+    pagesUrl: "https://webrpg.org/Alice-game/",
+    entryPath: "index.html",
+    reachable: true,
+  });
+  await w.run("update-list-from-results.mjs");
+  updated = (await w.read("list.json"))[0];
+  assert.equal(updated.status, "verified");
+  assert.equal(updated.pagesUrl, "https://webrpg.org/Alice-game/");
+  assert.equal(updated.hiddenReason, undefined);
+  assert.equal(updated.deletedAt, undefined);
+});
