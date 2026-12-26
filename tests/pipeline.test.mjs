@@ -533,9 +533,39 @@ test("multi-path candidates survive stale blob 404s and remove cleanly if all pa
     },
   };
   const w2 = await workspace(t, [], allMissingFixture);
-  await w2.run("index-github-rpgmaker-repos.mjs");
+  const res2 = await w2.run("index-github-rpgmaker-repos.mjs");
   assert.deepEqual(await w2.read("list.json"), []);
   assert.deepEqual(await w2.read("candidate-queue.json"), []);
+  assert.match(res2.stdout, /\[candidate-error\] carol\/gone: GitHub API 404/);
+
+  const stalePlusNonGameFixture = {
+    blobs: { nongame: "<html><head><title>Docs</title></head><body>rpg_core.js docs</body></html>" },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Eve", "partial-404", "stale-sha", "old/index.html"),
+        searchItem("Eve", "partial-404", "nongame", "docs/index.html"),
+      ],
+    },
+  };
+  const wPartial = await workspace(t, [], stalePlusNonGameFixture);
+  const resPartial = await wPartial.run("index-github-rpgmaker-repos.mjs");
+  assert.deepEqual(await wPartial.read("list.json"), []);
+  assert.deepEqual(await wPartial.read("candidate-queue.json"), []);
+  assert.match(resPartial.stdout, /\[candidate-error\] eve\/partial-404: GitHub API 404/);
+
+  const confirmedNonGameFixture = {
+    blobs: { nongame: "<html><head><title>Docs</title></head><body>rpg_core.js docs</body></html>" },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Frank", "confirmed-non-game", "nongame", "docs/index.html"),
+      ],
+    },
+  };
+  const wConfirmed = await workspace(t, [], confirmedNonGameFixture);
+  const resConfirmed = await wConfirmed.run("index-github-rpgmaker-repos.mjs");
+  assert.deepEqual(await wConfirmed.read("list.json"), []);
+  assert.deepEqual(await wConfirmed.read("candidate-queue.json"), []);
+  assert.doesNotMatch(resConfirmed.stdout, /\[candidate-error\]/);
 
   const mzFiles = gameFiles({ engine: "RPG Maker MZ" });
   const mzFallbackFixture = {
@@ -556,6 +586,105 @@ test("multi-path candidates survive stale blob 404s and remove cleanly if all pa
   assert.equal(list3[0].owner, "Dave");
   assert.equal(list3[0].sourcePath, "live/index.html");
   assert.deepEqual(await w3.read("candidate-queue.json"), []);
+});
+
+test("workflow failure path persists valid partial queue with rebase and next ephemeral run recovers", async (t) => {
+  const workflowText = await fs.readFile(path.join(root, ".github/workflows/index-github-rpgmaker-repos.yml"), "utf8");
+  assert.match(workflowText, /group:\s*index-list-writer/);
+  assert.match(workflowText, /cancel-in-progress:\s*false/);
+  assert.match(workflowText, /- name:\s*Search GitHub code\n\s+id:\s*search\n/);
+  assert.doesNotMatch(workflowText, /continue-on-error:\s*true/);
+  assert.match(workflowText, /- name:\s*Commit index updates\n\s+if:\s*steps\.search\.outcome == 'success'/);
+  const persistMatch = workflowText.match(
+    /- name:\s*Persist partial candidate queue on failure\n\s+if:\s*failure\(\) && steps\.search\.outcome == 'failure'\n\s+run:\s*\|\n((?:[ \t]{10}.*\n?)+)/,
+  );
+  assert.ok(persistMatch, "workflow must define Persist partial candidate queue on failure step");
+  const persistScript = persistMatch[1].replace(/^ {10}/gm, "");
+
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "webrpg-workflow-test-"));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const bareRepo = path.join(tmp, "origin.git");
+  const seedDir = path.join(tmp, "seed");
+  const concurrentDir = path.join(tmp, "concurrent");
+  const runner1Dir = path.join(tmp, "runner1");
+  const runner2Dir = path.join(tmp, "runner2");
+
+  await exec("git", ["init", "--bare", "--initial-branch=main", bareRepo]);
+  await exec("git", ["clone", bareRepo, seedDir]);
+  await exec("git", ["config", "user.name", "test"], { cwd: seedDir });
+  await exec("git", ["config", "user.email", "test@example.com"], { cwd: seedDir });
+  await fs.writeFile(path.join(seedDir, "list.json"), "[]\n", "utf8");
+  await fs.writeFile(path.join(seedDir, "candidate-queue.json"), "[]\n", "utf8");
+  await exec("git", ["add", "list.json", "candidate-queue.json"], { cwd: seedDir });
+  await exec("git", ["commit", "-m", "Initial state"], { cwd: seedDir });
+  await exec("git", ["push", "-u", "origin", "main"], { cwd: seedDir });
+
+  // Ephemeral runner 1: search discovers Bob/game on page 1, then aborts on page 2.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner1Dir]);
+  const abortFixturePath = path.join(tmp, "abort-fixture.json");
+  const abortSnapshotPath = path.join(tmp, "abort-snapshot.json");
+  await fs.writeFile(abortFixturePath, JSON.stringify({
+    apiResponses: [
+      { match: "per_page=1&page=1", responses: [{ status: 200, body: { items: [searchItem("Bob", "game", "bob")] } }] },
+      { match: "per_page=1&page=2", responses: [{ status: 500, message: "Internal Server Error" }], sticky: true },
+    ],
+  }));
+  await assert.rejects(() => exec(process.execPath, ["--import", preload, path.join(root, "scripts", "index-github-rpgmaker-repos.mjs")], {
+    cwd: runner1Dir,
+    env: {
+      ...process.env,
+      WEBRPG_SEARCH_TOKEN: "mock",
+      TEST_FIXTURE: abortFixturePath,
+      TEST_SNAPSHOT: abortSnapshotPath,
+      SEARCH_DELAY_SECONDS: "0",
+      SEARCH_PER_PAGE: "1",
+      SEARCH_MAX_PAGES: "2",
+      RETRY_LIMIT: "1",
+      RETRY_BASE_DELAY_SECONDS: "0",
+      RETRY_MAX_DELAY_SECONDS: "0",
+    },
+  }));
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(runner1Dir, "list.json"), "utf8")), []);
+
+  // Advance origin/main with a concurrent list.json update to exercise the rebase path.
+  await exec("git", ["clone", "--branch", "main", bareRepo, concurrentDir]);
+  await exec("git", ["config", "user.name", "test"], { cwd: concurrentDir });
+  await exec("git", ["config", "user.email", "test@example.com"], { cwd: concurrentDir });
+  await fs.writeFile(path.join(concurrentDir, "list.json"), `${JSON.stringify([entry], null, 2)}\n`, "utf8");
+  await exec("git", ["add", "list.json"], { cwd: concurrentDir });
+  await exec("git", ["commit", "-m", "Concurrent list update"], { cwd: concurrentDir });
+  await exec("git", ["push", "origin", "main"], { cwd: concurrentDir });
+
+  // Execute the workflow's failure-path persistence step in runner 1.
+  await exec("bash", ["-e", "-c", persistScript], { cwd: runner1Dir });
+
+  // Ephemeral runner 2: fresh checkout from origin/main with empty search results recovers Bob/game from the persisted queue.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner2Dir]);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(runner2Dir, "list.json"), "utf8")).map((item) => item.owner), ["Alice"]);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(runner2Dir, "candidate-queue.json"), "utf8")).map((item) => item.owner), ["Bob"]);
+
+  const recoverFixturePath = path.join(tmp, "recover-fixture.json");
+  const recoverSnapshotPath = path.join(tmp, "recover-snapshot.json");
+  await fs.writeFile(recoverFixturePath, JSON.stringify({
+    blobs: { bob: gameFiles()["index.html"] },
+    searchResults: {},
+  }));
+  await exec(process.execPath, ["--import", preload, path.join(root, "scripts", "index-github-rpgmaker-repos.mjs")], {
+    cwd: runner2Dir,
+    env: {
+      ...process.env,
+      WEBRPG_SEARCH_TOKEN: "mock",
+      TEST_FIXTURE: recoverFixturePath,
+      TEST_SNAPSHOT: recoverSnapshotPath,
+      SEARCH_DELAY_SECONDS: "0",
+      RETRY_BASE_DELAY_SECONDS: "0",
+      RETRY_MAX_DELAY_SECONDS: "0",
+    },
+  });
+
+  const recoveredList = JSON.parse(await fs.readFile(path.join(runner2Dir, "list.json"), "utf8"));
+  assert.deepEqual(recoveredList.map((item) => item.owner).sort(), ["Alice", "Bob"]);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(runner2Dir, "candidate-queue.json"), "utf8")), []);
 });
 
 test("protected org repository check is case-insensitive and trims whitespace", () => {

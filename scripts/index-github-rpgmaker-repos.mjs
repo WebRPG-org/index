@@ -120,17 +120,24 @@ await writeStepSummary([
 ]);
 
 async function saveQueue() {
-  await fs.writeFile(queuePath, `${JSON.stringify([...candidates.values()], null, 2)}\n`, "utf8");
+  const payload = `${JSON.stringify([...candidates.values()], null, 2)}\n`;
+  const tempPath = `${queuePath}.tmp-${process.pid}`;
+  await fs.writeFile(tempPath, payload, "utf8");
+  await fs.rename(tempPath, queuePath);
 }
 
 async function inspectCandidate(candidate) {
+  let notFoundError = null;
   for (const location of candidate.paths || []) {
     const repoPath = `/repos/${encodeURIComponent(candidate.owner)}/${encodeURIComponent(candidate.name)}`;
     let blob;
     try {
       blob = await githubRequest(`${repoPath}/git/blobs/${location.sha}`);
     } catch (error) {
-      if (error?.status === 404) continue;
+      if (error?.status === 404) {
+        notFoundError = error;
+        continue;
+      }
       throw error;
     }
     const content = Buffer.from(blob.content, blob.encoding).toString("utf8");
@@ -145,7 +152,10 @@ async function inspectCandidate(candidate) {
     try {
       files = await githubRequest(`${repoPath}/contents/${directory}`);
     } catch (error) {
-      if (error?.status === 404) continue;
+      if (error?.status === 404) {
+        notFoundError = error;
+        continue;
+      }
       throw error;
     }
     for (const file of Array.isArray(files) ? files : []) {
@@ -154,7 +164,10 @@ async function inspectCandidate(candidate) {
       try {
         htmlBlob = await githubRequest(`${repoPath}/git/blobs/${file.sha}`);
       } catch (error) {
-        if (error?.status === 404) continue;
+        if (error?.status === 404) {
+          notFoundError = error;
+          continue;
+        }
         throw error;
       }
       const html = Buffer.from(htmlBlob.content, htmlBlob.encoding).toString("utf8");
@@ -162,6 +175,9 @@ async function inspectCandidate(candidate) {
         return { html, path: file.path, engine: "RPG Maker MZ" };
       }
     }
+  }
+  if (notFoundError) {
+    throw notFoundError;
   }
   return null;
 }
