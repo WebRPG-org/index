@@ -7,9 +7,15 @@ const blobs = new Map(Object.entries(fixture.blobs || {}));
 const trees = new Map();
 const commits = new Map();
 let sequence = 0;
+let failRequestHits = 0;
 let head = "head";
-let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
+let pages = fixture.pages === false
+  ? null
+  : (fixture.pages && typeof fixture.pages === "object"
+    ? structuredClone(fixture.pages)
+    : { source: { branch: "main", path: "/" } });
 const orgRepos = fixture.orgRepos || [];
+const deletedRepos = new Set();
 const apiResponses = (fixture.apiResponses || []).map((rule) => ({ ...rule, responses: [...(rule.responses || [])] }));
 
 function blobSha(content) {
@@ -30,19 +36,7 @@ function response(data, status = 200, headers = {}) {
   return new Response([204, 304].includes(status) ? null : JSON.stringify(data), { status, headers: { "content-type": "application/json", ...headers } });
 }
 
-globalThis.fetch = async (url, options = {}) => {
-  const parsed = new URL(url);
-  const method = options.method || "GET";
-  const pathname = decodeURIComponent(parsed.pathname);
-  const body = options.body ? JSON.parse(options.body) : undefined;
-  requests.push({ url, pathname, method, body });
-  const matchedRule = apiResponses.find((rule) => (url.includes(rule.match) || pathname.includes(rule.match)) && rule.responses.length > 0);
-  if (matchedRule) {
-    const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
-    if (next.networkError) throw new Error(next.message || "simulated network error");
-    return response(next.body ?? { message: next.message || "Simulated API response" }, next.status ?? 200, next.headers || {});
-  }
-  if (fixture.failRequest && pathname.includes(fixture.failRequest)) return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
+async function executeRequest(url, parsed, method, pathname, body) {
   if (parsed.hostname === "webrpg.org") {
     const override = fixture.siteResponses?.[pathname] || fixture.siteResponse;
     if (override?.networkError) throw new Error("simulated network error");
@@ -106,6 +100,7 @@ globalThis.fetch = async (url, options = {}) => {
   }
   if (pathname.endsWith("/pages")) {
     if (method === "GET") return pages ? response(pages) : response({ message: "Not Found" }, 404);
+    if (method === "POST" && pages) return response({ message: "Conflict" }, 409);
     pages = { source: body.source };
     return response(pages, method === "POST" ? 201 : 204);
   }
@@ -114,12 +109,81 @@ globalThis.fetch = async (url, options = {}) => {
     const directory = prefix ? `${prefix}/` : "";
     return response(initialFiles.filter((file) => file.path.startsWith(directory) && !file.path.slice(directory.length).includes("/")).map((file) => ({ ...file, type: "file" })));
   }
-  if (method === "DELETE") return response(null, 204);
+  if (method === "DELETE") {
+    if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
+    deletedRepos.add(pathname);
+    return response(null, 204);
+  }
   if (/^\/repos\/[^/]+\/[^/]+$/.test(pathname)) {
+    if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
     const repo = orgRepos.find((item) => item.name === pathname.split("/").at(-1));
-    return response(repo || { name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
+    return response(repo || { id: 1001, name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
   }
   throw new Error(`Unexpected request: ${method} ${url}`);
+}
+
+globalThis.fetch = async (url, options = {}) => {
+  const parsed = new URL(url);
+  const method = options.method || "GET";
+  const pathname = decodeURIComponent(parsed.pathname);
+  const body = options.body ? JSON.parse(options.body) : undefined;
+  requests.push({ url, pathname, method, body });
+  const matchedRule = apiResponses.find((rule) => (
+    (rule.exactPath ? pathname === rule.exactPath : (url.includes(rule.match) || pathname.includes(rule.match)))
+    && (!rule.method || rule.method.toUpperCase() === method.toUpperCase())
+    && rule.responses.length > 0
+  ));
+  if (matchedRule) {
+    const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
+    if (next.networkError) throw new Error(next.message || "simulated network error");
+    if (next.bodyError) {
+      return {
+        status: next.status ?? 200,
+        statusText: "OK",
+        headers: new Headers(next.headers || {}),
+        text: async () => { throw new Error(next.message || "simulated response body read error"); },
+      };
+    }
+    return response(next.body ?? { message: next.message || "Simulated API response" }, next.status ?? 200, next.headers || {});
+  }
+  const matchesFailure = Boolean(
+    fixture.failRequest
+    && pathname.includes(fixture.failRequest)
+    && (!fixture.failRequestMethod || fixture.failRequestMethod.toUpperCase() === method.toUpperCase())
+    && (fixture.failRequestTimes === undefined || failRequestHits < fixture.failRequestTimes),
+  );
+  if (matchesFailure && !fixture.failRequestAfterExecute) {
+    failRequestHits += 1;
+    if (fixture.failRequestNetworkError) {
+      throw new Error(fixture.failRequestMessage || "simulated network error");
+    }
+    if (fixture.failRequestBodyError) {
+      return {
+        status: fixture.failRequestStatus || 200,
+        statusText: "OK",
+        headers: new Headers(fixture.failRequestHeaders || {}),
+        text: async () => { throw new Error(fixture.failRequestMessage || "simulated response body read error"); },
+      };
+    }
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
+  }
+  const res = await executeRequest(url, parsed, method, pathname, body);
+  if (matchesFailure && fixture.failRequestAfterExecute) {
+    failRequestHits += 1;
+    if (fixture.failRequestNetworkError) {
+      throw new Error(fixture.failRequestMessage || "simulated network error");
+    }
+    if (fixture.failRequestBodyError) {
+      return {
+        status: res.status,
+        statusText: res.statusText,
+        headers: res.headers,
+        text: async () => { throw new Error(fixture.failRequestMessage || "simulated response body read error"); },
+      };
+    }
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 504, fixture.failRequestHeaders || {});
+  }
+  return res;
 };
 
 process.on("exit", () => {

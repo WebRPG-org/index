@@ -1919,17 +1919,13 @@
     "owner": "tw123777tw",
     "name": "juyanshe",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Windows/www/index.html",
     "checkedAt": "2026-10-01T12:39:46.575Z",
     "forkName": "tw123777tw-juyanshe",
-    "sourceRepo": "tw123777tw/juyanshe",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 3,
-    "lastFailedAt": "2026-10-01T12:39:46.575Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "tw123777tw/juyanshe"
   },
   {
     "id": "tw123777tw-giantgirlclub",
@@ -1938,17 +1934,13 @@
     "owner": "tw123777tw",
     "name": "GiantGirlClub",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Windows/www/index.html",
     "checkedAt": "2026-10-08T10:14:08.140Z",
     "forkName": "tw123777tw-GiantGirlClub",
-    "sourceRepo": "tw123777tw/GiantGirlClub",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 4,
-    "lastFailedAt": "2026-10-08T10:14:08.140Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "tw123777tw/GiantGirlClub"
   },
   {
     "id": "zhuobinggang-decision-maker-rpg-game",
@@ -2049,16 +2041,12 @@
     "engine": "RPG Maker MV",
     "checkedAt": "2026-09-20T15:37:26.125Z",
     "forkName": "xjzsq-1",
-    "status": "unavailable",
+    "status": "indexed",
     "sourceRepo": "xjzsq/1",
     "sourceDefaultBranch": "master",
     "sourceHeadSha": "7789fadfba19e3131ebf5c0e18f509ef178f470c",
     "processedHeadSha": "e389261bb1c5e49304e0c54cdffbefc314550d66",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-20T15:37:26.125Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "syncedFromSource": true
   },
   {
     "id": "eeg1412-wikimoe-blog-archive",
@@ -3623,17 +3611,13 @@
     "owner": "NeonNoir-Yuki",
     "name": "wlts",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T15:29:11.705Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "checkedAt": "2026-09-19T20:14:46.661Z",
     "forkName": "NeonNoir-Yuki-wlts",
-    "sourceRepo": "NeonNoir-Yuki/wlts",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-19T20:14:46.661Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "NeonNoir-Yuki/wlts"
   },
   {
     "id": "realquantumcookie-wulinwaizhuan",
@@ -3672,12 +3656,8 @@
     "name": "xrkxq",
     "engine": "RPG Maker MV",
     "forkName": "NeonNoir-Yuki-xrkxq",
-    "status": "retry_exhausted",
-    "checkedAt": "2026-11-02T00:26:11.304Z",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-02T00:26:11.304Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "status": "indexed",
+    "checkedAt": "2026-11-02T00:26:11.304Z"
   },
   {
     "id": "neonnoiru-xrkxq",
@@ -4265,18 +4245,14 @@
     "owner": "daylight5378",
     "name": "once-upon-a-squire",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "checkedAt": "2026-09-20T10:51:02.066Z",
     "forkName": "daylight5378-once-upon-a-squire",
     "sourceRepo": "daylight5378/once-upon-a-squire",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "f84b39bec55d8b92460bfb6cd3170c333d075353",
     "processedHeadSha": "c76ef869fd7939a6d87518e7b687619918f16fc6",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-20T10:51:02.066Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "syncedFromSource": true
   },
   {
     "id": "aaaaagold-mbr-data",
@@ -5918,17 +5894,13 @@
     "owner": "tw123777tw",
     "name": "BadStatusDR",
     "engine": "RPG Maker MV",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "v0.70.2/www/index.html",
     "checkedAt": "2026-11-05T01:29:53.949Z",
     "forkName": "tw123777tw-BadStatusDR",
-    "sourceRepo": "tw123777tw/BadStatusDR",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-05T01:29:53.949Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "sourceRepo": "tw123777tw/BadStatusDR"
   },
   {
     "id": "gengames-66jamsubmissions",
@@ -11444,16 +11416,12 @@
     "owner": "willshw89",
     "name": "Deus",
     "engine": "RPG Maker MZ",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-09-26T03:41:39.419Z",
     "source": "github-code-search",
     "sourcePath": "game/index.html",
     "checkedAt": "2026-11-16T10:51:51.108Z",
-    "forkName": "willshw89-Deus",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-16T10:51:51.108Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "forkName": "willshw89-Deus"
   },
   {
     "id": "goofmint-devrelcon-tokyo-2021",
@@ -13085,16 +13053,12 @@
     "owner": "Lokinious",
     "name": "rpg-maker-game-1",
     "engine": "RPG Maker MZ",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "Test-Product/index.html",
     "checkedAt": "2026-09-17T23:43:06.027Z",
-    "forkName": "Lokinious-rpg-maker-game-1",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-17T23:43:06.027Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "forkName": "Lokinious-rpg-maker-game-1"
   },
   {
     "id": "katai5plate-rpgmv-game-kanban",
@@ -14308,7 +14272,7 @@
     "owner": "safejoy",
     "name": "15-Gay-Launcher",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Games/Frnd Chkn/www/index.html",
@@ -14317,11 +14281,7 @@
     "sourceRepo": "safejoy/15-Gay-Launcher",
     "sourceDefaultBranch": "master",
     "sourceHeadSha": "b0d5b5f87fc826472a1bac22e4f6324b32180b2e",
-    "processedHeadSha": "67f9f9490bf885c65429be7bc585f7daa75b38a2",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-10-02T22:01:32.424Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "processedHeadSha": "67f9f9490bf885c65429be7bc585f7daa75b38a2"
   },
   {
     "id": "feilongproject-fubuki-h-game",
@@ -14383,16 +14343,12 @@
     "owner": "nikitosiknekitoser-sus",
     "name": "futato_project",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "forkName": "nikitosiknekitoser-sus-futato_project",
-    "checkedAt": "2026-09-16T23:45:52.202Z",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-16T23:45:52.202Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "checkedAt": "2026-09-16T23:45:52.202Z"
   },
   {
     "id": "altanturan-protocol-takeover",
@@ -16688,7 +16644,7 @@
     "owner": "shinyjiggly",
     "name": "dungeon-crashers-website",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "hyacinthheld_MV/hycheld/index.html",
@@ -16698,11 +16654,7 @@
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "626f497dbed45910231d15d7ee7cb9d4fd7fce89",
     "processedHeadSha": "85064a628392132b39c9f4287a6709eb9b87e7e0",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-19T22:49:44.465Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "syncedFromSource": true
   },
   {
     "id": "stuartmrwong-stuartmrwong-github-io",
@@ -17762,17 +17714,13 @@
     "owner": "TheModernSMoore",
     "name": "themodernsmoore.github.io",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "RPGMakerGames/AmStudYouth/index.html",
     "checkedAt": "2026-10-27T15:22:44.351Z",
     "forkName": "TheModernSMoore-themodernsmoore.github.io",
-    "sourceRepo": "TheModernSMoore/themodernsmoore.github.io",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 7,
-    "lastFailedAt": "2026-10-27T15:22:44.351Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "TheModernSMoore/themodernsmoore.github.io"
   },
   {
     "id": "raizen884-kamigamimz",
@@ -18076,16 +18024,12 @@
     "owner": "ikyih",
     "name": "gamesofthehub",
     "engine": "RPG Maker MV",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-07-28T10:32:22.785Z",
     "source": "github-code-search",
     "sourcePath": "public/koexdemo/index.html",
     "forkName": "ikyih-gamesofthehub",
-    "checkedAt": "2026-11-01T12:52:40.369Z",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-01T12:52:40.369Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "checkedAt": "2026-11-01T12:52:40.369Z"
   },
   {
     "id": "etg227-k8s-isekai",
@@ -18512,7 +18456,7 @@
     "owner": "kenshindias",
     "name": "kenshindias.github.io",
     "engine": "RPG Maker MV",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "fisica/index.html",
@@ -18522,11 +18466,7 @@
     "sourceDefaultBranch": "master",
     "sourceHeadSha": "26c3cfc238e2dc6d839fa08990d1df6c10ff8da7",
     "processedHeadSha": "8e03e41b052ebb242c0e401bf66216a120310df6",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-09T22:07:30.903Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "syncedFromSource": true
   },
   {
     "id": "28mcross-prog-28mcross-prog-github-io",
@@ -19759,16 +19699,12 @@
     "owner": "DorphiaDerp",
     "name": "RPG-Super-April-Build",
     "engine": "RPG Maker MZ",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "Silva Smal Svenchur/Master_Demo_MZ/index.html",
     "checkedAt": "2026-11-02T10:45:58.579Z",
-    "forkName": "DorphiaDerp-RPG-Super-April-Build",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-02T10:45:58.579Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "forkName": "DorphiaDerp-RPG-Super-April-Build"
   },
   {
     "id": "teamcstudios-mastersofahs",
@@ -22001,16 +21937,12 @@
     "owner": "Escartem",
     "name": "OmoriSource",
     "engine": "RPG Maker MV",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "project/index.html",
     "forkName": "Escartem-OmoriSource",
-    "checkedAt": "2026-11-01T12:51:17.266Z",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-01T12:51:17.266Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "checkedAt": "2026-11-01T12:51:17.266Z"
   },
   {
     "id": "ethantphillips-unblockedgames",
@@ -23747,16 +23679,12 @@
     "owner": "Laferu",
     "name": "platina-the-wolf",
     "engine": "RPG Maker MV",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "public/platina-the-wolf-and-the-heir-of-the-light/index.html",
     "forkName": "Laferu-platina-the-wolf",
-    "checkedAt": "2026-11-01T19:30:27.789Z",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-01T19:30:27.789Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "checkedAt": "2026-11-01T19:30:27.789Z"
   },
   {
     "id": "laferu-platina-the-wolf-and-the-heir-of-light",
@@ -24418,7 +24346,7 @@
     "owner": "0ui0",
     "name": "owo_terminal_public",
     "engine": "RPG Maker MZ",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "server/apps/aiRpg/rmmz/index.html",
@@ -24433,11 +24361,7 @@
       "reviewedAt": "2026-11-07",
       "nsfw": false,
       "reviewedSourceHeadSha": "930e86e59dce0dcc92a1d063eb7041548f7a9f9a"
-    },
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-12-04T17:52:55.906Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    }
   },
   {
     "id": "29abrenton-rgb-29abrenton-rgb-github-io",
@@ -25057,16 +24981,12 @@
     "owner": "hira1010",
     "name": "2nd-Brain",
     "engine": "RPG Maker MZ",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "08_ゲーム制作/16_RenPy/backup_mz/index.html",
     "checkedAt": "2026-09-17T23:40:45.165Z",
-    "forkName": "hira1010-2nd-Brain",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-17T23:40:45.165Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "forkName": "hira1010-2nd-Brain"
   },
   {
     "id": "holywyvern-mv-pixi-upgrade",
@@ -29107,16 +29027,12 @@
     "owner": "DorphiaDerp",
     "name": "RPG-Test-Project",
     "engine": "RPG Maker MZ",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "RP Test Project/index.html",
     "checkedAt": "2026-11-03T20:59:55.479Z",
-    "forkName": "DorphiaDerp-RPG-Test-Project",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-03T20:59:55.479Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "forkName": "DorphiaDerp-RPG-Test-Project"
   },
   {
     "id": "biud436-cefmv",
@@ -30096,7 +30012,7 @@
     "owner": "HyperPixel-212",
     "name": "Tales-of-Atheria",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "Documents/MidPoint/Tales of Atheria/www/index.html",
@@ -30106,11 +30022,7 @@
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "a0200a14be407b5427414e23d2968821f59c723b",
     "processedHeadSha": "be2896e902d3435d4d53e22b141e3720d46e36d5",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 2,
-    "lastFailedAt": "2026-09-27T16:34:27.844Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "syncedFromSource": true
   },
   {
     "id": "kstreith-sunflower-studios",
@@ -31027,17 +30939,13 @@
     "owner": "graveyardshiftpd",
     "name": "tcoaar-project",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "checkedAt": "2026-11-04T19:35:56.317Z",
     "forkName": "graveyardshiftpd-tcoaar-project",
-    "sourceRepo": "graveyardshiftpd/tcoaar-project",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-04T19:35:56.317Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "graveyardshiftpd/tcoaar-project"
   },
   {
     "id": "aminegold0-ios-port-tcoaal",
@@ -31077,16 +30985,12 @@
     "owner": "Escartem",
     "name": "TCOAALSource",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "project/index.html",
     "forkName": "Escartem-TCOAALSource",
-    "checkedAt": "2026-09-16T11:02:51.408Z",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-16T11:02:51.408Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "checkedAt": "2026-09-16T11:02:51.408Z"
   },
   {
     "id": "kidev-testrepo",
@@ -31095,16 +30999,12 @@
     "owner": "Kidev",
     "name": "TestRepo",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-09-28T03:50:00.397Z",
     "source": "github-code-search",
     "sourcePath": "www/index.html",
     "checkedAt": "2026-10-12T21:07:01.161Z",
-    "forkName": "Kidev-TestRepo",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 3,
-    "lastFailedAt": "2026-10-12T21:07:01.161Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "forkName": "Kidev-TestRepo"
   },
   {
     "id": "suhukk-bbb",
@@ -31551,16 +31451,12 @@
     "owner": "Anqui3tas",
     "name": "Fiesta-RPG",
     "engine": "RPG Maker MZ",
-    "status": "retry_exhausted",
+    "status": "indexed",
     "discoveredAt": "2026-09-16T10:53:30.292Z",
     "source": "github-code-search",
     "sourcePath": "Fiesta-app/Fiesta/Game/index.html",
     "checkedAt": "2026-11-03T13:52:18.885Z",
-    "forkName": "Anqui3tas-Fiesta-RPG",
-    "lastCheckError": "GitHub API 502: Server Error",
-    "consecutiveFailures": 8,
-    "lastFailedAt": "2026-11-03T13:52:18.885Z",
-    "invalidReason": "Gave up after 8 consecutive failed checks."
+    "forkName": "Anqui3tas-Fiesta-RPG"
   },
   {
     "id": "bintangfauzan-the-letter",
@@ -32943,17 +32839,13 @@
     "owner": "UrrezkoKaiola",
     "name": "gaiden-two",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "totally-cool-not-rigged-board-game/index.html",
     "checkedAt": "2026-09-19T20:13:22.471Z",
     "forkName": "UrrezkoKaiola-gaiden-two",
-    "sourceRepo": "UrrezkoKaiola/gaiden-two",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-19T20:13:22.471Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "UrrezkoKaiola/gaiden-two"
   },
   {
     "id": "urrezkokaiola-terminal1",
@@ -32996,17 +32888,13 @@
     "owner": "UrrezkoKaiola",
     "name": "urrezkokaiola.github.io",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "terminal10/fuohbqfdougv-amets/index.html",
     "checkedAt": "2026-09-24T21:20:51.313Z",
     "forkName": "UrrezkoKaiola-urrezkokaiola.github.io",
-    "sourceRepo": "UrrezkoKaiola/urrezkokaiola.github.io",
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 2,
-    "lastFailedAt": "2026-09-24T21:20:51.313Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "sourceRepo": "UrrezkoKaiola/urrezkokaiola.github.io"
   },
   {
     "id": "urrezkokaiola-terminal2",
@@ -33117,7 +33005,7 @@
     "owner": "UrrezkoKaiola",
     "name": "terminal7",
     "engine": "RPG Maker MV",
-    "status": "unavailable",
+    "status": "indexed",
     "discoveredAt": "2026-06-15T10:30:32.062Z",
     "source": "github-code-search",
     "sourcePath": "qboaubdoubo-aintzane/index.html",
@@ -33127,11 +33015,7 @@
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "900b2d6f935798344b6baa970ddc10c5d310710e",
     "processedHeadSha": "c761d43c811a1afd95627d2a85a9ff759fa2a516",
-    "syncedFromSource": true,
-    "lastCheckError": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub.",
-    "consecutiveFailures": 1,
-    "lastFailedAt": "2026-09-24T21:19:16.576Z",
-    "invalidReason": "GitHub API 422: Sorry, your request timed out.  It's likely that your input was too large to process.  Consider building the tree incrementally, or building the commits you need in a local clone of the repository and then pushing them to GitHub."
+    "syncedFromSource": true
   },
   {
     "id": "abner1710-goty-rpg",
