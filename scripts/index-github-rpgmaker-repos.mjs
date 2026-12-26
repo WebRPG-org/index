@@ -201,7 +201,10 @@ async function saveRejectedCache() {
       expiresAt: record.expiresAt,
     };
   }
-  await fs.writeFile(rejectedPath, `${JSON.stringify(serialized, null, 2)}\n`, "utf8");
+  const payload = `${JSON.stringify(serialized, null, 2)}\n`;
+  const tempPath = `${rejectedPath}.tmp-${process.pid}`;
+  await fs.writeFile(tempPath, payload, "utf8");
+  await fs.rename(tempPath, rejectedPath);
 }
 
 function makeRejectedRecord(candidate, rejectedAt, expiresAt) {

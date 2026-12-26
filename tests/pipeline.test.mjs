@@ -938,6 +938,208 @@ test("stale 404 observations alongside a non-game path are not cached as confirm
   assert.deepEqual(cache["carol/not-mz"].pathShas, [{ path: "js/main.js", sha: "notmz1" }]);
 });
 
+test("incomplete search discovery persists page-1 candidates across bare-remote runners without writing negative cache", async (t) => {
+  const workflowText = await fs.readFile(path.join(root, ".github/workflows/index-github-rpgmaker-repos.yml"), "utf8");
+  const persistMatch = workflowText.match(
+    /- name:\s*Persist partial candidate queue on failure\n\s+if:\s*failure\(\) && steps\.search\.outcome == 'failure'\n\s+run:\s*\|\n((?:[ \t]{10}.*\n?)+)/,
+  );
+  assert.ok(persistMatch, "workflow must define Persist partial candidate queue on failure step");
+  const persistScript = persistMatch[1].replace(/^ {10}/gm, "");
+
+  const nonGameHtml = "<html><head><title>Docs</title></head><body>rpg_core.js docs</body></html>";
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "webrpg-negative-cache-abort-test-"));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const bareRepo = path.join(tmp, "origin.git");
+  const seedDir = path.join(tmp, "seed");
+  const concurrentDir = path.join(tmp, "concurrent");
+  const runner1Dir = path.join(tmp, "runner1");
+  const runner2Dir = path.join(tmp, "runner2");
+  const runner3Dir = path.join(tmp, "runner3");
+  const runner4Dir = path.join(tmp, "runner4");
+
+  await exec("git", ["init", "--bare", "--initial-branch=main", bareRepo]);
+  await exec("git", ["clone", bareRepo, seedDir]);
+  await exec("git", ["config", "user.name", "test"], { cwd: seedDir });
+  await exec("git", ["config", "user.email", "test@example.com"], { cwd: seedDir });
+  await fs.writeFile(path.join(seedDir, "list.json"), "[]\n", "utf8");
+  await fs.writeFile(path.join(seedDir, "candidate-queue.json"), "[]\n", "utf8");
+  await exec("git", ["add", "list.json", "candidate-queue.json"], { cwd: seedDir });
+  await exec("git", ["commit", "-m", "Initial state"], { cwd: seedDir });
+  await exec("git", ["push", "-u", "origin", "main"], { cwd: seedDir });
+
+  // Runner 1 (no rejected-candidates.json yet): page 1 discovers Bob/game + Carol/docs, page 2 fails with 500.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner1Dir]);
+  const abortFixturePath = path.join(tmp, "abort-fixture.json");
+  const abortSnapshotPath = path.join(tmp, "abort-snapshot.json");
+  await fs.writeFile(abortFixturePath, JSON.stringify({
+    apiResponses: [
+      {
+        match: "per_page=2&page=1",
+        responses: [{
+          status: 200,
+          body: {
+            items: [
+              searchItem("Bob", "game", "bob1"),
+              searchItem("Carol", "docs", "carol1", "docs/index.html"),
+            ],
+          },
+        }],
+      },
+      {
+        match: "per_page=2&page=2",
+        responses: [{ status: 500, message: "Internal Server Error" }],
+        sticky: true,
+      },
+    ],
+  }));
+  await assert.rejects(() => exec(process.execPath, ["--import", preload, path.join(root, "scripts", "index-github-rpgmaker-repos.mjs")], {
+    cwd: runner1Dir,
+    env: {
+      ...process.env,
+      WEBRPG_SEARCH_TOKEN: "mock",
+      TEST_FIXTURE: abortFixturePath,
+      TEST_SNAPSHOT: abortSnapshotPath,
+      INDEX_NOW: "2026-01-01T00:00:00.000Z",
+      SEARCH_DELAY_SECONDS: "0",
+      SEARCH_PER_PAGE: "2",
+      SEARCH_MAX_PAGES: "2",
+      RETRY_LIMIT: "1",
+      RETRY_BASE_DELAY_SECONDS: "0",
+      RETRY_MAX_DELAY_SECONDS: "0",
+    },
+  }));
+  assert.deepEqual(
+    JSON.parse(await fs.readFile(path.join(runner1Dir, "candidate-queue.json"), "utf8")).map((item) => item.owner),
+    ["Bob", "Carol"],
+  );
+  await assert.rejects(() => fs.access(path.join(runner1Dir, "rejected-candidates.json")), { code: "ENOENT" });
+
+  // Advance origin/main concurrently to exercise failure-path rebase.
+  await exec("git", ["clone", "--branch", "main", bareRepo, concurrentDir]);
+  await exec("git", ["config", "user.name", "test"], { cwd: concurrentDir });
+  await exec("git", ["config", "user.email", "test@example.com"], { cwd: concurrentDir });
+  await fs.writeFile(path.join(concurrentDir, "list.json"), `${JSON.stringify([entry], null, 2)}\n`, "utf8");
+  await exec("git", ["add", "list.json"], { cwd: concurrentDir });
+  await exec("git", ["commit", "-m", "Concurrent list update"], { cwd: concurrentDir });
+  await exec("git", ["push", "origin", "main"], { cwd: concurrentDir });
+
+  // Run workflow failure-path persistence step and verify only candidate-queue.json is committed.
+  await exec("bash", ["-e", "-c", persistScript], { cwd: runner1Dir });
+  const { stdout: committedFiles1 } = await exec("git", ["show", "--name-only", "--pretty=format:", "HEAD"], { cwd: runner1Dir });
+  assert.deepEqual(committedFiles1.trim().split("\n").filter(Boolean), ["candidate-queue.json"]);
+
+  // Runner 2 (fresh checkout): sees queued candidates, no negative cache yet, then completes inspection.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner2Dir]);
+  assert.deepEqual(
+    JSON.parse(await fs.readFile(path.join(runner2Dir, "candidate-queue.json"), "utf8")).map((item) => item.owner),
+    ["Bob", "Carol"],
+  );
+  await assert.rejects(() => fs.access(path.join(runner2Dir, "rejected-candidates.json")), { code: "ENOENT" });
+
+  const recoverFixturePath = path.join(tmp, "recover-fixture.json");
+  const recoverSnapshotPath = path.join(tmp, "recover-snapshot.json");
+  await fs.writeFile(recoverFixturePath, JSON.stringify({
+    blobs: { bob1: gameFiles()["index.html"], carol1: nonGameHtml },
+    searchResults: {},
+  }));
+  await exec(process.execPath, ["--import", preload, path.join(root, "scripts", "index-github-rpgmaker-repos.mjs")], {
+    cwd: runner2Dir,
+    env: {
+      ...process.env,
+      WEBRPG_SEARCH_TOKEN: "mock",
+      TEST_FIXTURE: recoverFixturePath,
+      TEST_SNAPSHOT: recoverSnapshotPath,
+      INDEX_NOW: "2026-01-01T01:00:00.000Z",
+      SEARCH_DELAY_SECONDS: "0",
+      RETRY_BASE_DELAY_SECONDS: "0",
+      RETRY_MAX_DELAY_SECONDS: "0",
+    },
+  });
+  assert.deepEqual(
+    JSON.parse(await fs.readFile(path.join(runner2Dir, "list.json"), "utf8")).map((item) => item.owner).sort(),
+    ["Alice", "Bob"],
+  );
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(runner2Dir, "candidate-queue.json"), "utf8")), []);
+  const cacheAfterRecover = JSON.parse(await fs.readFile(path.join(runner2Dir, "rejected-candidates.json"), "utf8"));
+  assert.deepEqual(Object.keys(cacheAfterRecover), ["carol/docs"]);
+
+  // Commit tracked rejected-candidates.json (including an expired entry) to verify incomplete discovery does not rewrite it.
+  const trackedCache = {
+    ...cacheAfterRecover,
+    "old/expired": {
+      pathShas: [{ path: "index.html", sha: "old1" }],
+      rejectedAt: "2025-11-01T00:00:00.000Z",
+      expiresAt: "2025-12-01T00:00:00.000Z",
+    },
+  };
+  const trackedCacheRaw = `${JSON.stringify(trackedCache, null, 2)}\n`;
+  await fs.writeFile(path.join(runner2Dir, "rejected-candidates.json"), trackedCacheRaw, "utf8");
+  await exec("git", ["config", "user.name", "test"], { cwd: runner2Dir });
+  await exec("git", ["config", "user.email", "test@example.com"], { cwd: runner2Dir });
+  await exec("git", ["add", "list.json", "candidate-queue.json", "rejected-candidates.json"], { cwd: runner2Dir });
+  await exec("git", ["commit", "-m", "Persist recovered index and rejected cache"], { cwd: runner2Dir });
+  await exec("git", ["push", "origin", "main"], { cwd: runner2Dir });
+
+  // Runner 3: page 1 discovers new Dave/new-game + cached Carol/docs, page 2 fails; cache file remains untouched.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner3Dir]);
+  const abort2FixturePath = path.join(tmp, "abort2-fixture.json");
+  const abort2SnapshotPath = path.join(tmp, "abort2-snapshot.json");
+  await fs.writeFile(abort2FixturePath, JSON.stringify({
+    apiResponses: [
+      {
+        match: "per_page=2&page=1",
+        responses: [{
+          status: 200,
+          body: {
+            items: [
+              searchItem("Dave", "new-game", "dave1"),
+              searchItem("Carol", "docs", "carol1", "docs/index.html"),
+            ],
+          },
+        }],
+      },
+      {
+        match: "per_page=2&page=2",
+        responses: [{ status: 500, message: "Internal Server Error" }],
+        sticky: true,
+      },
+    ],
+  }));
+  await assert.rejects(() => exec(process.execPath, ["--import", preload, path.join(root, "scripts", "index-github-rpgmaker-repos.mjs")], {
+    cwd: runner3Dir,
+    env: {
+      ...process.env,
+      WEBRPG_SEARCH_TOKEN: "mock",
+      TEST_FIXTURE: abort2FixturePath,
+      TEST_SNAPSHOT: abort2SnapshotPath,
+      INDEX_NOW: "2026-01-02T00:00:00.000Z",
+      SEARCH_DELAY_SECONDS: "0",
+      SEARCH_PER_PAGE: "2",
+      SEARCH_MAX_PAGES: "2",
+      RETRY_LIMIT: "1",
+      RETRY_BASE_DELAY_SECONDS: "0",
+      RETRY_MAX_DELAY_SECONDS: "0",
+    },
+  }));
+  assert.deepEqual(
+    JSON.parse(await fs.readFile(path.join(runner3Dir, "candidate-queue.json"), "utf8")).map((item) => item.owner),
+    ["Dave"],
+  );
+  assert.equal(await fs.readFile(path.join(runner3Dir, "rejected-candidates.json"), "utf8"), trackedCacheRaw);
+
+  await exec("bash", ["-e", "-c", persistScript], { cwd: runner3Dir });
+  const { stdout: committedFiles3 } = await exec("git", ["show", "--name-only", "--pretty=format:", "HEAD"], { cwd: runner3Dir });
+  assert.deepEqual(committedFiles3.trim().split("\n").filter(Boolean), ["candidate-queue.json"]);
+
+  // Runner 4 (fresh checkout): sees Dave/new-game queued and rejected-candidates.json untouched.
+  await exec("git", ["clone", "--branch", "main", bareRepo, runner4Dir]);
+  assert.deepEqual(
+    JSON.parse(await fs.readFile(path.join(runner4Dir, "candidate-queue.json"), "utf8")).map((item) => item.owner),
+    ["Dave"],
+  );
+  assert.equal(await fs.readFile(path.join(runner4Dir, "rejected-candidates.json"), "utf8"), trackedCacheRaw);
+});
+
 test("hidden entries keep hidden status across errors, missing artifacts, and stale fork failures", async (t) => {
   const hiddenEntry = { ...entry, status: "hidden", hiddenReason: "Author request" };
   const w = await workspace(t, [hiddenEntry]);
