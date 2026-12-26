@@ -1004,7 +1004,12 @@
     "sourceRepo": "takoyaki1237/bell-suzu",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "ac9f468506b57a863c950d9899f4978808473c72",
-    "processedHeadSha": "81775af4d5a9b6e7464f33e3baacf88b05b37765"
+    "processedHeadSha": "81775af4d5a9b6e7464f33e3baacf88b05b37765",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2026-12-26",
+      "reviewedSourceHeadSha": "ac9f468506b57a863c950d9899f4978808473c72"
+    }
   },
   {
     "id": "laplace321-ffxivfangame",
