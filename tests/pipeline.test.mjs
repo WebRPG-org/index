@@ -573,3 +573,58 @@ test("exceeding REJECTED_CACHE_MAX_ENTRIES evicts the oldest rejectedAt entries 
   assert.deepEqual(Object.keys(cache), ["alpha/mid", "middle/new"]);
   assert.equal(cache["zeta/old"], undefined);
 });
+
+test("MZ main.js secondary directory probe rejection is not cached when sibling HTML is added later", async (t) => {
+  const mzFiles = gameFiles({ engine: "RPG Maker MZ" });
+  const mainJs = mzFiles["js/main.js"];
+  const w = await workspace(t, []);
+
+  // Run 1: valid MZ js/main.js exists, but no sibling index.html yet.
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    files: { "js/main.js": mainJs },
+    blobs: { mz1: mainJs },
+    searchResults: { "rmmz_core.js filename:main.js": [searchItem("Bob", "mz-wip", "mz1", "js/main.js")] },
+  });
+  assert.deepEqual(await w.read("list.json"), []);
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+
+  // Run 2 (within TTL): unchanged js/main.js (same path and SHA) plus newly added index.html.
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    files: mzFiles,
+    blobs: { mz1: mainJs },
+    searchResults: { "rmmz_core.js filename:main.js": [searchItem("Bob", "mz-wip", "mz1", "js/main.js")] },
+  });
+  const list = await w.read("list.json");
+  assert.equal(list.length, 1);
+  assert.equal(list[0].owner, "Bob");
+  assert.equal(list[0].name, "mz-wip");
+  assert.equal(list[0].engine, "RPG Maker MZ");
+  assert.equal(list[0].sourcePath, "index.html");
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
+test("stale 404 observations alongside a non-game path are not cached as confirmed negatives", async (t) => {
+  const nonGameHtml = "<html><head><title>Docs</title></head><body>rpg_core.js</body></html>";
+  const nonMzMain = "// mentions rmmz_core.js in comments only\nconsole.log('not a loader');";
+  const w = await workspace(t, []);
+
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs: { docs1: nonGameHtml, notmz1: nonMzMain },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Bob", "mixed", "missing1", "stale.html"),
+        searchItem("Bob", "mixed", "docs1", "docs.html"),
+      ],
+      "rmmz_core.js filename:main.js": [
+        searchItem("Carol", "not-mz", "notmz1", "js/main.js"),
+      ],
+    },
+  });
+
+  assert.deepEqual(await w.read("list.json"), []);
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  const cache = await w.read("rejected-candidates.json");
+  assert.equal(cache["bob/mixed"], undefined);
+  assert.deepEqual(cache["carol/not-mz"].pathShas, [{ path: "js/main.js", sha: "notmz1" }]);
+});

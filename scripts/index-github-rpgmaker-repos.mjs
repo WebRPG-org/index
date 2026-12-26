@@ -110,19 +110,22 @@ const additions = [];
 const usedIds = new Set(list.map((entry) => entry.id));
 for (const [key, candidate] of [...candidates].slice(0, candidateLimit)) {
   try {
-    const entry = await inspectCandidate(candidate);
-    if (entry) {
+    const result = await inspectCandidate(candidate);
+    if (result.status === "matched") {
+      const { entry } = result;
       let id = makeEntryId(candidate.owner, candidate.name);
       if (usedIds.has(id)) id = `${id}-${shortHash(key)}`;
       usedIds.add(id);
       additions.push({ id, title: extractTitle(entry.html) || candidate.name, repo: candidate.repo, owner: candidate.owner, name: candidate.name, engine: entry.engine, status: "indexed", discoveredAt: candidate.discoveredAt || now, source: "github-code-search", sourcePath: entry.path });
       existingRepoKeys.add(key);
       rejectedCache.delete(key);
-    } else {
+    } else if (result.status === "confirmed_negative") {
       const record = makeRejectedRecord(candidate, now, rejectedExpiresAt);
       if (record.pathShas.length > 0) {
         rejectedCache.set(sourceKey(candidate), record);
       }
+    } else {
+      rejectedCache.delete(key);
     }
     candidates.delete(key);
   } catch (error) {
@@ -262,28 +265,89 @@ function parseNow(value) {
 }
 
 async function inspectCandidate(candidate) {
-  for (const location of candidate.paths || []) {
+  const locations = candidate.paths || [];
+  let inspectedCount = 0;
+  let hasSecondaryProbe = false;
+  let hasIncompleteObservation = false;
+
+  for (const location of locations) {
+    if (!location?.path || !location?.sha) {
+      hasIncompleteObservation = true;
+      continue;
+    }
     const repoPath = `/repos/${encodeURIComponent(candidate.owner)}/${encodeURIComponent(candidate.name)}`;
-    const blob = await githubRequest(`${repoPath}/git/blobs/${location.sha}`);
-    const content = Buffer.from(blob.content, blob.encoding).toString("utf8");
+    let blob;
+    try {
+      blob = await githubRequest(`${repoPath}/git/blobs/${location.sha}`);
+    } catch (error) {
+      if (error?.status === 404) {
+        hasIncompleteObservation = true;
+        continue;
+      }
+      throw error;
+    }
+    if (typeof blob?.content !== "string") {
+      hasIncompleteObservation = true;
+      continue;
+    }
+    inspectedCount += 1;
+    const content = Buffer.from(blob.content, blob.encoding || "base64").toString("utf8");
     if (location.kind !== "main") {
-      if (looksLikeRpgMakerEntry(content, location.engine)) return { html: content, path: location.path, engine: location.engine };
+      if (looksLikeRpgMakerEntry(content, location.engine)) {
+        return { status: "matched", entry: { html: content, path: location.path, engine: location.engine } };
+      }
       continue;
     }
     if (!getStartupScripts("", content).dynamic.some((src) => /(?:^|\/)rmmz_core\.js(?:[?#]|$)/i.test(src))) continue;
+    // Probing sibling project-root HTML depends on files outside location.path + location.sha,
+    // so a negative outcome here cannot be safely cached against main.js SHA alone.
+    hasSecondaryProbe = true;
     const projectRoot = path.posix.dirname(path.posix.dirname(location.path));
     const directory = projectRoot === "." ? "" : projectRoot.split("/").map(encodeURIComponent).join("/");
-    const files = await githubRequest(`${repoPath}/contents/${directory}`);
-    for (const file of Array.isArray(files) ? files : []) {
+    let files;
+    try {
+      files = await githubRequest(`${repoPath}/contents/${directory}`);
+    } catch (error) {
+      if (error?.status === 404) {
+        hasIncompleteObservation = true;
+        continue;
+      }
+      throw error;
+    }
+    if (!Array.isArray(files)) {
+      hasIncompleteObservation = true;
+      continue;
+    }
+    for (const file of files) {
       if (file.type !== "file" || !file.path.toLowerCase().endsWith(".html")) continue;
-      const htmlBlob = await githubRequest(`${repoPath}/git/blobs/${file.sha}`);
-      const html = Buffer.from(htmlBlob.content, htmlBlob.encoding).toString("utf8");
+      let htmlBlob;
+      try {
+        htmlBlob = await githubRequest(`${repoPath}/git/blobs/${file.sha}`);
+      } catch (error) {
+        if (error?.status === 404) {
+          hasIncompleteObservation = true;
+          continue;
+        }
+        throw error;
+      }
+      if (typeof htmlBlob?.content !== "string") {
+        hasIncompleteObservation = true;
+        continue;
+      }
+      const html = Buffer.from(htmlBlob.content, htmlBlob.encoding || "base64").toString("utf8");
       if (getScriptSources(html).some((src) => resolveRepoReference(file.path, src) === location.path)) {
-        return { html, path: file.path, engine: "RPG Maker MZ" };
+        return { status: "matched", entry: { html, path: file.path, engine: "RPG Maker MZ" } };
       }
     }
   }
-  return null;
+
+  if (inspectedCount === 0 || hasIncompleteObservation) {
+    return { status: "incomplete", entry: null };
+  }
+  if (hasSecondaryProbe) {
+    return { status: "unconfirmed", entry: null };
+  }
+  return { status: "confirmed_negative", entry: null };
 }
 
 function extractTitle(html) {
