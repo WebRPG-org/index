@@ -49,6 +49,16 @@ function buildControls() {
     controlButton("shift","Run (hold Shift)","RUN")+controlButton("cancel","Cancel or menu (Escape)","B")+
     controlButton("ok","Confirm (Enter)","A")+'</div></div>';
 }
+function buildShellLoader() {
+  return '<script>(function(){function l(){if(document.getElementById("webrpg-shell-css"))return;'+
+    'var d=document,c=d.createElement("link");c.id="webrpg-shell-css";c.rel="stylesheet";'+
+    'c.href="'+SHELL_CSS_URL+'";c.onload=function(){var k=d.getElementById("webrpg-shell-cloak");'+
+    'if(k)k.remove();if(d.getElementById("webrpg-shell-js"))return;var s=d.createElement("script");'+
+    's.id="webrpg-shell-js";s.src="'+SHELL_JS_URL+'";s.async=true;'+
+    '(d.body||d.documentElement).appendChild(s);};(d.head||d.documentElement).appendChild(c);}'+
+    'if(document.readyState==="complete"){setTimeout(l,0);}'+
+    'else{window.addEventListener("load",function(){setTimeout(l,0);},{once:true});}})();</script>';
+}
 function buildShell({ title, gameSlug, instanceId, detailLocale }) {
   const detail = gameSlug && SLUG.test(gameSlug)
     ? navLink("https://webrpg.org/"+detailLocale+"/game/"+encodeURIComponent(gameSlug)+"/",DETAIL_ICON,"Game details","detail") : "";
@@ -66,7 +76,7 @@ function buildShell({ title, gameSlug, instanceId, detailLocale }) {
     actionIcon("gamepad",PAD_ICON,"Show virtual controls",true)+'</nav>'+
     '<span class="wr-notice" role="status" aria-live="polite" hidden></span></details>'+
     buildControls()+
-    '<script src="'+SHELL_JS_URL+'" defer></script>';
+    buildShellLoader();
 }
 export function injectGameShell(html, { entry, match = null } = {}) {
   if (typeof html !== "string") return { html, changed:false, status:"invalid-html" };
@@ -79,7 +89,10 @@ export function injectGameShell(html, { entry, match = null } = {}) {
   const title=(match?.instance?.title||entry?.title||"").replace(/\s+/g," ").trim().slice(0,160);
   const htmlLang=(/<html\b[^>]*\blang\s*=\s*["']?([a-zA-Z-]+)\b/i.exec(html)||[])[1]||"";
   const detailLocale=["en","ja","zh-Hans"].includes(htmlLang) ? htmlLang : "en";
-  const headBlock=SHELL_HEAD_START+nl+'<link rel="stylesheet" href="'+SHELL_CSS_URL+'">'+nl+SHELL_HEAD_END;
+  const headBlock=SHELL_HEAD_START+nl+
+    '<style id="webrpg-shell-cloak">#webrpg-shell{position:fixed;visibility:hidden;pointer-events:none}</style>'+
+    '<noscript><style>#webrpg-shell{visibility:visible;pointer-events:auto}</style><link rel="stylesheet" href="'+SHELL_CSS_URL+'"></noscript>'+
+    nl+SHELL_HEAD_END;
   const bodyBlock=SHELL_BODY_START+nl+buildShell({
     title,gameSlug:slug,instanceId:entry?.id||"",detailLocale,
   })+nl+SHELL_BODY_END;

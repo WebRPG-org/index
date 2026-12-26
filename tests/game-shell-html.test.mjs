@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { injectGameShell, SHELL_HEAD_START, SHELL_BODY_START } from "../scripts/game-shell-html.mjs";
+import { injectGameShell, SHELL_HEAD_START, SHELL_HEAD_END, SHELL_BODY_START, SHELL_BODY_END, SHELL_CSS_URL, SHELL_JS_URL } from "../scripts/game-shell-html.mjs";
 
 const raw='<html lang="ja"><head><title>旧标题</title><meta name="viewport" content="width=device-width"></head><body class="rpg"><script src="js/main.js"></script><canvas id="GameCanvas"></canvas></body></html>';
 const entry={id:"owner-game",title:"Old game"};
@@ -15,7 +15,12 @@ test("injects one no-framework shell before the original game DOM",()=>{
   assert.match(r.html,/data-game="narcissu" data-instance="owner-game"/);
   assert.doesNotMatch(r.html, /<details id="webrpg-shell"[^>]*style=/);
   assert.match(r.html,/https:\/\/webrpg\.org\/ja\/game\/narcissu\//);
-  assert.match(r.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
+  assert.match(r.html,/<style id="webrpg-shell-cloak">#webrpg-shell\{position:fixed;visibility:hidden;pointer-events:none\}<\/style>/);
+  assert.doesNotMatch(r.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<link\b[^>]*rel="stylesheet"/);
+  assert.doesNotMatch(r.html,/<script\b[^>]*\bsrc="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
+  assert.match(r.html,/c\.href="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.css"/);
+  assert.match(r.html,/s\.src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
+  assert.match(r.html,/addEventListener\("load"/);
   assert.ok(r.html.indexOf('id="webrpg-shell"')<r.html.indexOf('<script src="js/main.js">'));
   assert.ok(r.html.indexOf('toolkit@v1.1.0/shell.js')<r.html.indexOf('<script src="js/main.js">'));
   assert.equal((r.html.match(/id="webrpg-shell"/g)||[]).length,1);
@@ -64,16 +69,25 @@ test("does not require edits to games.json and respects arbitrary language headi
  assert.match(a.html,/id="webrpg-touch-controls"[^>]*hidden/);
  assert.match(a.html,/data-wr-action="gamepad" hidden/);
 });
-test("upgrades an existing synchronous shell.js block to defer in place",()=>{
+test("upgrades legacy blocking and defer shell blocks to post-load loader in place",()=>{
  const a=injectGameShell(raw,{entry,match});
- const legacy=a.html.replace('shell.js" defer></script>','shell.js"></script>');
- assert.notEqual(legacy,a.html);
- const upgraded=injectGameShell(legacy,{entry,match});
- assert.equal(upgraded.status,"enhanced");
- assert.equal(upgraded.html,a.html);
- assert.match(upgraded.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
- assert.equal((upgraded.html.match(/WebRPG Shell:START/g)||[]).length,1);
- const again=injectGameShell(upgraded.html,{entry,match});
- assert.equal(again.status,"unchanged");
- assert.equal(again.html,upgraded.html);
+ const headSection=a.html.slice(a.html.indexOf(SHELL_HEAD_START),a.html.indexOf(SHELL_HEAD_END)+SHELL_HEAD_END.length);
+ const bodySection=a.html.slice(a.html.indexOf(SHELL_BODY_START),a.html.indexOf(SHELL_BODY_END)+SHELL_BODY_END.length);
+ for (const legacyScript of [
+   '<script src="'+SHELL_JS_URL+'"></script>',
+   '<script src="'+SHELL_JS_URL+'" defer></script>',
+ ]) {
+   const legacy=a.html
+     .replace(headSection,SHELL_HEAD_START+'\n<link rel="stylesheet" href="'+SHELL_CSS_URL+'">\n'+SHELL_HEAD_END)
+     .replace(bodySection,bodySection.replace(/<script>\(function\(\)\{[\s\S]*?<\/script>/,legacyScript));
+   assert.notEqual(legacy,a.html);
+   const upgraded=injectGameShell(legacy,{entry,match});
+   assert.equal(upgraded.status,"enhanced");
+   assert.equal(upgraded.html,a.html);
+   assert.equal((upgraded.html.match(/WebRPG Shell:START/g)||[]).length,1);
+   assert.equal((upgraded.html.match(/WebRPG Shell Head:START/g)||[]).length,1);
+   const again=injectGameShell(upgraded.html,{entry,match});
+   assert.equal(again.status,"unchanged");
+   assert.equal(again.html,upgraded.html);
+ }
 });
