@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 
 import { isPlanSkipped } from "./repo-status.mjs";
-import { getUniqueSources, getForkNames, readForkFailures, readForkRecords } from "./repo-identity.mjs";
+import { getUniqueSources, getForkNames, isProtectedOrgRepo, readForkFailures, readForkRecords } from "./repo-identity.mjs";
 
 const apiBase = "https://api.github.com";
 const token = process.env.WEBRPG_APP_TOKEN || process.env.GITHUB_TOKEN || "";
@@ -19,6 +19,7 @@ const forkFailures = await readForkFailures(process.env.FORK_FAILURES_DIR || "wo
 const sources = getUniqueSources(list, forkRecords).filter((item) => !isPlanSkipped(item.entry) && (forkRecords.has(item.key) || forkFailures.get(item.key)?.kind !== "permanent"));
 const sourceByFork = new Map();
 for (const source of sources) {
+  if (isProtectedOrgRepo(source.forkName)) continue;
   const key = source.forkName.toLowerCase();
   if (!sourceByFork.has(key)) sourceByFork.set(key, source);
 }
@@ -30,7 +31,7 @@ const targets = orgRepos
   // not a reliable test: a fork loses it when its upstream is deleted, made
   // private or transferred away, and those repositories used to drop out of
   // the pipeline for good while still holding the only copy of the game.
-  .filter((repo) => indexedNames.has(repo.name.toLowerCase()))
+  .filter((repo) => !isProtectedOrgRepo(repo.name) && indexedNames.has(repo.name.toLowerCase()))
   .sort((left, right) => {
     // Least recently checked first, so every fork is revisited in turn.
     // Ordering by the repository's own updated_at stranded forks that fail

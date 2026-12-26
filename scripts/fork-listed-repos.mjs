@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 
 import { isTerminalStatus } from "./repo-status.mjs";
-import { getUniqueSources } from "./repo-identity.mjs";
+import { getUniqueSources, isProtectedOrgRepo } from "./repo-identity.mjs";
 
 const apiBase = "https://api.github.com";
 const token = process.env.WEBRPG_FORK_TOKEN || process.env.GITHUB_TOKEN || "";
@@ -79,6 +79,13 @@ const forks = [];
 for (const item of planned) {
   const sourceLower = item.source.toLowerCase();
   const nameLower = item.forkName.toLowerCase();
+  if (isProtectedOrgRepo(item.forkName)) {
+    failures.push({ item, error: new GitHubApiError(409, `Target repository ${targetOrg}/${item.forkName} is a protected organization repository`, {}) });
+    failed += 1;
+    skippedConflict += 1;
+    console.log(`[protected] Refusing to fork ${item.source} into protected repository ${targetOrg}/${item.forkName}`);
+    continue;
+  }
   // Old checks could rewrite the source owner/name. The actual recorded fork
   // name remains authoritative even when its parent no longer matches them.
   const recordedFork = item.recorded && existing.reposByName.get(nameLower);
