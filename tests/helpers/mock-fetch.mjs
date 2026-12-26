@@ -11,6 +11,7 @@ let failRequestHits = 0;
 let head = "head";
 let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
 const orgRepos = fixture.orgRepos || [];
+const deletedRepos = new Set();
 
 function blobSha(content) {
   return crypto.createHash("sha1").update(`blob ${Buffer.byteLength(content)}\0`).update(content).digest("hex");
@@ -30,18 +31,7 @@ function response(data, status = 200, headers = {}) {
   return new Response([204, 304].includes(status) ? null : JSON.stringify(data), { status, headers: { "content-type": "application/json", ...headers } });
 }
 
-globalThis.fetch = async (url, options = {}) => {
-  const parsed = new URL(url);
-  const method = options.method || "GET";
-  const pathname = decodeURIComponent(parsed.pathname);
-  const body = options.body ? JSON.parse(options.body) : undefined;
-  requests.push({ url, pathname, method, body });
-  if (fixture.failRequest && pathname.includes(fixture.failRequest)) {
-    if (fixture.failRequestTimes === undefined || failRequestHits < fixture.failRequestTimes) {
-      failRequestHits += 1;
-      return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
-    }
-  }
+async function executeRequest(url, parsed, method, pathname, body) {
   if (parsed.hostname === "webrpg.org") {
     const override = fixture.siteResponses?.[pathname] || fixture.siteResponse;
     if (override?.networkError) throw new Error("simulated network error");
@@ -105,6 +95,7 @@ globalThis.fetch = async (url, options = {}) => {
   }
   if (pathname.endsWith("/pages")) {
     if (method === "GET") return pages ? response(pages) : response({ message: "Not Found" }, 404);
+    if (method === "POST" && pages) return response({ message: "Conflict" }, 409);
     pages = { source: body.source };
     return response(pages, method === "POST" ? 201 : 204);
   }
@@ -113,12 +104,41 @@ globalThis.fetch = async (url, options = {}) => {
     const directory = prefix ? `${prefix}/` : "";
     return response(initialFiles.filter((file) => file.path.startsWith(directory) && !file.path.slice(directory.length).includes("/")).map((file) => ({ ...file, type: "file" })));
   }
-  if (method === "DELETE") return response(null, 204);
+  if (method === "DELETE") {
+    if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
+    deletedRepos.add(pathname);
+    return response(null, 204);
+  }
   if (/^\/repos\/[^/]+\/[^/]+$/.test(pathname)) {
+    if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
     const repo = orgRepos.find((item) => item.name === pathname.split("/").at(-1));
     return response(repo || { name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
   }
   throw new Error(`Unexpected request: ${method} ${url}`);
+}
+
+globalThis.fetch = async (url, options = {}) => {
+  const parsed = new URL(url);
+  const method = options.method || "GET";
+  const pathname = decodeURIComponent(parsed.pathname);
+  const body = options.body ? JSON.parse(options.body) : undefined;
+  requests.push({ url, pathname, method, body });
+  const matchesFailure = Boolean(
+    fixture.failRequest
+    && pathname.includes(fixture.failRequest)
+    && (!fixture.failRequestMethod || fixture.failRequestMethod.toUpperCase() === method.toUpperCase())
+    && (fixture.failRequestTimes === undefined || failRequestHits < fixture.failRequestTimes),
+  );
+  if (matchesFailure && !fixture.failRequestAfterExecute) {
+    failRequestHits += 1;
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404);
+  }
+  const res = await executeRequest(url, parsed, method, pathname, body);
+  if (matchesFailure && fixture.failRequestAfterExecute) {
+    failRequestHits += 1;
+    return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 504);
+  }
+  return res;
 };
 
 process.on("exit", () => {

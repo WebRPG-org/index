@@ -36,6 +36,7 @@ const CHALLENGE_MARKERS = [
   "challenges.cloudflare.com",
   "cf-mitigated",
 ];
+const SAFE_RETRY_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 if (!token) {
   throw new Error("WEBRPG_APP_TOKEN or GITHUB_TOKEN is required.");
@@ -156,10 +157,7 @@ async function run() {
     console.log(`[hidden] ${targetOrg}/${repoName} is manually hidden`);
     summary.push(`Status: \`hidden\``);
     if (!dryRun && deleteInvalidRepos && result.sourceRepo) {
-      await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`, {
-        method: "DELETE",
-        ok: [204],
-      });
+      await deleteForkRepository();
       result.deleted = true;
       result.deletedAt = new Date().toISOString();
       console.log(`[deleted] ${targetOrg}/${repoName}`);
@@ -306,10 +304,7 @@ async function run() {
     console.log(`[invalid] ${targetOrg}/${repoName}: ${detection.reason}`);
 
     if (!dryRun && deleteInvalidRepos && sourceRepo) {
-      await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`, {
-        method: "DELETE",
-        ok: [204],
-      });
+      await deleteForkRepository();
       result.deleted = true;
       result.deletedAt = new Date().toISOString();
       console.log(`[deleted] ${targetOrg}/${repoName}`);
@@ -769,6 +764,7 @@ async function flattenProjectToRoot(branch, headSha, tree, projectRoot) {
     method: "POST",
     body: { tree: rootEntries },
     ok: [201],
+    retryable: true,
   });
 
   // Create commit
@@ -780,13 +776,11 @@ async function flattenProjectToRoot(branch, headSha, tree, projectRoot) {
       parents: [headSha],
     },
     ok: [201],
+    retryable: true,
   });
 
   // Update ref
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`, {
-    method: "PATCH",
-    body: { sha: newCommit.sha, force: false },
-  });
+  await updateBranchRef(branch, newCommit.sha, { force: false, expectedBaseSha: headSha });
 
   console.log(`[flatten] Done, new commit: ${newCommit.sha.slice(0, 8)}`);
   return { headSha: newCommit.sha };
@@ -826,12 +820,14 @@ async function createSubtree(prefix, entries) {
         method: "POST",
         body: { tree: chunk },
         ok: [201],
+        retryable: true,
       });
     } else {
       result = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/trees`, {
         method: "POST",
         body: { base_tree: result.sha, tree: chunk },
         ok: [201],
+        retryable: true,
       });
     }
   }
@@ -855,6 +851,7 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
         encoding: "base64",
       },
       ok: [201],
+      retryable: true,
     });
     treeEntries.push({
       path: filePath,
@@ -871,6 +868,7 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
       tree: treeEntries,
     },
     ok: [201],
+    retryable: true,
   });
   const newCommit = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/commits`, {
     method: "POST",
@@ -880,14 +878,9 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
       parents: [baseCommitSha],
     },
     ok: [201],
+    retryable: true,
   });
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`, {
-    method: "PATCH",
-    body: {
-      sha: newCommit.sha,
-      force: false,
-    },
-  });
+  await updateBranchRef(branch, newCommit.sha, { force: false, expectedBaseSha: baseCommitSha });
 
   return { headSha: newCommit.sha };
 }
@@ -916,12 +909,13 @@ function injectScript(content, tag, needle) {
 }
 
 async function ensurePages(branch, sourcePath) {
-  const current = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+  const pagesPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`;
+  const current = await githubRequest(pagesPath, {
     ok: [200, 404],
   });
 
   if (current?.status === 404 || current === null) {
-    const created = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+    const created = await githubRequest(pagesPath, {
       method: "POST",
       body: {
         source: {
@@ -930,6 +924,17 @@ async function ensurePages(branch, sourcePath) {
         },
       },
       ok: [201],
+      reconcile: async () => {
+        const latest = await githubRequest(pagesPath, { ok: [200, 404] });
+        if (latest?.status === 404) {
+          return { applied: false, canRetry: true };
+        }
+        const latestSource = latest?.source || {};
+        if (latestSource.branch === branch && latestSource.path === sourcePath) {
+          return { applied: true, data: latest };
+        }
+        return { applied: false, canRetry: false };
+      },
     });
     console.log(`[pages] enabled ${getPagesUrl()}`);
     return { pages: created, created: true };
@@ -941,7 +946,7 @@ async function ensurePages(branch, sourcePath) {
     return { pages: current, created: false };
   }
 
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+  await githubRequest(pagesPath, {
     method: "PUT",
     body: {
       source: {
@@ -950,28 +955,72 @@ async function ensurePages(branch, sourcePath) {
       },
     },
     ok: [204],
+    reconcile: async () => {
+      const latest = await githubRequest(pagesPath, { ok: [200, 404] });
+      if (latest?.status === 404) {
+        return { applied: false, canRetry: false };
+      }
+      const latestSource = latest?.source || {};
+      if (latestSource.branch === branch && latestSource.path === sourcePath) {
+        return { applied: true, data: null };
+      }
+      return { applied: false, canRetry: true };
+    },
   });
   console.log(`[pages] updated ${getPagesUrl()}`);
   return { pages: current, created: true };
 }
 
-async function resetForkToSource(branch, sourceHeadSha) {
-  await githubRequest(
-    `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`,
-    {
-      method: "PATCH",
-      body: {
-        sha: sourceHeadSha,
-        force: true,
-      },
-      ok: [200],
+async function deleteForkRepository() {
+  const repoPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`;
+  await githubRequest(repoPath, {
+    method: "DELETE",
+    ok: [204],
+    reconcile: async () => {
+      const current = await githubRequest(repoPath, { ok: [200, 404] });
+      if (current?.status === 404) {
+        return { applied: true, data: null };
+      }
+      return { applied: false, canRetry: true };
     },
-  );
+  });
+}
+
+async function updateBranchRef(branch, targetSha, { force = false, expectedBaseSha = null } = {}) {
+  const encodedBranch = encodeGitRefPath(branch);
+  const refPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodedBranch}`;
+  const readRefPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/ref/heads/${encodedBranch}`;
+  return githubRequest(refPath, {
+    method: "PATCH",
+    body: {
+      sha: targetSha,
+      force,
+    },
+    ok: [200],
+    reconcile: async () => {
+      const current = await githubRequest(readRefPath);
+      const currentSha = current?.object?.sha;
+      if (currentSha === targetSha) {
+        return { applied: true, data: current };
+      }
+      if (force || (expectedBaseSha && currentSha === expectedBaseSha)) {
+        return { applied: false, canRetry: true };
+      }
+      return { applied: false, canRetry: false };
+    },
+  });
+}
+
+async function resetForkToSource(branch, sourceHeadSha) {
+  await updateBranchRef(branch, sourceHeadSha, { force: true });
 }
 
 async function githubRequest(apiPath, options = {}) {
-  const method = options.method || "GET";
+  const method = (options.method || "GET").toUpperCase();
   const ok = options.ok || [200];
+  const retryable = options.retryable ?? SAFE_RETRY_METHODS.has(method);
+  const reconcile = typeof options.reconcile === "function" ? options.reconcile : null;
+  let hadAmbiguousResponse = false;
 
   for (let attempt = 0; attempt <= githubMaxRetries; attempt += 1) {
     const response = await fetch(`${apiBase}${apiPath}`, {
@@ -997,7 +1046,25 @@ async function githubRequest(apiPath, options = {}) {
     }
 
     const message = data?.message || response.statusText || "";
-    if (attempt < githubMaxRetries && isRetryableGitHubResponse(response.status, message)) {
+    const isAmbiguous = isRetryableGitHubResponse(response.status, message);
+
+    if (reconcile && (isAmbiguous || (hadAmbiguousResponse && response.status === 404))) {
+      hadAmbiguousResponse = true;
+      const outcome = await reconcile({ status: response.status, message, attempt });
+      if (outcome?.applied) {
+        console.log(`[github-reconcile] ${method} ${apiPath} returned HTTP ${response.status} but remote state confirms write succeeded`);
+        return outcome.data;
+      }
+      if (outcome?.canRetry && attempt < githubMaxRetries) {
+        const delayMs = getGitHubRetryDelayMs(response, attempt, githubRetryBaseDelayMs, githubRetryMaxDelayMs);
+        console.log(`[github-retry] ${method} ${apiPath} failed with HTTP ${response.status} (${message.slice(0, 80)}); waiting ${delayMs}ms before retry ${attempt + 1}/${githubMaxRetries}`);
+        await sleep(delayMs);
+        continue;
+      }
+      throw new GitHubApiError(response.status, message);
+    }
+
+    if (retryable && attempt < githubMaxRetries && isAmbiguous) {
       const delayMs = getGitHubRetryDelayMs(response, attempt, githubRetryBaseDelayMs, githubRetryMaxDelayMs);
       console.log(`[github-retry] ${method} ${apiPath} failed with HTTP ${response.status} (${message.slice(0, 80)}); waiting ${delayMs}ms before retry ${attempt + 1}/${githubMaxRetries}`);
       await sleep(delayMs);
