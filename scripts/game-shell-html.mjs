@@ -49,24 +49,64 @@ function buildControls() {
     controlButton("shift","Run (hold Shift)","RUN")+controlButton("cancel","Cancel or menu (Escape)","B")+
     controlButton("ok","Confirm (Enter)","A")+'</div></div>';
 }
+function decodeHtmlAttr(s) {
+  return s.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))
+    .replace(/&quot;/gi,'"').replace(/&apos;/gi,"'")
+    .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&");
+}
+function cspBlocksInlineScripts(html) {
+  const cleaned=html.replace(/<!--[\s\S]*?-->/g,"");
+  const metaRe=/<meta\b([^>]*)>/gi;
+  let m;
+  while ((m=metaRe.exec(cleaned))) {
+    const attrs=m[1];
+    const equiv=/\bhttp-equiv\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+    if (!equiv) continue;
+    const equivVal=decodeHtmlAttr(equiv[1]??equiv[2]??equiv[3]??"").trim().toLowerCase();
+    if (equivVal!=="content-security-policy") continue;
+    const content=/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+    if (!content) continue;
+    const policy=decodeHtmlAttr(content[1]??content[2]??content[3]??"");
+    const directives=new Map();
+    for (const part of policy.split(";")) {
+      const tokens=part.trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) continue;
+      const name=tokens[0].toLowerCase();
+      if (!directives.has(name)) directives.set(name,tokens.slice(1).map(t=>t.toLowerCase()));
+    }
+    const effective=directives.get("script-src-elem")||directives.get("script-src")||directives.get("default-src");
+    if (!effective) continue;
+    const hasUnsafeInline=effective.includes("'unsafe-inline'");
+    const overridden=effective.some(t=>t==="'strict-dynamic'"||/^'(?:nonce-|sha(?:256|384|512)-)/.test(t));
+    if (!hasUnsafeInline||overridden) return true;
+  }
+  return false;
+}
 function buildShellLoader() {
-  return '<script>(function(){function l(){if(document.getElementById("webrpg-shell-css"))return;'+
-    'var d=document,c=d.createElement("link");c.id="webrpg-shell-css";c.rel="stylesheet";'+
-    'c.href="'+SHELL_CSS_URL+'";c.onload=function(){var k=d.getElementById("webrpg-shell-cloak");'+
-    'if(k)k.remove();if(d.getElementById("webrpg-shell-js"))return;var s=d.createElement("script");'+
+  return '<script>(function(){function l(){var d=document;if(d.getElementById("webrpg-shell-css"))return;'+
+    'var c=d.createElement("link");c.id="webrpg-shell-css";c.rel="stylesheet";'+
+    'c.href="'+SHELL_CSS_URL+'";c.onload=function(){var sh=d.getElementById("webrpg-shell");'+
+    'if(sh){sh.hidden=false;var im=sh.querySelector(".wr-logo img");'+
+    'if(im&&!im.getAttribute("src")&&im.dataset.wrSrc){'+
+    'im.onload=function(){if(im.naturalWidth)delete sh.dataset.logoError;};'+
+    'im.onerror=function(){sh.dataset.logoError="true";};im.src=im.dataset.wrSrc;'+
+    'if(im.complete&&im.naturalWidth)delete sh.dataset.logoError;}}'+
+    'if(d.getElementById("webrpg-shell-js"))return;var s=d.createElement("script");'+
     's.id="webrpg-shell-js";s.src="'+SHELL_JS_URL+'";s.async=true;'+
     '(d.body||d.documentElement).appendChild(s);};(d.head||d.documentElement).appendChild(c);}'+
     'if(document.readyState==="complete"){setTimeout(l,0);}'+
     'else{window.addEventListener("load",function(){setTimeout(l,0);},{once:true});}})();</script>';
 }
-function buildShell({ title, gameSlug, instanceId, detailLocale }) {
+function buildShell({ title, gameSlug, instanceId, detailLocale, useExternalFallback = false }) {
   const detail = gameSlug && SLUG.test(gameSlug)
     ? navLink("https://webrpg.org/"+detailLocale+"/game/"+encodeURIComponent(gameSlug)+"/",DETAIL_ICON,"Game details","detail") : "";
-  return '<details id="webrpg-shell" data-phase="intro" data-menu-direction="down"'+
+  return '<details id="webrpg-shell"'+(useExternalFallback?'':' hidden')+
+    ' data-phase="intro" data-menu-direction="down" data-logo-error="true"'+
     ' data-game="'+escapeHtml(gameSlug||"")+'" data-instance="'+escapeHtml(instanceId||"")+'"'+
     '>'+
     '<summary aria-label="Open WebRPG menu" title="WebRPG">'+
-    '<span class="wr-logo"><img src="'+LOGO_URL+'" alt="" decoding="sync">'+
+    '<span class="wr-logo"><img data-wr-src="'+LOGO_URL+'" alt="" decoding="async">'+
     '<span class="wr-logo-fallback" aria-hidden="true">WR</span></span>'+
     '<span class="wr-label"><strong>WebRPG</strong><small>'+escapeHtml(title||"Playing a game")+'</small></span></summary>'+
     '<nav class="wr-menu" aria-label="WebRPG game navigation">'+
@@ -76,7 +116,7 @@ function buildShell({ title, gameSlug, instanceId, detailLocale }) {
     actionIcon("gamepad",PAD_ICON,"Show virtual controls",true)+'</nav>'+
     '<span class="wr-notice" role="status" aria-live="polite" hidden></span></details>'+
     buildControls()+
-    buildShellLoader();
+    (useExternalFallback?'<script src="'+SHELL_JS_URL+'" defer></script>':buildShellLoader());
 }
 export function injectGameShell(html, { entry, match = null } = {}) {
   if (typeof html !== "string") return { html, changed:false, status:"invalid-html" };
@@ -89,12 +129,13 @@ export function injectGameShell(html, { entry, match = null } = {}) {
   const title=(match?.instance?.title||entry?.title||"").replace(/\s+/g," ").trim().slice(0,160);
   const htmlLang=(/<html\b[^>]*\blang\s*=\s*["']?([a-zA-Z-]+)\b/i.exec(html)||[])[1]||"";
   const detailLocale=["en","ja","zh-Hans"].includes(htmlLang) ? htmlLang : "en";
-  const headBlock=SHELL_HEAD_START+nl+
-    '<style id="webrpg-shell-cloak">#webrpg-shell{position:fixed;visibility:hidden;pointer-events:none}</style>'+
-    '<noscript><style>#webrpg-shell{visibility:visible;pointer-events:auto}</style><link rel="stylesheet" href="'+SHELL_CSS_URL+'"></noscript>'+
-    nl+SHELL_HEAD_END;
+  const useExternalFallback=cspBlocksInlineScripts(html);
+  const headBlock=SHELL_HEAD_START+nl+(useExternalFallback
+    ? '<link rel="stylesheet" href="'+SHELL_CSS_URL+'">'
+    : '<noscript><style>#webrpg-shell[hidden]{display:block}</style><link rel="stylesheet" href="'+SHELL_CSS_URL+'"></noscript>'
+  )+nl+SHELL_HEAD_END;
   const bodyBlock=SHELL_BODY_START+nl+buildShell({
-    title,gameSlug:slug,instanceId:entry?.id||"",detailLocale,
+    title,gameSlug:slug,instanceId:entry?.id||"",detailLocale,useExternalFallback,
   })+nl+SHELL_BODY_END;
   const previousHead=replaceRegion(html,SHELL_HEAD_START,SHELL_HEAD_END,headBlock);
   if(previousHead.error) return {html,changed:false,status:previousHead.error};
