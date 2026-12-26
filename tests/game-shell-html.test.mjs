@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { injectGameShell, SHELL_HEAD_START, SHELL_BODY_START } from "../scripts/game-shell-html.mjs";
+import { injectGameShell, SHELL_HEAD_START, SHELL_HEAD_END, SHELL_BODY_START, SHELL_BODY_END, SHELL_CSS_URL, SHELL_JS_URL } from "../scripts/game-shell-html.mjs";
 
 const raw='<html lang="ja"><head><title>旧标题</title><meta name="viewport" content="width=device-width"></head><body class="rpg"><script src="js/main.js"></script><canvas id="GameCanvas"></canvas></body></html>';
 const entry={id:"owner-game",title:"Old game"};
@@ -15,7 +15,16 @@ test("injects one no-framework shell before the original game DOM",()=>{
   assert.match(r.html,/data-game="narcissu" data-instance="owner-game"/);
   assert.doesNotMatch(r.html, /<details id="webrpg-shell"[^>]*style=/);
   assert.match(r.html,/https:\/\/webrpg\.org\/ja\/game\/narcissu\//);
-  assert.match(r.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"><\/script>/);
+  assert.match(r.html,/<details id="webrpg-shell" hidden data-phase="intro" data-menu-direction="down" data-logo-error="true"/);
+  assert.doesNotMatch(r.html,/<img\b[^>]*\ssrc="/);
+  assert.match(r.html,/<img data-wr-src="https:\/\/webrpg\.org\/assets\/logo\.png" alt="" decoding="async">/);
+  assert.doesNotMatch(r.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<style\b/);
+  assert.doesNotMatch(r.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<link\b[^>]*rel="stylesheet"/);
+  assert.doesNotMatch(r.html,/<script\b[^>]*\bsrc="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
+  assert.match(r.html,/c\.href="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.css"/);
+  assert.match(r.html,/s\.src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
+  assert.match(r.html,/im\.src=im\.dataset\.wrSrc/);
+  assert.match(r.html,/addEventListener\("load"/);
   assert.ok(r.html.indexOf('id="webrpg-shell"')<r.html.indexOf('<script src="js/main.js">'));
   assert.ok(r.html.indexOf('toolkit@v1.1.0/shell.js')<r.html.indexOf('<script src="js/main.js">'));
   assert.equal((r.html.match(/id="webrpg-shell"/g)||[]).length,1);
@@ -63,4 +72,59 @@ test("does not require edits to games.json and respects arbitrary language headi
  assert.match(a.html,/<title>旧标题<\/title>/);
  assert.match(a.html,/id="webrpg-touch-controls"[^>]*hidden/);
  assert.match(a.html,/data-wr-action="gamepad" hidden/);
+});
+test("upgrades legacy blocking, defer, and cloak-style shell blocks in place",()=>{
+ const a=injectGameShell(raw,{entry,match});
+ const headSection=a.html.slice(a.html.indexOf(SHELL_HEAD_START),a.html.indexOf(SHELL_HEAD_END)+SHELL_HEAD_END.length);
+ const bodySection=a.html.slice(a.html.indexOf(SHELL_BODY_START),a.html.indexOf(SHELL_BODY_END)+SHELL_BODY_END.length);
+ for (const legacyScript of [
+   '<script src="'+SHELL_JS_URL+'"></script>',
+   '<script src="'+SHELL_JS_URL+'" defer></script>',
+ ]) {
+   const legacy=a.html
+     .replace(headSection,SHELL_HEAD_START+'\n<link rel="stylesheet" href="'+SHELL_CSS_URL+'">\n'+SHELL_HEAD_END)
+     .replace(bodySection,bodySection.replace(/<script>\(function\(\)\{[\s\S]*?<\/script>/,legacyScript));
+   assert.notEqual(legacy,a.html);
+   const upgraded=injectGameShell(legacy,{entry,match});
+   assert.equal(upgraded.status,"enhanced");
+   assert.equal(upgraded.html,a.html);
+   assert.equal((upgraded.html.match(/WebRPG Shell:START/g)||[]).length,1);
+   assert.equal((upgraded.html.match(/WebRPG Shell Head:START/g)||[]).length,1);
+   const again=injectGameShell(upgraded.html,{entry,match});
+   assert.equal(again.status,"unchanged");
+   assert.equal(again.html,upgraded.html);
+ }
+});
+test("uses CSP-compatible external assets without inline script or cloak when meta CSP blocks inline scripts",()=>{
+ const cspMeta='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://cdn.jsdelivr.net; style-src \'self\' https://cdn.jsdelivr.net; img-src \'self\' https://webrpg.org">';
+ const withCsp=raw.replace("<head>","<head>"+cspMeta);
+ const r=injectGameShell(withCsp,{entry,match});
+ assert.equal(r.status,"enhanced");
+ assert.ok(r.html.includes(cspMeta),"must preserve original CSP meta tag verbatim");
+ assert.match(r.html,/<link rel="stylesheet" href="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.css">/);
+ assert.match(r.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
+ assert.doesNotMatch(r.html,/<script>\(function/);
+ assert.doesNotMatch(r.html,/<style\b/);
+ assert.match(r.html,/<details id="webrpg-shell" data-phase="intro" data-menu-direction="down" data-logo-error="true"/);
+ assert.doesNotMatch(r.html,/<details id="webrpg-shell"[^>]*\bhidden\b/);
+ assert.doesNotMatch(r.html,/<img\b[^>]*\ssrc="/);
+ const second=injectGameShell(r.html,{entry,match});
+ assert.equal(second.status,"unchanged");
+ assert.equal(second.html,r.html);
+});
+test("respects CSP3 nonce/strict-dynamic override and keeps post-load loader when meta CSP allows inline scripts",()=>{
+ const nonceMeta='<meta content="script-src &#39;self&#39; &#39;unsafe-inline&#39; &#39;nonce-abc123&#39; https://cdn.jsdelivr.net" http-equiv="Content-Security-Policy">';
+ const rNonce=injectGameShell(raw.replace("<head>","<head>"+nonceMeta),{entry,match});
+ assert.match(rNonce.html,/<script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script>/);
+ assert.doesNotMatch(rNonce.html,/<script>\(function/);
+
+ const permissiveMeta='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; style-src \'self\' https://cdn.jsdelivr.net">';
+ const rPermissive=injectGameShell(raw.replace("<head>","<head>"+permissiveMeta),{entry,match});
+ assert.match(rPermissive.html,/<script>\(function/);
+ assert.match(rPermissive.html,/<details id="webrpg-shell" hidden /);
+ assert.doesNotMatch(rPermissive.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<style\b/);
+
+ const commentedCsp='<!-- <meta http-equiv="Content-Security-Policy" content="default-src \'self\'"> -->';
+ const rCommented=injectGameShell(raw.replace("<head>","<head>"+commentedCsp),{entry,match});
+ assert.match(rCommented.html,/<script>\(function/);
 });
