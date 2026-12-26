@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 
-import { getForkNames } from "../scripts/repo-identity.mjs";
+import { PROTECTED_ORG_REPOS, getForkNames, isProtectedOrgRepo } from "../scripts/repo-identity.mjs";
 import { enhanceGameEntryHTML } from "../scripts/game-page-seo.mjs";
 import { normalizeList } from "../scripts/normalize-list.mjs";
 import { DATABASE_FILES, detectRpgMakerProject, flattenEntries, runtimeFiles } from "../scripts/rpgmaker-project.mjs";
@@ -376,6 +376,64 @@ test("unrelated target repositories are reported instead of claimed", async (t) 
   await w.write("workflow-failures/report.json", report);
   await w.run("plan-fork-repos.mjs");
   assert.deepEqual((await w.read("workflow-plan/plan.json")).targets, []);
+});
+
+test("protected org repository check is case-insensitive and trims whitespace", () => {
+  assert.deepEqual([...PROTECTED_ORG_REPOS].sort(), [".github", "index", "toolkit", "webrpg-org.github.io"]);
+  for (const name of ["WebRPG-org.github.io", " webrpg-org.github.io ", "INDEX", "Toolkit", ".GITHUB"]) {
+    assert.equal(isProtectedOrgRepo(name), true, name);
+  }
+  for (const name of ["", null, undefined, "Alice-game", "WebRPG-org.github.io-12345678", "index-game"]) {
+    assert.equal(isProtectedOrgRepo(name), false, String(name));
+  }
+});
+
+test("getForkNames allocates a hash-suffixed name when a source collides with a protected org repo", () => {
+  const computed = getForkNames([{ ...entry, id: "collider", owner: "WebRPG", name: "org.github.io", forkName: undefined }]);
+  const allocated = computed.get("webrpg/org.github.io");
+  assert.notEqual(allocated.toLowerCase(), "webrpg-org.github.io");
+  assert.match(allocated, /^WebRPG-org\.github\.io-[0-9a-f]{8}$/);
+
+  const unrecordedPlanned = getForkNames([{ ...entry, id: "planned-collider", owner: "WebRPG", name: "org.github.io", forkName: undefined, plannedForkName: "WebRPG-org.github.io" }]);
+  assert.equal(unrecordedPlanned.get("webrpg/org.github.io"), allocated);
+});
+
+test("fork-listed-repos permanently rejects protected target names without forking or recording", async (t) => {
+  const stale = { ...entry, id: "stale-protected", owner: "WebRPG", name: "org.github.io", forkName: "WebRPG-org.github.io" };
+  const w = await workspace(t, [stale], { orgRepos: [{ name: "WebRPG-org.github.io", fork: false }] });
+  const { snapshot } = await w.run("fork-listed-repos.mjs");
+  const report = await w.read("fork-failures/fork-failures.json");
+  assert.deepEqual(report.forks, []);
+  assert.equal(report.failures.length, 1);
+  assert.equal(report.failures[0].kind, "permanent");
+  assert.equal(report.failures[0].status, 409);
+  assert.match(report.failures[0].message, /protected organization repository/i);
+  assert.equal(snapshot.requests.filter((req) => req.method === "POST").length, 0);
+});
+
+test("plan-fork-repos excludes protected org repositories even without fork-failures", async (t) => {
+  const stale = { ...entry, id: "stale-protected", owner: "WebRPG", name: "org.github.io", forkName: "WebRPG-org.github.io" };
+  const w = await workspace(t, [stale, entry], {
+    orgRepos: [
+      { name: "WebRPG-org.github.io", fork: false },
+      { name: "INDEX", fork: false },
+      { name: "Alice-game", fork: true },
+    ],
+  });
+  await w.run("plan-fork-repos.mjs");
+  const plan = await w.read("workflow-plan/plan.json");
+  assert.deepEqual(plan.targets.map((target) => target.repo), ["Alice-game"]);
+});
+
+test("process-fork-repo fails closed at startup for protected org repos with zero API requests", async (t) => {
+  const stale = { ...entry, id: "stale-protected", owner: "WebRPG", name: "org.github.io", forkName: "WebRPG-org.github.io" };
+  const w = await workspace(t, [stale], { files: gameFiles() });
+  await assert.rejects(
+    () => w.run("process-fork-repo.mjs", { REPO_NAME: "WebRPG-org.github.io" }),
+    /protected organization repository/i,
+  );
+  const snapshot = await w.read("snapshot.json");
+  assert.deepEqual(snapshot.requests, []);
 });
 
 test("rejected non-game candidates are cached and skipped with zero blob requests on repeat runs", async (t) => {
