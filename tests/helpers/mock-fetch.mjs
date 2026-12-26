@@ -9,7 +9,11 @@ const commits = new Map();
 let sequence = 0;
 let failRequestHits = 0;
 let head = "head";
-let pages = fixture.pages === false ? null : { source: { branch: "main", path: "/" } };
+let pages = fixture.pages === false
+  ? null
+  : (fixture.pages && typeof fixture.pages === "object"
+    ? structuredClone(fixture.pages)
+    : { source: { branch: "main", path: "/" } });
 const orgRepos = fixture.orgRepos || [];
 const deletedRepos = new Set();
 const apiResponses = (fixture.apiResponses || []).map((rule) => ({ ...rule, responses: [...(rule.responses || [])] }));
@@ -113,7 +117,7 @@ async function executeRequest(url, parsed, method, pathname, body) {
   if (/^\/repos\/[^/]+\/[^/]+$/.test(pathname)) {
     if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
     const repo = orgRepos.find((item) => item.name === pathname.split("/").at(-1));
-    return response(repo || { name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
+    return response(repo || { id: 1001, name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
   }
   throw new Error(`Unexpected request: ${method} ${url}`);
 }
@@ -124,10 +128,22 @@ globalThis.fetch = async (url, options = {}) => {
   const pathname = decodeURIComponent(parsed.pathname);
   const body = options.body ? JSON.parse(options.body) : undefined;
   requests.push({ url, pathname, method, body });
-  const matchedRule = apiResponses.find((rule) => (url.includes(rule.match) || pathname.includes(rule.match)) && rule.responses.length > 0);
+  const matchedRule = apiResponses.find((rule) => (
+    (rule.exactPath ? pathname === rule.exactPath : (url.includes(rule.match) || pathname.includes(rule.match)))
+    && (!rule.method || rule.method.toUpperCase() === method.toUpperCase())
+    && rule.responses.length > 0
+  ));
   if (matchedRule) {
     const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
     if (next.networkError) throw new Error(next.message || "simulated network error");
+    if (next.bodyError) {
+      return {
+        status: next.status ?? 200,
+        statusText: "OK",
+        headers: new Headers(next.headers || {}),
+        text: async () => { throw new Error(next.message || "simulated response body read error"); },
+      };
+    }
     return response(next.body ?? { message: next.message || "Simulated API response" }, next.status ?? 200, next.headers || {});
   }
   const matchesFailure = Boolean(
@@ -138,11 +154,33 @@ globalThis.fetch = async (url, options = {}) => {
   );
   if (matchesFailure && !fixture.failRequestAfterExecute) {
     failRequestHits += 1;
+    if (fixture.failRequestNetworkError) {
+      throw new Error(fixture.failRequestMessage || "simulated network error");
+    }
+    if (fixture.failRequestBodyError) {
+      return {
+        status: fixture.failRequestStatus || 200,
+        statusText: "OK",
+        headers: new Headers(fixture.failRequestHeaders || {}),
+        text: async () => { throw new Error(fixture.failRequestMessage || "simulated response body read error"); },
+      };
+    }
     return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
   }
   const res = await executeRequest(url, parsed, method, pathname, body);
   if (matchesFailure && fixture.failRequestAfterExecute) {
     failRequestHits += 1;
+    if (fixture.failRequestNetworkError) {
+      throw new Error(fixture.failRequestMessage || "simulated network error");
+    }
+    if (fixture.failRequestBodyError) {
+      return {
+        status: res.status,
+        statusText: res.statusText,
+        headers: res.headers,
+        text: async () => { throw new Error(fixture.failRequestMessage || "simulated response body read error"); },
+      };
+    }
     return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 504, fixture.failRequestHeaders || {});
   }
   return res;
