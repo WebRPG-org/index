@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { getForkNames, sourceKey } from "./repo-identity.mjs";
+import { getForkNames, isProtectedOrgRepo, sourceKey } from "./repo-identity.mjs";
 import { detectRpgMakerProject, flattenEntries, getStartupScripts, looksLikeRpgMakerEntry, resolveRepoReference, runtimeFiles, DATABASE_FILES, validateEntry } from "./rpgmaker-project.mjs";
 import { buildInstanceIndex, enhanceGameEntryHTML } from "./game-page-seo.mjs";
 import { injectGameShell } from "./game-shell-html.mjs";
@@ -40,6 +40,10 @@ if (!token) {
 
 if (!repoName) {
   throw new Error("REPO_NAME is required.");
+}
+
+if (isProtectedOrgRepo(repoName)) {
+  throw new Error(`Refusing to process protected organization repository: ${targetOrg}/${repoName}.`);
 }
 
 class GitHubApiError extends Error {
