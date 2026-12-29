@@ -764,8 +764,8 @@ test("rejected non-game candidates are cached and skipped with zero blob request
   const cacheAfterFirst = await w.read("rejected-candidates.json");
   const rawAfterFirst = await fs.readFile(path.join(w.dir, "rejected-candidates.json"), "utf8");
   assert.deepEqual(Object.keys(cacheAfterFirst), ["bob/tool", "carol/tool"]);
-  assert.deepEqual(cacheAfterFirst["bob/tool"].pathShas, [{ path: "index.html", sha: "bob1" }]);
-  assert.deepEqual(cacheAfterFirst["carol/tool"].pathShas, [{ path: "docs/index.html", sha: "carol1" }]);
+  assert.deepEqual(cacheAfterFirst["bob/tool"].pathShas, [{ path: "index.html", sha: "bob1", engine: "RPG Maker MV", kind: "html" }]);
+  assert.deepEqual(cacheAfterFirst["carol/tool"].pathShas, [{ path: "docs/index.html", sha: "carol1", engine: "RPG Maker MV", kind: "html" }]);
   assert.equal(cacheAfterFirst["bob/tool"].rejectedAt, "2026-01-01T00:00:00.000Z");
   assert.equal(cacheAfterFirst["bob/tool"].expiresAt, "2026-01-31T00:00:00.000Z");
 
@@ -814,8 +814,8 @@ test("adding a new matched path across queries invalidates the negative cache", 
   assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 2);
   const cache = await w.read("rejected-candidates.json");
   assert.deepEqual(cache["bob/tool"].pathShas, [
-    { path: "a-new.html", sha: "p2" },
-    { path: "z-old.html", sha: "p1" },
+    { path: "a-new.html", sha: "p2", engine: "RPG Maker MZ", kind: "html" },
+    { path: "z-old.html", sha: "p1", engine: "RPG Maker MV", kind: "html" },
   ]);
   assert.equal(cache["bob/tool"].rejectedAt, "2026-01-02T00:00:00.000Z");
 });
@@ -871,8 +871,8 @@ test("exceeding REJECTED_CACHE_MAX_ENTRIES evicts the oldest rejectedAt entries 
   const nonGameHtml = "<html><head><title>Tool</title></head><body>docs</body></html>";
   const w = await workspace(t, []);
   await w.write("rejected-candidates.json", {
-    "zeta/old": { pathShas: [{ path: "index.html", sha: "z1" }], rejectedAt: "2026-01-01T00:00:00.000Z", expiresAt: "2026-02-01T00:00:00.000Z" },
-    "alpha/mid": { pathShas: [{ path: "index.html", sha: "a1" }], rejectedAt: "2026-01-02T00:00:00.000Z", expiresAt: "2026-02-02T00:00:00.000Z" },
+    "zeta/old": { pathShas: [{ path: "index.html", sha: "z1", engine: "RPG Maker MV", kind: "html" }], rejectedAt: "2026-01-01T00:00:00.000Z", expiresAt: "2026-02-01T00:00:00.000Z" },
+    "alpha/mid": { pathShas: [{ path: "index.html", sha: "a1", engine: "RPG Maker MV", kind: "html" }], rejectedAt: "2026-01-02T00:00:00.000Z", expiresAt: "2026-02-02T00:00:00.000Z" },
   });
   await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-03T00:00:00.000Z", REJECTED_CACHE_MAX_ENTRIES: "2" }, {
     blobs: { n1: nonGameHtml },
@@ -935,7 +935,141 @@ test("stale 404 observations alongside a non-game path are not cached as confirm
   assert.deepEqual(await w.read("candidate-queue.json"), []);
   const cache = await w.read("rejected-candidates.json");
   assert.equal(cache["bob/mixed"], undefined);
-  assert.deepEqual(cache["carol/not-mz"].pathShas, [{ path: "js/main.js", sha: "notmz1" }]);
+  assert.deepEqual(cache["carol/not-mz"].pathShas, [{ path: "js/main.js", sha: "notmz1", engine: "RPG Maker MZ", kind: "main" }]);
+});
+
+test("MV-only negative cache record does not suppress MZ discovery for the same path and blob SHA", async (t) => {
+  // Identical HTML loads js/main.js (valid for MZ) without js/rpg_core.js (false for MV).
+  const mzOnlyHtml = "<!doctype html><html><head><title>MZ Entry</title></head><body><!-- rpg_core.js rmmz_core.js --><script src=\"js/main.js\"></script></body></html>";
+  const w = await workspace(t, []);
+
+  // Run 1: MV-only crawl rejects and caches (index.html, same1, RPG Maker MV, html).
+  const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs: { same1: mzOnlyHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [searchItem("Bob", "mz-entry", "same1", "index.html")],
+    },
+  });
+  assert.equal(first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 1);
+  assert.deepEqual(await w.read("list.json"), []);
+  const cacheAfterMv = await w.read("rejected-candidates.json");
+  assert.deepEqual(cacheAfterMv["bob/mz-entry"].pathShas, [
+    { path: "index.html", sha: "same1", engine: "RPG Maker MV", kind: "html" },
+  ]);
+
+  // Run 2 (within TTL): MZ crawl with the identical path/HTML/SHA must miss the MV-only cache and index the game.
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs: { same1: mzOnlyHtml },
+    searchResults: {
+      "rmmz_core.js extension:html": [searchItem("Bob", "mz-entry", "same1", "index.html")],
+    },
+  });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 1);
+  const list = await w.read("list.json");
+  assert.equal(list.length, 1);
+  assert.equal(list[0].owner, "Bob");
+  assert.equal(list[0].name, "mz-entry");
+  assert.equal(list[0].engine, "RPG Maker MZ");
+  assert.equal(list[0].sourcePath, "index.html");
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
+test("same path matched by both MV and MZ queries in one crawl preserves both engines without conflating cache evidence", async (t) => {
+  const mzOnlyHtml = "<!doctype html><html><head><title>Dual Match MZ</title></head><body><!-- rpg_core.js rmmz_core.js --><script src=\"js/main.js\"></script></body></html>";
+  const nonGameHtml = "<!doctype html><html><head><title>Docs</title></head><body>rpg_core.js rmmz_core.js</body></html>";
+  const w = await workspace(t, []);
+
+  // Run 1: Both MV and MZ search queries match the exact same path/SHA in a single crawl.
+  const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs: { mz1: mzOnlyHtml, docs1: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Bob", "mz-both", "mz1", "index.html"),
+        searchItem("Carol", "docs-both", "docs1", "index.html"),
+      ],
+      "rmmz_core.js extension:html": [
+        searchItem("Bob", "mz-both", "mz1", "index.html"),
+        searchItem("Carol", "docs-both", "docs1", "index.html"),
+      ],
+    },
+  });
+  // Per-candidate blob memoization avoids fetching the identical SHA twice in the same inspection.
+  assert.equal(first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 2);
+  const list = await w.read("list.json");
+  assert.equal(list.length, 1);
+  assert.equal(list[0].owner, "Bob");
+  assert.equal(list[0].engine, "RPG Maker MZ");
+  assert.equal(list[0].sourcePath, "index.html");
+
+  const cache = await w.read("rejected-candidates.json");
+  assert.equal(cache["bob/mz-both"], undefined);
+  assert.deepEqual(cache["carol/docs-both"].pathShas, [
+    { path: "index.html", sha: "docs1", engine: "RPG Maker MV", kind: "html" },
+    { path: "index.html", sha: "docs1", engine: "RPG Maker MZ", kind: "html" },
+  ]);
+
+  // Run 2 (within TTL): Repeat crawl with both queries skips Carol/docs-both with zero blob requests.
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs: { docs1: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [searchItem("Carol", "docs-both", "docs1", "index.html")],
+      "rmmz_core.js extension:html": [searchItem("Carol", "docs-both", "docs1", "index.html")],
+    },
+  });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 0);
+});
+
+test("legacy path-only negative-cache entries without engine or kind are treated as cache misses", async (t) => {
+  const mzOnlyHtml = "<!doctype html><html><head><title>Legacy MZ</title></head><body><script src=\"js/main.js\"></script></body></html>";
+  const nonGameHtml = "<!doctype html><html><head><title>Legacy Docs</title></head><body>rpg_core.js</body></html>";
+  const w = await workspace(t, []);
+
+  // Pre-seed unexpired legacy path-only entries (no engine or kind).
+  await w.write("rejected-candidates.json", {
+    "bob/legacy-mz": {
+      pathShas: [{ path: "index.html", sha: "mz1" }],
+      rejectedAt: "2026-01-01T00:00:00.000Z",
+      expiresAt: "2026-01-31T00:00:00.000Z",
+    },
+    "carol/legacy-docs": {
+      pathShas: [{ path: "index.html", sha: "docs1" }],
+      rejectedAt: "2026-01-01T00:00:00.000Z",
+      expiresAt: "2026-01-31T00:00:00.000Z",
+    },
+    "dave/unseen-legacy": {
+      pathShas: [{ path: "index.html", sha: "old1" }],
+      rejectedAt: "2026-01-01T00:00:00.000Z",
+      expiresAt: "2026-01-31T00:00:00.000Z",
+    },
+  });
+
+  const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs: { mz1: mzOnlyHtml, docs1: nonGameHtml },
+    searchResults: {
+      "rmmz_core.js extension:html": [searchItem("Bob", "legacy-mz", "mz1", "index.html")],
+      "rpg_core.js extension:html": [searchItem("Carol", "legacy-docs", "docs1", "index.html")],
+    },
+  });
+  assert.equal(first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 2);
+  const list = await w.read("list.json");
+  assert.equal(list.length, 1);
+  assert.equal(list[0].owner, "Bob");
+  assert.equal(list[0].engine, "RPG Maker MZ");
+
+  const upgradedCache = await w.read("rejected-candidates.json");
+  assert.deepEqual(Object.keys(upgradedCache), ["carol/legacy-docs"]);
+  assert.deepEqual(upgradedCache["carol/legacy-docs"].pathShas, [
+    { path: "index.html", sha: "docs1", engine: "RPG Maker MV", kind: "html" },
+  ]);
+
+  // Repeat run skips upgraded Carol/legacy-docs with zero blob requests.
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-03T00:00:00.000Z" }, {
+    blobs: { docs1: nonGameHtml },
+    searchResults: {
+      "rpg_core.js extension:html": [searchItem("Carol", "legacy-docs", "docs1", "index.html")],
+    },
+  });
+  assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 0);
 });
 
 test("incomplete search discovery persists page-1 candidates across bare-remote runners without writing negative cache", async (t) => {
@@ -1067,7 +1201,7 @@ test("incomplete search discovery persists page-1 candidates across bare-remote 
   const trackedCache = {
     ...cacheAfterRecover,
     "old/expired": {
-      pathShas: [{ path: "index.html", sha: "old1" }],
+      pathShas: [{ path: "index.html", sha: "old1", engine: "RPG Maker MV", kind: "html" }],
       rejectedAt: "2025-11-01T00:00:00.000Z",
       expiresAt: "2025-12-01T00:00:00.000Z",
     },

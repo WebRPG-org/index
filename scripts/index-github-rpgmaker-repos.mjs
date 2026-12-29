@@ -73,7 +73,7 @@ try {
           discovered.set(repoKey, { owner: repo.owner.login, name: repo.name, repo: repo.html_url, discoveredAt: now, paths: [] });
         }
         const match = discovered.get(repoKey);
-        const previous = match.paths.find((entry) => entry.path === item.path);
+        const previous = match.paths.find((entry) => entry.path === item.path && entry.engine === engine && (entry.kind || "html") === kind);
         if (previous) Object.assign(previous, { sha: item.sha, engine, kind });
         if (match.paths.length < 20 && !previous) {
           match.paths.push({ path: item.path, sha: item.sha, engine, kind });
@@ -97,12 +97,13 @@ try {
       candidates.set(repoKey, match);
     } else {
       const candidate = candidates.get(repoKey);
-      candidate.paths ||= [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: "html" }];
+      candidate.paths ||= [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: candidate.kind || "html" }];
       for (const item of match.paths) {
-        const previous = candidate.paths.find((entry) => entry.path === item.path);
-        if (previous) Object.assign(previous, { sha: item.sha, engine: item.engine, kind: item.kind });
+        const itemKind = item.kind || "html";
+        const previous = candidate.paths.find((entry) => entry.path === item.path && entry.engine === item.engine && (entry.kind || "html") === itemKind);
+        if (previous) Object.assign(previous, { sha: item.sha, engine: item.engine, kind: itemKind });
         if (candidate.paths.length < 20 && !previous) {
-          candidate.paths.push({ path: item.path, sha: item.sha, engine: item.engine, kind: item.kind });
+          candidate.paths.push({ path: item.path, sha: item.sha, engine: item.engine, kind: itemKind });
         }
       }
     }
@@ -208,24 +209,46 @@ async function saveRejectedCache() {
 }
 
 function makeRejectedRecord(candidate, rejectedAt, expiresAt) {
-  const rawPaths = candidate.paths || (candidate.path && candidate.sha ? [{ path: candidate.path, sha: candidate.sha }] : []);
+  const rawPaths = candidate.paths || (candidate.path && candidate.sha
+    ? [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: candidate.kind || "html" }]
+    : []);
   return {
-    pathShas: normalizePathShas(rawPaths),
+    pathShas: normalizePathShas(rawPaths.map((item) => (item ? { ...item, kind: item.kind || "html" } : item))),
     rejectedAt,
     expiresAt,
   };
 }
 
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.length > 0;
+}
+
+function evidenceLookupKey(filePath, engine, kind) {
+  return JSON.stringify([filePath, engine, kind]);
+}
+
+function exactEvidenceKey(filePath, sha, engine, kind) {
+  return JSON.stringify([filePath, sha, engine, kind]);
+}
+
 function normalizePathShas(entries) {
-  const byPath = new Map();
+  const byEvidence = new Map();
   for (const item of entries || []) {
-    if (item?.path && item?.sha) {
-      byPath.set(item.path, item.sha);
+    if (isNonEmptyString(item?.path) && isNonEmptyString(item?.sha) && isNonEmptyString(item?.engine) && isNonEmptyString(item?.kind)) {
+      byEvidence.set(evidenceLookupKey(item.path, item.engine, item.kind), {
+        path: item.path,
+        sha: item.sha,
+        engine: item.engine,
+        kind: item.kind,
+      });
     }
   }
-  return [...byPath.entries()]
-    .sort(([left], [right]) => compareStrings(left, right))
-    .map(([filePath, sha]) => ({ path: filePath, sha }));
+  return [...byEvidence.values()].sort((left, right) => (
+    compareStrings(left.path, right.path)
+    || compareStrings(left.engine, right.engine)
+    || compareStrings(left.kind, right.kind)
+    || compareStrings(left.sha, right.sha)
+  ));
 }
 
 function isExpired(record, currentMs) {
@@ -237,13 +260,28 @@ function isRejectedCacheHit(record, matchedPaths, currentMs) {
   if (!record || isExpired(record, currentMs) || !matchedPaths?.length) {
     return false;
   }
-  const cachedByPath = new Map((record.pathShas || []).map((entry) => [entry.path, entry.sha]));
-  return matchedPaths.every((entry) => entry?.path && entry?.sha && cachedByPath.get(entry.path) === entry.sha);
+  const cachedEvidence = new Set();
+  for (const entry of record.pathShas || []) {
+    if (isNonEmptyString(entry?.path) && isNonEmptyString(entry?.sha) && isNonEmptyString(entry?.engine) && isNonEmptyString(entry?.kind)) {
+      cachedEvidence.add(exactEvidenceKey(entry.path, entry.sha, entry.engine, entry.kind));
+    }
+  }
+  if (cachedEvidence.size === 0) {
+    return false;
+  }
+  return matchedPaths.every((entry) => {
+    const kind = entry?.kind || "html";
+    return isNonEmptyString(entry?.path)
+      && isNonEmptyString(entry?.sha)
+      && isNonEmptyString(entry?.engine)
+      && isNonEmptyString(kind)
+      && cachedEvidence.has(exactEvidenceKey(entry.path, entry.sha, entry.engine, kind));
+  });
 }
 
 function pruneRejectedCache(cache, existingKeys, currentMs, maxEntries) {
   for (const [key, record] of [...cache.entries()]) {
-    if (existingKeys.has(key) || isExpired(record, currentMs)) {
+    if (existingKeys.has(key) || isExpired(record, currentMs) || !(record?.pathShas?.length > 0)) {
       cache.delete(key);
     }
   }
@@ -283,31 +321,37 @@ async function inspectCandidate(candidate) {
   let hasSecondaryProbe = false;
   let hasIncompleteObservation = false;
   let notFoundError = null;
+  const blobContentBySha = new Map();
 
   for (const location of locations) {
-    if (!location?.path || !location?.sha) {
+    if (!location?.path || !location?.sha || !location?.engine) {
       hasIncompleteObservation = true;
       continue;
     }
     const repoPath = `/repos/${encodeURIComponent(candidate.owner)}/${encodeURIComponent(candidate.name)}`;
-    let blob;
-    try {
-      blob = await githubRequest(`${repoPath}/git/blobs/${location.sha}`);
-    } catch (error) {
-      if (error?.status === 404) {
+    let content = blobContentBySha.get(location.sha);
+    if (content === undefined) {
+      let blob;
+      try {
+        blob = await githubRequest(`${repoPath}/git/blobs/${location.sha}`);
+      } catch (error) {
+        if (error?.status === 404) {
+          hasIncompleteObservation = true;
+          notFoundError = error;
+          continue;
+        }
+        throw error;
+      }
+      if (typeof blob?.content !== "string") {
         hasIncompleteObservation = true;
-        notFoundError = error;
         continue;
       }
-      throw error;
-    }
-    if (typeof blob?.content !== "string") {
-      hasIncompleteObservation = true;
-      continue;
+      content = Buffer.from(blob.content, blob.encoding || "base64").toString("utf8");
+      blobContentBySha.set(location.sha, content);
     }
     inspectedCount += 1;
-    const content = Buffer.from(blob.content, blob.encoding || "base64").toString("utf8");
-    if (location.kind !== "main") {
+    const kind = location.kind || "html";
+    if (kind !== "main") {
       if (looksLikeRpgMakerEntry(content, location.engine)) {
         return { status: "matched", entry: { html: content, path: location.path, engine: location.engine } };
       }
