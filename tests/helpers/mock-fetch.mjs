@@ -14,9 +14,49 @@ let pages = fixture.pages === false
   : (fixture.pages && typeof fixture.pages === "object"
     ? structuredClone(fixture.pages)
     : { source: { branch: "main", path: "/" } });
+let currentRepo = {
+  id: 1001,
+  name: "Alice-game",
+  html_url: "https://github.com/WebRPG-org/Alice-game",
+  default_branch: "main",
+  fork: false,
+  size: 10,
+  ...fixture.repo,
+};
 const orgRepos = fixture.orgRepos || [];
 const deletedRepos = new Set();
 const apiResponses = (fixture.apiResponses || []).map((rule) => ({ ...rule, responses: [...(rule.responses || [])] }));
+const concurrentMutations = (fixture.concurrentMutations || (fixture.concurrentMutation ? [fixture.concurrentMutation] : [])).map((m) => ({
+  ...m,
+  hits: 0,
+  applied: false,
+}));
+
+function maybeApplyConcurrentMutations(url, method, pathname) {
+  for (const mutation of concurrentMutations) {
+    if (mutation.applied) continue;
+    const pathMatches = mutation.exactPath
+      ? pathname === mutation.exactPath
+      : (url.includes(mutation.match) || pathname.includes(mutation.match));
+    const methodMatches = !mutation.method || mutation.method.toUpperCase() === method.toUpperCase();
+    if (!pathMatches || !methodMatches) continue;
+    mutation.hits += 1;
+    if (mutation.hits < (mutation.onHit ?? 1)) continue;
+    mutation.applied = true;
+    const apply = () => {
+      if (mutation.setHead !== undefined) head = mutation.setHead;
+      if (mutation.setPages !== undefined) pages = structuredClone(mutation.setPages);
+      if (mutation.setRepo !== undefined) currentRepo = { ...currentRepo, ...mutation.setRepo };
+      if (mutation.clearDeletedRepo) deletedRepos.delete(mutation.clearDeletedRepo);
+    };
+    if (mutation.delayMs > 0) {
+      const timer = setTimeout(apply, mutation.delayMs);
+      timer.unref?.();
+    } else {
+      apply();
+    }
+  }
+}
 
 function blobSha(content) {
   return crypto.createHash("sha1").update(`blob ${Buffer.byteLength(content)}\0`).update(content).digest("hex");
@@ -117,7 +157,7 @@ async function executeRequest(url, parsed, method, pathname, body) {
   if (/^\/repos\/[^/]+\/[^/]+$/.test(pathname)) {
     if (deletedRepos.has(pathname)) return response({ message: "Not Found" }, 404);
     const repo = orgRepos.find((item) => item.name === pathname.split("/").at(-1));
-    return response(repo || { id: 1001, name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: false, size: 10, ...fixture.repo });
+    return response(repo || currentRepo);
   }
   throw new Error(`Unexpected request: ${method} ${url}`);
 }
@@ -135,6 +175,7 @@ globalThis.fetch = async (url, options = {}) => {
   ));
   if (matchedRule) {
     const next = matchedRule.responses.length > 1 || !matchedRule.sticky ? matchedRule.responses.shift() : matchedRule.responses[0];
+    maybeApplyConcurrentMutations(url, method, pathname);
     if (next.networkError) throw new Error(next.message || "simulated network error");
     if (next.bodyError) {
       return {
@@ -154,6 +195,7 @@ globalThis.fetch = async (url, options = {}) => {
   );
   if (matchesFailure && !fixture.failRequestAfterExecute) {
     failRequestHits += 1;
+    maybeApplyConcurrentMutations(url, method, pathname);
     if (fixture.failRequestNetworkError) {
       throw new Error(fixture.failRequestMessage || "simulated network error");
     }
@@ -168,6 +210,7 @@ globalThis.fetch = async (url, options = {}) => {
     return response({ message: fixture.failRequestMessage || "Simulated API failure" }, fixture.failRequestStatus || 404, fixture.failRequestHeaders || {});
   }
   const res = await executeRequest(url, parsed, method, pathname, body);
+  maybeApplyConcurrentMutations(url, method, pathname);
   if (matchesFailure && fixture.failRequestAfterExecute) {
     failRequestHits += 1;
     if (fixture.failRequestNetworkError) {
@@ -188,5 +231,13 @@ globalThis.fetch = async (url, options = {}) => {
 
 process.on("exit", () => {
   const files = Object.fromEntries((trees.get(commits.get(head)) || initialFiles).map((item) => [item.path, blobs.get(item.sha)]));
-  fs.writeFileSync(process.env.TEST_SNAPSHOT, JSON.stringify({ files, requests, orgRepos }));
+  fs.writeFileSync(process.env.TEST_SNAPSHOT, JSON.stringify({
+    files,
+    requests,
+    orgRepos,
+    head,
+    pages,
+    deletedRepos: [...deletedRepos],
+    repo: currentRepo,
+  }));
 });
