@@ -16915,7 +16915,6 @@
     "discoveredAt": "2026-12-29T14:40:22.272Z",
     "source": "github-code-search",
     "sourcePath": "games/in_stars_and_time.html",
-    "plannedForkName": "dihtachi24-assets",
     "checkedAt": "2026-12-29T14:50:17.486Z",
     "forkName": "dihtachi24-assets",
     "invalidReason": "Repository has 717 HTML files, exceeding the 500 file limit."
