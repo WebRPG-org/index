@@ -21,11 +21,11 @@ function replaceRegion(html, first, last, replacement) {
   return {html:html.slice(0,a)+replacement+html.slice(b+last.length),found:true};
 }
 function icon(paths) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths+'"/></svg>';
+  return '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="'+paths+'"/></svg>';
 }
 const HOME_ICON=icon("M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z");
 const DETAIL_ICON=icon("M12 6c-2.4-2-5.2-2.5-9-1v15c3-1.3 6.2-.9 9 1 2.8-1.9 6-2.3 9-1V5c-3.8-1.5-6.6-1-9 1Zm0 0v15");
-const FULL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="wr-fs-enter" d="M4 9V4h5m6 0h5v5M20 15v5h-5M9 20H4v-5"/><path class="wr-fs-exit" d="M9 4v5H4m11-5v5h5M20 15h5v5M4 15h5v5"/></svg>';
+const FULL_ICON='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="wr-fs-enter" d="M4 9V4h5m6 0h5v5M20 15v5h-5M9 20H4v-5"/><path class="wr-fs-exit" d="M9 4v5H4m11-5v5h5M20 15h5v5M4 15h5v5"/></svg>';
 const ROTATE_ICON=icon("M7.1 3.5h9.8a2.1 2.1 0 0 1 2.1 2.1v12.8a2.1 2.1 0 0 1-2.1 2.1H7.1A2.1 2.1 0 0 1 5 18.4V5.6A2.1 2.1 0 0 1 7.1 3.5Z M4 8a8.5 8.5 0 0 1 15-2 M19 6V2.6 M19 6h-3");
 const PAD_ICON=icon("M7 8h10a4.2 4.2 0 0 1 4 3.4l1 5.4a2.3 2.3 0 0 1-3.5 2.3l-2.7-1.8H8.2l-2.7 1.8A2.3 2.3 0 0 1 2 16.8l1-5.4A4.2 4.2 0 0 1 7 8Z M7.5 11.5v5 M5 14h5 M16 12h.01 M18.5 14.5h.01");
 function actionIcon(id, iconSvg, label, mobile = false) {
@@ -84,7 +84,9 @@ function cspBlocksInlineScripts(html) {
   return false;
 }
 function buildShellLoader() {
-  return '<script>(function(){function l(){var d=document;if(d.getElementById("webrpg-shell-css"))return;'+
+  return '<script>(function(){var d=document,sh=d.getElementById("webrpg-shell");'+
+    'if(sh)sh.hidden=true;try{if(d.readyState==="loading")d.write("<template>");}catch(e){}'+
+    'function l(){if(d.getElementById("webrpg-shell-css"))return;'+
     'var c=d.createElement("link");c.id="webrpg-shell-css";c.rel="stylesheet";'+
     'c.href="'+SHELL_CSS_URL+'";c.onload=function(){var sh=d.getElementById("webrpg-shell");'+
     'if(sh){sh.hidden=false;var im=sh.querySelector(".wr-logo img");'+
@@ -95,13 +97,14 @@ function buildShellLoader() {
     'if(d.getElementById("webrpg-shell-js"))return;var s=d.createElement("script");'+
     's.id="webrpg-shell-js";s.src="'+SHELL_JS_URL+'";s.async=true;'+
     '(d.body||d.documentElement).appendChild(s);};(d.head||d.documentElement).appendChild(c);}'+
-    'if(document.readyState==="complete"){setTimeout(l,0);}'+
-    'else{window.addEventListener("load",function(){setTimeout(l,0);},{once:true});}})();</script>';
+    'if(d.readyState==="complete"){setTimeout(l,0);}'+
+    'else{window.addEventListener("load",function(){setTimeout(l,0);},{once:true});}})();</script>'+
+    '<script src="'+SHELL_JS_URL+'" defer></script></template>';
 }
 function buildShell({ title, gameSlug, instanceId, detailLocale, useExternalFallback = false }) {
   const detail = gameSlug && SLUG.test(gameSlug)
     ? navLink("https://webrpg.org/"+detailLocale+"/game/"+encodeURIComponent(gameSlug)+"/",DETAIL_ICON,"Game details","detail") : "";
-  return '<details id="webrpg-shell"'+(useExternalFallback?'':' hidden')+
+  return '<details id="webrpg-shell"'+
     ' data-phase="intro" data-menu-direction="down" data-logo-error="true"'+
     ' data-game="'+escapeHtml(gameSlug||"")+'" data-instance="'+escapeHtml(instanceId||"")+'"'+
     '>'+
@@ -132,7 +135,7 @@ export function injectGameShell(html, { entry, match = null } = {}) {
   const useExternalFallback=cspBlocksInlineScripts(html);
   const headBlock=SHELL_HEAD_START+nl+(useExternalFallback
     ? '<link rel="stylesheet" href="'+SHELL_CSS_URL+'">'
-    : '<noscript><style>#webrpg-shell[hidden]{display:block}</style><link rel="stylesheet" href="'+SHELL_CSS_URL+'"></noscript>'
+    : '<noscript><link rel="stylesheet" href="'+SHELL_CSS_URL+'"></noscript>'
   )+nl+SHELL_HEAD_END;
   const bodyBlock=SHELL_BODY_START+nl+buildShell({
     title,gameSlug:slug,instanceId:entry?.id||"",detailLocale,useExternalFallback,

@@ -15,12 +15,15 @@ test("injects one no-framework shell before the original game DOM",()=>{
   assert.match(r.html,/data-game="narcissu" data-instance="owner-game"/);
   assert.doesNotMatch(r.html, /<details id="webrpg-shell"[^>]*style=/);
   assert.match(r.html,/https:\/\/webrpg\.org\/ja\/game\/narcissu\//);
-  assert.match(r.html,/<details id="webrpg-shell" hidden data-phase="intro" data-menu-direction="down" data-logo-error="true"/);
+  assert.match(r.html,/<details id="webrpg-shell" data-phase="intro" data-menu-direction="down" data-logo-error="true"/);
+  assert.doesNotMatch(r.html,/<details id="webrpg-shell"[^>]*\bhidden\b/);
   assert.doesNotMatch(r.html,/<img\b[^>]*\ssrc="/);
   assert.match(r.html,/<img data-wr-src="https:\/\/webrpg\.org\/assets\/logo\.png" alt="" decoding="async">/);
-  assert.doesNotMatch(r.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<style\b/);
+  assert.doesNotMatch(r.html,/<style\b/);
   assert.doesNotMatch(r.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<link\b[^>]*rel="stylesheet"/);
-  assert.doesNotMatch(r.html,/<script\b[^>]*\bsrc="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
+  assert.match(r.html,/if\(sh\)sh\.hidden=true;/);
+  assert.match(r.html,/d\.write\("<template>"\)/);
+  assert.match(r.html,/<\/script><script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script><\/template>/);
   assert.match(r.html,/c\.href="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.css"/);
   assert.match(r.html,/s\.src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js"/);
   assert.match(r.html,/im\.src=im\.dataset\.wrSrc/);
@@ -80,10 +83,12 @@ test("upgrades legacy blocking, defer, and cloak-style shell blocks in place",()
  for (const legacyScript of [
    '<script src="'+SHELL_JS_URL+'"></script>',
    '<script src="'+SHELL_JS_URL+'" defer></script>',
+   '<script>(function(){/* prior inline-only loader */})();</script>',
  ]) {
    const legacy=a.html
      .replace(headSection,SHELL_HEAD_START+'\n<link rel="stylesheet" href="'+SHELL_CSS_URL+'">\n'+SHELL_HEAD_END)
-     .replace(bodySection,bodySection.replace(/<script>\(function\(\)\{[\s\S]*?<\/script>/,legacyScript));
+     .replace('<details id="webrpg-shell" ','<details id="webrpg-shell" hidden ')
+     .replace(bodySection,bodySection.replace(/<script>\(function\(\)\{[\s\S]*?<\/template>/,legacyScript));
    assert.notEqual(legacy,a.html);
    const upgraded=injectGameShell(legacy,{entry,match});
    assert.equal(upgraded.status,"enhanced");
@@ -121,8 +126,9 @@ test("respects CSP3 nonce/strict-dynamic override and keeps post-load loader whe
  const permissiveMeta='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; style-src \'self\' https://cdn.jsdelivr.net">';
  const rPermissive=injectGameShell(raw.replace("<head>","<head>"+permissiveMeta),{entry,match});
  assert.match(rPermissive.html,/<script>\(function/);
- assert.match(rPermissive.html,/<details id="webrpg-shell" hidden /);
- assert.doesNotMatch(rPermissive.html.replace(/<noscript>[\s\S]*?<\/noscript>/g,""),/<style\b/);
+ assert.doesNotMatch(rPermissive.html,/<details id="webrpg-shell"[^>]*\bhidden\b/);
+ assert.match(rPermissive.html,/<\/script><script src="https:\/\/cdn\.jsdelivr\.net\/gh\/WebRPG-org\/toolkit@v1\.1\.0\/shell\.js" defer><\/script><\/template>/);
+ assert.doesNotMatch(rPermissive.html,/<style\b/);
 
  const commentedCsp='<!-- <meta http-equiv="Content-Security-Policy" content="default-src \'self\'"> -->';
  const rCommented=injectGameShell(raw.replace("<head>","<head>"+commentedCsp),{entry,match});
