@@ -1072,6 +1072,189 @@ test("legacy path-only negative-cache entries without engine or kind are treated
   assert.equal(second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 0);
 });
 
+test("19/20 physical-path boundary admits MZ interpretation for an already-admitted path without dropping or negative-caching", async (t) => {
+  const mzOnlyHtml = "<!doctype html><html><head><title>MZ Boundary Game</title></head><body><!-- rpg_core.js rmmz_core.js --><script src=\"js/main.js\"></script></body></html>";
+  const nonGameHtml = "<!doctype html><html><head><title>Docs</title></head><body>rpg_core.js</body></html>";
+
+  for (const distinctCount of [19, 20]) {
+    const w = await workspace(t, []);
+    const blobs = { mz1: mzOnlyHtml };
+    const mvItems = [searchItem("Bob", `mz-${distinctCount}`, "mz1", "index.html")];
+    for (let i = 1; i < distinctCount; i += 1) {
+      const sha = `doc${i}`;
+      blobs[sha] = nonGameHtml;
+      mvItems.push(searchItem("Bob", `mz-${distinctCount}`, sha, `docs/p${String(i).padStart(2, "0")}.html`));
+    }
+
+    const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+      blobs,
+      searchResults: {
+        "rpg_core.js extension:html": mvItems,
+        "rmmz_core.js extension:html": [searchItem("Bob", `mz-${distinctCount}`, "mz1", "index.html")],
+      },
+    });
+
+    const blobRequests = first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/"));
+    assert.equal(blobRequests.length, distinctCount, `distinctCount=${distinctCount} should fetch each distinct SHA once`);
+    assert.equal(blobRequests.filter((item) => item.pathname.endsWith("/mz1")).length, 1);
+
+    const list = await w.read("list.json");
+    assert.equal(list.length, 1, `distinctCount=${distinctCount} should index the MZ game`);
+    assert.equal(list[0].owner, "Bob");
+    assert.equal(list[0].name, `mz-${distinctCount}`);
+    assert.equal(list[0].engine, "RPG Maker MZ");
+    assert.equal(list[0].sourcePath, "index.html");
+    assert.deepEqual(await w.read("rejected-candidates.json"), {});
+  }
+});
+
+test("20-path non-game caches all interpretations for repeat runs while >20 physical paths never persist confirmed negative", async (t) => {
+  const nonGameHtml = "<!doctype html><html><head><title>Docs</title></head><body>rpg_core.js rmmz_core.js</body></html>";
+  const w = await workspace(t, []);
+
+  const blobs = {};
+  const exact20Mv = [];
+  const over20Mv = [];
+  for (let i = 0; i < 20; i += 1) {
+    const filePath = i === 0 ? "index.html" : `docs/p${String(i).padStart(2, "0")}.html`;
+    const exactSha = `e${i}`;
+    const overSha = `o${i}`;
+    blobs[exactSha] = nonGameHtml;
+    blobs[overSha] = nonGameHtml;
+    exact20Mv.push(searchItem("Alice", "exact-20", exactSha, filePath));
+    over20Mv.push(searchItem("Carol", "over-20", overSha, filePath));
+  }
+  blobs.extra21 = nonGameHtml;
+  blobs.exactExtra21 = nonGameHtml;
+
+  // Run 1: Alice/exact-20 has 20 distinct physical paths (21 interpretations with MZ on index.html);
+  // Carol/over-20 has 21 distinct physical paths (20 MV + 21st distinct MZ path).
+  const first = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-01T00:00:00.000Z" }, {
+    blobs,
+    searchResults: {
+      "rpg_core.js extension:html": [...exact20Mv, ...over20Mv],
+      "rmmz_core.js extension:html": [
+        searchItem("Alice", "exact-20", "e0", "index.html"),
+        searchItem("Carol", "over-20", "extra21", "extra/page21.html"),
+      ],
+    },
+  });
+  // 20 blobs for Alice/exact-20 (e0 memoized across MV+MZ) + 20 blobs for Carol/over-20 (21st path discarded).
+  assert.equal(first.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/")).length, 40);
+  assert.deepEqual(await w.read("list.json"), []);
+
+  const cacheAfterRun1 = await w.read("rejected-candidates.json");
+  assert.deepEqual(Object.keys(cacheAfterRun1), ["alice/exact-20"]);
+  assert.equal(cacheAfterRun1["alice/exact-20"].pathShas.length, 21);
+  assert.equal(cacheAfterRun1["carol/over-20"], undefined);
+
+  // Run 2 (repeat within TTL): Alice/exact-20 is skipped with 0 blob fetches; Carol/over-20 is still re-inspected.
+  const second = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-02T00:00:00.000Z" }, {
+    blobs,
+    searchResults: {
+      "rpg_core.js extension:html": [...exact20Mv, ...over20Mv],
+      "rmmz_core.js extension:html": [
+        searchItem("Alice", "exact-20", "e0", "index.html"),
+        searchItem("Carol", "over-20", "extra21", "extra/page21.html"),
+      ],
+    },
+  });
+  const run2Blobs = second.snapshot.requests.filter((item) => item.pathname.includes("/git/blobs/"));
+  assert.equal(run2Blobs.filter((item) => item.pathname.includes("/Alice/exact-20/")).length, 0);
+  assert.equal(run2Blobs.filter((item) => item.pathname.includes("/Carol/over-20/")).length, 20);
+  assert.deepEqual(Object.keys(await w.read("rejected-candidates.json")), ["alice/exact-20"]);
+
+  // Run 3 (within TTL): Alice/exact-20 gains a 21st distinct physical path -> cache miss, re-inspected, stale cache cleared.
+  const third = await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-03T00:00:00.000Z" }, {
+    blobs,
+    searchResults: {
+      "rpg_core.js extension:html": [...exact20Mv, searchItem("Alice", "exact-20", "exactExtra21", "extra/new21.html")],
+      "rmmz_core.js extension:html": [searchItem("Alice", "exact-20", "e0", "index.html")],
+    },
+  });
+  assert.equal(third.snapshot.requests.filter((item) => item.pathname.includes("/Alice/exact-20/git/blobs/")).length, 20);
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
+test("pending-queue merging enforces 20 physical paths while admitting extra interpretations and preserving truncation", async (t) => {
+  const mzOnlyHtml = "<!doctype html><html><head><title>Queued MZ</title></head><body><!-- rpg_core.js rmmz_core.js --><script src=\"js/main.js\"></script></body></html>";
+  const mvGameHtml = gameFiles()["index.html"];
+  const nonGameHtml = "<!doctype html><html><head><title>Docs</title></head><body>rpg_core.js</body></html>";
+  const w = await workspace(t, []);
+
+  const blobs = { qmz0: mzOnlyHtml, qmv20: mvGameHtml };
+  const queuedBobPaths = [{ path: "index.html", sha: "qmz0", engine: "RPG Maker MV", kind: "html" }];
+  for (let i = 1; i < 20; i += 1) {
+    const sha = `bob${i}`;
+    blobs[sha] = nonGameHtml;
+    queuedBobPaths.push({ path: `docs/p${String(i).padStart(2, "0")}.html`, sha, engine: "RPG Maker MV", kind: "html" });
+  }
+
+  // Carol has 19 distinct physical paths but 20 interpretations (p01.html has both MV and MZ).
+  const queuedCarolPaths = [];
+  for (let i = 1; i <= 19; i += 1) {
+    const sha = `carol${i}`;
+    blobs[sha] = nonGameHtml;
+    queuedCarolPaths.push({ path: `docs/p${String(i).padStart(2, "0")}.html`, sha, engine: "RPG Maker MV", kind: "html" });
+  }
+  queuedCarolPaths.push({ path: "docs/p01.html", sha: "carol1", engine: "RPG Maker MZ", kind: "html" });
+
+  // Dave has 20 distinct non-game MV paths; discovering a 21st distinct path must mark pathsTruncated in the queue.
+  const queuedDavePaths = [];
+  for (let i = 0; i < 20; i += 1) {
+    const sha = `dave${i}`;
+    blobs[sha] = nonGameHtml;
+    queuedDavePaths.push({ path: `docs/p${String(i).padStart(2, "0")}.html`, sha, engine: "RPG Maker MV", kind: "html" });
+  }
+  blobs.daveExtra = nonGameHtml;
+
+  await w.write("candidate-queue.json", [
+    { owner: "Bob", name: "queued-20-mz", repo: "https://github.com/Bob/queued-20-mz", discoveredAt: "2026-01-01T00:00:00.000Z", paths: queuedBobPaths },
+    { owner: "Carol", name: "queued-19-plus-mz", repo: "https://github.com/Carol/queued-19-plus-mz", discoveredAt: "2026-01-01T00:00:00.000Z", paths: queuedCarolPaths },
+    { owner: "Dave", name: "queued-20-truncated", repo: "https://github.com/Dave/queued-20-truncated", discoveredAt: "2026-01-01T00:00:00.000Z", paths: queuedDavePaths },
+  ]);
+
+  // Run 1 (MAX_CANDIDATES_PER_RUN=2): inspects Bob and Carol, defers Dave in candidate-queue.json with pathsTruncated=true.
+  await w.run("index-github-rpgmaker-repos.mjs", {
+    INDEX_NOW: "2026-01-02T00:00:00.000Z",
+    MAX_CANDIDATES_PER_RUN: "2",
+  }, {
+    blobs,
+    searchResults: {
+      "rpg_core.js extension:html": [
+        searchItem("Carol", "queued-19-plus-mz", "qmv20", "game/index.html"),
+        searchItem("Dave", "queued-20-truncated", "daveExtra", "extra/page21.html"),
+      ],
+      "rmmz_core.js extension:html": [
+        searchItem("Bob", "queued-20-mz", "qmz0", "index.html"),
+      ],
+    },
+  });
+
+  const listAfterRun1 = await w.read("list.json");
+  assert.deepEqual(
+    listAfterRun1.map((item) => ({ owner: item.owner, engine: item.engine, sourcePath: item.sourcePath })).sort((a, b) => a.owner.localeCompare(b.owner)),
+    [
+      { owner: "Bob", engine: "RPG Maker MZ", sourcePath: "index.html" },
+      { owner: "Carol", engine: "RPG Maker MV", sourcePath: "game/index.html" },
+    ],
+  );
+  const remainingQueue = await w.read("candidate-queue.json");
+  assert.equal(remainingQueue.length, 1);
+  assert.equal(remainingQueue[0].owner, "Dave");
+  assert.equal(remainingQueue[0].paths.length, 20);
+  assert.equal(remainingQueue[0].pathsTruncated, true);
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+
+  // Run 2: drains Dave from candidate-queue.json with no new search matches; truncated candidate must NOT persist confirmed negative.
+  await w.run("index-github-rpgmaker-repos.mjs", { INDEX_NOW: "2026-01-03T00:00:00.000Z" }, {
+    blobs,
+    searchResults: {},
+  });
+  assert.deepEqual(await w.read("candidate-queue.json"), []);
+  assert.deepEqual(await w.read("rejected-candidates.json"), {});
+});
+
 test("incomplete search discovery persists page-1 candidates across bare-remote runners without writing negative cache", async (t) => {
   const workflowText = await fs.readFile(path.join(root, ".github/workflows/index-github-rpgmaker-repos.yml"), "utf8");
   const persistMatch = workflowText.match(

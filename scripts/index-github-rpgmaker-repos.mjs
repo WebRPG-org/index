@@ -20,6 +20,7 @@ const rejectedPath = process.env.REJECTED_CANDIDATES_PATH || "rejected-candidate
 const rejectedCacheTtlDays = parsePositiveInt(process.env.REJECTED_CACHE_TTL_DAYS || "30");
 const rejectedCacheMaxEntries = parsePositiveInt(process.env.REJECTED_CACHE_MAX_ENTRIES || "5000");
 const candidateLimit = parsePositiveInt(process.env.MAX_CANDIDATES_PER_RUN || "32");
+const maxCandidatePhysicalPaths = 20;
 const skipOrg = process.env.SKIP_ORG || "WebRPG-org";
 const nowDate = parseNow(process.env.INDEX_NOW);
 const nowMs = nowDate.getTime();
@@ -73,11 +74,7 @@ try {
           discovered.set(repoKey, { owner: repo.owner.login, name: repo.name, repo: repo.html_url, discoveredAt: now, paths: [] });
         }
         const match = discovered.get(repoKey);
-        const previous = match.paths.find((entry) => entry.path === item.path && entry.engine === engine && (entry.kind || "html") === kind);
-        if (previous) Object.assign(previous, { sha: item.sha, engine, kind });
-        if (match.paths.length < 20 && !previous) {
-          match.paths.push({ path: item.path, sha: item.sha, engine, kind });
-        }
+        mergeCandidatePath(match, { path: item.path, sha: item.sha, engine, kind }, maxCandidatePhysicalPaths);
       }
 
       if (items.length < searchPerPage) {
@@ -89,7 +86,7 @@ try {
   }
 } finally {
   for (const [repoKey, match] of discovered) {
-    if (!candidates.has(repoKey) && isRejectedCacheHit(rejectedCache.get(repoKey), match.paths, nowMs)) {
+    if (!candidates.has(repoKey) && !match.pathsTruncated && isRejectedCacheHit(rejectedCache.get(repoKey), match.paths, nowMs)) {
       skippedRejectedCount += 1;
       continue;
     }
@@ -98,13 +95,11 @@ try {
     } else {
       const candidate = candidates.get(repoKey);
       candidate.paths ||= [{ path: candidate.path, sha: candidate.sha, engine: candidate.engine, kind: candidate.kind || "html" }];
+      if (match.pathsTruncated) {
+        candidate.pathsTruncated = true;
+      }
       for (const item of match.paths) {
-        const itemKind = item.kind || "html";
-        const previous = candidate.paths.find((entry) => entry.path === item.path && entry.engine === item.engine && (entry.kind || "html") === itemKind);
-        if (previous) Object.assign(previous, { sha: item.sha, engine: item.engine, kind: itemKind });
-        if (candidate.paths.length < 20 && !previous) {
-          candidate.paths.push({ path: item.path, sha: item.sha, engine: item.engine, kind: itemKind });
-        }
+        mergeCandidatePath(candidate, item, maxCandidatePhysicalPaths);
       }
     }
   }
@@ -221,6 +216,33 @@ function makeRejectedRecord(candidate, rejectedAt, expiresAt) {
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.length > 0;
+}
+
+function mergeCandidatePath(target, item, maxPhysicalPaths = maxCandidatePhysicalPaths) {
+  const kind = item?.kind || "html";
+  if (!isNonEmptyString(item?.path)) {
+    target.pathsTruncated = true;
+    return false;
+  }
+  const previous = target.paths.find(
+    (entry) => entry.path === item.path && entry.engine === item.engine && (entry.kind || "html") === kind,
+  );
+  if (previous) {
+    Object.assign(previous, { sha: item.sha, engine: item.engine, kind });
+    return true;
+  }
+  const distinctPaths = new Set();
+  for (const entry of target.paths) {
+    if (isNonEmptyString(entry?.path)) {
+      distinctPaths.add(entry.path);
+    }
+  }
+  if (distinctPaths.has(item.path) || distinctPaths.size < maxPhysicalPaths) {
+    target.paths.push({ path: item.path, sha: item.sha, engine: item.engine, kind });
+    return true;
+  }
+  target.pathsTruncated = true;
+  return false;
 }
 
 function evidenceLookupKey(filePath, engine, kind) {
@@ -405,7 +427,7 @@ async function inspectCandidate(candidate) {
   if (notFoundError) {
     throw notFoundError;
   }
-  if (inspectedCount === 0 || hasIncompleteObservation) {
+  if (inspectedCount === 0 || hasIncompleteObservation || candidate.pathsTruncated) {
     return { status: "incomplete", entry: null };
   }
   if (hasSecondaryProbe) {
