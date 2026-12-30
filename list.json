@@ -1423,6 +1423,19 @@
     "reachabilityDetail": "https://webrpg.org/kotpot197-FuranToZaininNoSima/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "4z4rv-39lrp",
+    "title": "負け確RPG",
+    "repo": "https://github.com/4Z4rv/39LRP",
+    "owner": "4Z4rv",
+    "name": "39LRP",
+    "engine": "RPG Maker MZ",
+    "status": "indexed",
+    "discoveredAt": "2026-12-30T14:50:23.822Z",
+    "source": "github-code-search",
+    "sourcePath": "makekaku-rpg/index.html",
+    "plannedForkName": "4Z4rv-39LRP"
+  },
+  {
     "id": "lzk716088-beneath-the-snow",
     "title": "覆雪之下",
     "repo": "https://github.com/lzk716088/beneath-the-snow",
