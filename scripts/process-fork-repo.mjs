@@ -998,7 +998,10 @@ async function updateBranchRef(branch, targetSha, { force = false } = {}) {
     },
     ok: [200],
     reconcile: async () => {
-      const current = await githubRequest(readRefPath);
+      const current = await githubRequest(readRefPath, { ok: [200, 404] });
+      if (current?.status === 404) {
+        return { applied: false, diagnostic: "observation returned HTTP 404" };
+      }
       if (current?.object?.sha === targetSha) {
         return { applied: true, data: current };
       }
@@ -1009,6 +1012,42 @@ async function updateBranchRef(branch, targetSha, { force = false } = {}) {
 
 async function resetForkToSource(branch, sourceHeadSha) {
   await updateBranchRef(branch, sourceHeadSha, { force: true });
+}
+
+function sanitizeDiagnostic(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+}
+
+function formatObservationDiagnostic(error) {
+  if (error instanceof GitHubApiError) {
+    return `observation returned HTTP ${error.status}`;
+  }
+  const name = error?.name && error.name !== "Error" ? `${error.name}: ` : "";
+  const detail = sanitizeDiagnostic(error?.message || String(error));
+  return detail ? `observation failed (${name}${detail})` : "observation failed";
+}
+
+async function runReconcile(reconcile, context) {
+  try {
+    const outcome = await reconcile(context);
+    if (outcome?.applied) {
+      return { applied: true, data: outcome.data, diagnostic: null };
+    }
+    return {
+      applied: false,
+      data: undefined,
+      diagnostic: outcome?.diagnostic ? sanitizeDiagnostic(outcome.diagnostic) : null,
+    };
+  } catch (observationError) {
+    return {
+      applied: false,
+      data: undefined,
+      diagnostic: formatObservationDiagnostic(observationError),
+    };
+  }
 }
 
 async function githubRequest(apiPath, options = {}) {
@@ -1036,10 +1075,14 @@ async function githubRequest(apiPath, options = {}) {
     } catch (error) {
       const errorMessage = error?.message || String(error);
       if (reconcile) {
-        const outcome = await reconcile({ status: 0, message: errorMessage, error, attempt });
-        if (outcome?.applied) {
+        const outcome = await runReconcile(reconcile, { status: 0, message: errorMessage, error, attempt });
+        if (outcome.applied) {
           console.log(`[github-reconcile] ${method} ${apiPath} threw (${errorMessage.slice(0, 80)}) but remote state confirms write succeeded`);
           return outcome.data;
+        }
+        if (outcome.diagnostic) {
+          console.log(`[github-reconcile] ${method} ${apiPath} threw (${errorMessage.slice(0, 80)}) and verification was inconclusive (${outcome.diagnostic})`);
+          throw new Error(`${errorMessage} (reconciliation inconclusive: ${outcome.diagnostic})`, { cause: error });
         }
         throw error;
       }
@@ -1067,10 +1110,17 @@ async function githubRequest(apiPath, options = {}) {
     const isAmbiguous = isRetryableGitHubResponse(response.status, message);
 
     if (reconcile && isAmbiguous) {
-      const outcome = await reconcile({ status: response.status, message, attempt });
-      if (outcome?.applied) {
+      const outcome = await runReconcile(reconcile, { status: response.status, message, attempt });
+      if (outcome.applied) {
         console.log(`[github-reconcile] ${method} ${apiPath} returned HTTP ${response.status} but remote state confirms write succeeded`);
         return outcome.data;
+      }
+      if (outcome.diagnostic) {
+        console.log(`[github-reconcile] ${method} ${apiPath} returned HTTP ${response.status} and verification was inconclusive (${outcome.diagnostic})`);
+        const detail = message
+          ? `${message} (reconciliation inconclusive: ${outcome.diagnostic})`
+          : `reconciliation inconclusive: ${outcome.diagnostic}`;
+        throw new GitHubApiError(response.status, detail);
       }
       throw new GitHubApiError(response.status, message);
     }
