@@ -51909,6 +51909,105 @@
         "ja": "愉快なアルゴリズムアリーナの旅",
         "zh-Hans": "漫游愉悦的算法竞技场"
       }
+    },
+    "npc-musume-shabuzuke-senryaku": {
+      "aliases": {
+        "vi": [
+          "Chiến lược tẩm thuốc các cô NPC"
+        ]
+      },
+      "assessedAt": "2026-12-31",
+      "assessmentNote": "Title mismatch: the list.json entry is titled 負け確RPG after makekaku-rpg/index.html in the source repo 4Z4rv/39LRP (a collection repo whose README lists several rehosted games), but the deployed pagesUrl root actually plays a different build from the same repo, Amera-TheNpcSech: Japanese title art NPC娘シャブ漬け戦略 (Ver.2.0.0) with Vietnamese menus and dialogue (browser-tab title 'Chiến lược tẩm thuốc các cô NPC'). This review classifies the game actually playable at pagesUrl. The opening text states the game has no conventional story or combat; the protagonist enters a VR fantasy world and interacts with elaborately scripted NPCs in a castle town (guild, inn, chapel, magic shop, demon king's chamber, recollection room). Deployed data: 26 maps, 260 map events, about 1,135 map dialogue lines and about 3,197 common-event dialogue lines, quest-journal and teleport-item systems. Web playtest 2026-12-31: click to activate, Japanese title screen with Vietnamese menu (Từ đầu / Chơi tiếp / Tùy chọn), New Game shows Vietnamese control hints and premise text, then a town plaza opening with protagonist monologue; movement works, no errors. NSFW true: adult sexual content is present from the title screen and opening, and the premise involves drugging NPCs; a keyword scan of the Vietnamese dialogue confirms explicit sexual content throughout. Popularity 1: source repo has 0 stars and web search found no Steam/itch/media coverage of either title, so rating is left blank. English and Simplified Chinese titles are literal translations; no official equivalents found. Original author unknown; 4Z4rv appears to be a rehoster/translator, so no developer is credited.",
+      "assessmentSources": [
+        "https://github.com/4Z4rv/39LRP",
+        "https://webrpg.org/4Z4rv-39LRP/"
+      ],
+      "contentAdvisory": {
+        "nsfw": true,
+        "warnings": [
+          "explicit sexual content",
+          "drug theme (drugging NPCs)"
+        ]
+      },
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2026-12-31",
+        "sources": [
+          "https://github.com/4Z4rv/39LRP",
+          "https://webrpg.org/4Z4rv-39LRP/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/4Z4rv/39LRP"
+        }
+      ],
+      "instances": [
+        {
+          "id": "4z4rv-39lrp",
+          "languages": [
+            "vi"
+          ],
+          "notes": "Vietnamese version: Japanese title art (NPC娘シャブ漬け戦略, Ver.2.0.0) with Vietnamese menus and dialogue. Note the list.json entry title 負け確RPG comes from a different sub-game (makekaku-rpg/) in the same source collection repo; the deployed root plays this game.",
+          "nsfw": true,
+          "title": "Chiến lược tẩm thuốc các cô NPC",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "English and Simplified Chinese titles are literal translations; no official equivalents were found. The Japanese title is the original; this instance is a Vietnamese version.",
+          "overview": "NPC娘シャブ漬け戦略 (Ver.2.0.0) is an adult RPG Maker MV game. Its opening text states plainly that there is no conventional story or combat; instead, the protagonist enters a VR fantasy world whose NPCs are scripted in unusual detail, and how to enjoy the town is left to the player. The deployed build has 26 maps — castle town, adventurers' guild, inn, chapel, magic shop, demon king's chamber and a recollection room — with 260 map events, roughly 1,135 map dialogue lines and about 3,197 common-event dialogue lines, plus quest-journal and teleport-item systems. This instance is a Vietnamese version: Japanese title art with Vietnamese menus and dialogue. Web playtest (2026-12-31): after clicking to activate, the title screen loaded, New Game showed control hints and the premise, then opened on a town plaza; movement worked and there were no errors. Adult sexual content and a drug theme are present from the title screen onward.",
+          "summary": "An adult RPG Maker MV exploration game with no conventional story or combat: enter a VR fantasy castle town and interact with elaborately scripted NPCs."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "英語・簡体字中国語タイトルは直訳で、公式の対応訳名は見つからなかった。日本語タイトルが原題で、このインスタンスはベトナム語版。",
+          "overview": "『NPC娘シャブ漬け戦略』（Ver.2.0.0）は成人向けのRPGツクールMV作品である。冒頭の説明では、通常の物語も戦闘もないことが明言され、代わりに主人公はNPCが細部まで作り込まれたVRのファンタジー世界に入り、町の楽しみ方はプレイヤーに委ねられる。配信ビルドは城下町、冒険者ギルド、宿屋、礼拝堂、魔法屋、魔王の間、回想部屋などマップ26枚、マップイベント260件、台詞はマップ約1,135行・コモンイベント約3,197行で、クエストジャーナルや移動アイテムの仕組みも備える。このインスタンスはベトナム語版で、タイトル画像は日本語、メニューと台詞はベトナム語である。実測（2026-12-31）：クリックで有効化後タイトル画面に入り、ニューゲームで操作説明と前提が表示され、町の広場で開幕した。移動は正常でエラーはなかった。成人向けの性的内容と薬物のテーマはタイトル画面から存在する。",
+          "summary": "通常の物語も戦闘もない成人向けRPGツクールMV探索ゲーム。VRのファンタジー城下町で、作り込まれたNPCたちと交流する。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "英文与简体中文标题为直译，未找到官方对应译名；日文标题为原名，本实例为越南语版。",
+          "overview": "《NPC娘シャブ漬け戦略》（Ver.2.0.0）是一款成人向 RPG Maker MV 游戏。开场说明明确表示本作没有传统剧情与战斗；取而代之，主人公进入一个 NPC 脚本异常细致的 VR 奇幻世界，如何游玩这座城镇由玩家决定。部署版含 26 张地图——城下町、冒险者公会、旅馆、礼拜堂、魔法屋、魔王之间与回想房间——260 个地图事件、约 1,135 行地图对白与约 3,197 行公共事件对白，并有任务日志与传送道具系统。本实例为越南语版：标题图为日文，菜单与对白为越南语。实测（2026-12-31）：点击激活后进入标题画面，新游戏显示操作提示与前提说明，随后在城镇广场开场，移动正常、无报错。成人向性内容与药物主题从标题画面起即存在。",
+          "summary": "一款没有传统剧情与战斗的成人向 RPG Maker MV 探索游戏：进入 VR 奇幻城下町，与脚本细致的 NPC 互动。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/4Z4rv-39LRP/cover.png"
+      },
+      "originalTitle": "NPC娘シャブ漬け戦略",
+      "popularity": 1,
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "npc-musume-shabuzuke-senryaku",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "adventure"
+        ],
+        "mechanics": [
+          "exploration",
+          "npc-interaction",
+          "quests",
+          "recollection-mode"
+        ],
+        "themes": [
+          "fantasy"
+        ]
+      },
+      "translatedTitles": {
+        "en": "NPC Girl Shabu Addiction Strategy",
+        "zh-Hans": "NPC少女毒瘾战略"
+      }
     }
   }
 }

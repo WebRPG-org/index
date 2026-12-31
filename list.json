@@ -1447,7 +1447,14 @@
     "sourceRepo": "4Z4rv/39LRP",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "0b553a2c8ea6ba7ab8df099bd158b36f102c132b",
-    "processedHeadSha": "ba52770d8d724c172922e773eff90fc801380f33"
+    "processedHeadSha": "ba52770d8d724c172922e773eff90fc801380f33",
+    "meta": {
+      "gameSlug": "npc-musume-shabuzuke-senryaku",
+      "nsfw": true,
+      "playable": true,
+      "reviewedAt": "2026-12-31",
+      "reviewedSourceHeadSha": "0b553a2c8ea6ba7ab8df099bd158b36f102c132b"
+    }
   },
   {
     "id": "lzk716088-beneath-the-snow",
