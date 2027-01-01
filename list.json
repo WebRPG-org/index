@@ -367,7 +367,14 @@
     "sourceRepo": "lunaonlineplay/lunazhcn10903",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "4d1e7ef5dda267b7f6f975e18afda53e85b0acef",
-    "processedHeadSha": "b2e2bd92dbf0b2fccee054edb0cfedd1e879e2dc"
+    "processedHeadSha": "b2e2bd92dbf0b2fccee054edb0cfedd1e879e2dc",
+    "meta": {
+      "gameSlug": "the-misadventures-of-magical-girl-luna",
+      "nsfw": true,
+      "playable": true,
+      "reviewedAt": "2027-01-01",
+      "reviewedSourceHeadSha": "4d1e7ef5dda267b7f6f975e18afda53e85b0acef"
+    }
   },
   {
     "id": "chino-541-saikou-no-ramen-damashi",

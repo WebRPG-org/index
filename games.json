@@ -52008,6 +52008,128 @@
         "en": "NPC Girl Shabu Addiction Strategy",
         "zh-Hans": "NPC少女毒瘾战略"
       }
+    },
+    "the-misadventures-of-magical-girl-luna": {
+      "aliases": {
+        "en": [
+          "The Misadventures of Magical Girl Luna"
+        ],
+        "zh-Hant": [
+          "魔法少女露娜的劫難"
+        ]
+      },
+      "assessedAt": "2027-01-01",
+      "assessmentNote": "Steam lists this as The (mis)adventures of Magical Girl Luna (app 3413490), developed by なますて工房 and published by BOKIBOKI Games, with official Japanese title 魔法少女ルナの災難 and Simplified Chinese title 魔法少女露娜的劫难; the source repo lunaonlineplay/lunazhcn10903 describes this build as the official Chinese version Ver1.09.03 in a third-party web port. Steam describes a story-driven battle RPG emphasising combat and character interaction: Luna, raised by the witch Solaire in a world where magic and technology coexist, sets out on an adventure; features include dialogue-driven battles, post-defeat debriefing advice, collectibles, using picked-up items as weapons, and a casino with slots. Deployed data is substantial: 410 maps, 600 common events and about 14,592 common-event dialogue lines. Web playtest 2027-01-01: after clicking to activate and waiting about 3 minutes, a Simplified Chinese title screen appeared (新游戏/继续游戏/设置); New Game offered normal/easy modes, opened with Simplified Chinese dialogue with Luna's master, then a cave interrogation scene, and eventually reached an outdoor ruins map where movement worked; no errors. NSFW true: Steam's mature-content description cites sexual innuendo, sexualized restraint and non-consensual sexualized situations, and the opening itself contains explicit sexual dialogue during a restraint interrogation, with no age gate seen. Popularity 4: a Steam store page with a free trial/demo announced in October 2026 and publisher promotion, but no review scores or sales evidence found, so rating is left blank.",
+      "assessmentSources": [
+        "https://store.steampowered.com/app/3413490",
+        "https://github.com/lunaonlineplay/lunazhcn10903",
+        "https://webrpg.org/lunaonlineplay-lunazhcn10903/"
+      ],
+      "contentAdvisory": {
+        "nsfw": true,
+        "warnings": [
+          "sexual content",
+          "restraint and captivity",
+          "non-consensual sexualized situations",
+          "humiliation",
+          "simulated gambling"
+        ]
+      },
+      "developers": [
+        {
+          "name": "なますて工房"
+        }
+      ],
+      "editorial": {
+        "qualityFlags": [
+          "description-unverified"
+        ],
+        "reviewedAt": "2027-01-01",
+        "sources": [
+          "https://store.steampowered.com/app/3413490",
+          "https://github.com/lunaonlineplay/lunazhcn10903",
+          "https://webrpg.org/lunaonlineplay-lunazhcn10903/"
+        ],
+        "status": "draft"
+      },
+      "externalLinks": [
+        {
+          "label": "Steam — The (mis)adventures of Magical Girl Luna",
+          "type": "store",
+          "url": "https://store.steampowered.com/app/3413490"
+        },
+        {
+          "label": "Source repository (GitHub)",
+          "type": "source",
+          "url": "https://github.com/lunaonlineplay/lunazhcn10903"
+        }
+      ],
+      "instances": [
+        {
+          "id": "lunaonlineplay-lunazhcn10903",
+          "languages": [
+            "zh-Hans"
+          ],
+          "notes": "Simplified Chinese version Ver1.09.03; the source repository describes it as the official Chinese version in a third-party web port. Title screen, menus and opening dialogue are Simplified Chinese (some internal map/common-event names remain Japanese).",
+          "nsfw": true,
+          "title": "魔法少女露娜的劫难 Ver1.09.03",
+          "type": "internal"
+        }
+      ],
+      "introductions": {
+        "en": {
+          "editorialStatus": "draft",
+          "notes": "Japanese is the original title; English and Simplified Chinese titles are the official Steam localisations. This instance is the Simplified Chinese Ver1.09.03 web port.",
+          "overview": "The (mis)adventures of Magical Girl Luna is a story-driven RPG Maker MZ battle RPG by なますて工房, published on Steam by BOKIBOKI Games. In a world where magic and technology go hand in hand, Luna — a young but formidable magical girl raised by the powerful witch Solaire — sets out on an adventure that tests her idealism. Steam highlights dialogue-driven combat where learning about enemies reveals weaknesses, debriefing advice from Solaire after defeats, collectibles hidden across maps, using almost anything Luna picks up as a weapon, and a casino area with slot machines. This instance is the Simplified Chinese Ver1.09.03 build in a third-party web port; its deployed data contains 410 maps, 600 common events and roughly 14,592 common-event dialogue lines. Web playtest (2027-01-01): after clicking to activate, the Simplified Chinese title screen loaded, New Game offered normal and easy modes and opened with dialogue at her master's home before a cave interrogation scene, and movement later worked on an outdoor ruins map with no errors. Note that the game contains sexual content, restraint and non-consensual sexualized situations from early on.",
+          "summary": "A story-driven battle RPG about magical girl Luna, raised by the witch Solaire, whose adventure mixes dialogue-driven combat, collectibles and casino minigames."
+        },
+        "ja": {
+          "editorialStatus": "draft",
+          "notes": "日本語が原題で、英語・簡体字中国語タイトルはSteamの公式ローカライズ。このインスタンスは簡体字中国語版Ver1.09.03のウェブ移植。",
+          "overview": "『魔法少女ルナの災難』は、なますて工房開発、BOKIBOKI GamesがSteamで配信するストーリー重視のRPGツクールMZ製バトルRPGである。魔法とテクノロジーが共存する世界で、強大な魔女Solaireに育てられた若くも恐るべき魔法少女Lunaが、理想主義を試される冒険へ旅立つ。Steamでは、敵を知ることで弱点を突く会話重視の戦闘、敗北後にSolaireが助言する反省会、マップ各地の収集要素、拾ったものは何でも武器にできる仕組み、スロットのあるカジノなどが紹介されている。このインスタンスは簡体字中国語版Ver1.09.03の第三者ウェブ移植で、配信データはマップ410枚、コモンイベント600件、コモンイベント台詞約14,592行。実測（2027-01-01）：クリックで有効化後、簡体字中国語のタイトル画面が表示され、ニューゲームでは通常／簡単モードの選択後、師匠の家での会話から洞窟の尋問場面へ進み、後の屋外遺跡マップでは移動も正常でエラーはなかった。性的内容や拘束、非合意の性的状況が序盤から含まれる点に注意。",
+          "summary": "魔女Solaireに育てられた魔法少女Lunaの冒険を描く、会話重視の戦闘・収集要素・カジノを備えたストーリー重視バトルRPG。"
+        },
+        "zh-Hans": {
+          "editorialStatus": "draft",
+          "notes": "日文为原名，英文与简体中文标题为 Steam 官方本地化译名；本实例为简体中文 Ver1.09.03 的第三方网页移植版。",
+          "overview": "《魔法少女露娜的劫难》是由なますて工房开发、BOKIBOKI Games 在 Steam 发行的剧情向 RPG Maker MZ 战斗 RPG。在魔法与科技共存的世界里，由大魔法师索尔（Solaire）抚养长大的年轻魔法少女露娜踏上冒险，她天真浪漫的理想也将不断受到考验。Steam 介绍的特色包括：通过对话了解敌人弱点的战斗、败北后由索尔给出建议的复盘、散布在地图各处的收集要素、把捡到的任何东西当武器使用，以及带老虎机的赌场区域。本实例为简体中文 Ver1.09.03 的第三方网页移植版，部署数据含 410 张地图、600 个公共事件与约 14,592 行公共事件对白。实测（2027-01-01）：点击激活后进入简体中文标题画面，新游戏可选择普通/简单模式，开场为与师父的对话，随后转入洞窟审问场景，之后在户外遗迹地图移动正常、无报错。需注意本作从开场起即含性内容、束缚与非自愿的性化情境。",
+          "summary": "一款剧情向战斗 RPG：由大魔法师索尔抚养的魔法少女露娜踏上冒险，战斗重对话，并有收集要素与赌场小游戏。"
+        }
+      },
+      "media": {
+        "cover": "https://webrpg.org/lunaonlineplay-lunazhcn10903/cover.png"
+      },
+      "originalTitle": "魔法少女ルナの災難",
+      "popularity": 4,
+      "publishers": [
+        {
+          "name": "BOKIBOKI Games"
+        }
+      ],
+      "schemaVersion": 1,
+      "seo": {
+        "indexPolicy": "auto"
+      },
+      "slug": "the-misadventures-of-magical-girl-luna",
+      "taxonomy": {
+        "contentType": "full-game",
+        "genres": [
+          "rpg"
+        ],
+        "mechanics": [
+          "exploration",
+          "turn-based battles",
+          "collection",
+          "minigames"
+        ],
+        "themes": [
+          "fantasy"
+        ]
+      },
+      "translatedTitles": {
+        "en": "The (mis)adventures of Magical Girl Luna",
+        "zh-Hans": "魔法少女露娜的劫难"
+      }
     }
   }
 }
