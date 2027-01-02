@@ -18312,7 +18312,12 @@
     "sourceRepo": "gveit-255/kudasai-land-of-ashes-web",
     "sourceDefaultBranch": "main",
     "sourceHeadSha": "d57032e82f470ae48e7f221c30cb8c5829354bbe",
-    "processedHeadSha": "81ca0db6ec81e87dd44eb542833dd0d4f41b9762"
+    "processedHeadSha": "81ca0db6ec81e87dd44eb542833dd0d4f41b9762",
+    "meta": {
+      "playable": false,
+      "reviewedAt": "2027-01-02",
+      "reviewedSourceHeadSha": "d57032e82f470ae48e7f221c30cb8c5829354bbe"
+    }
   },
   {
     "id": "heronat-si28-test",
