@@ -44,7 +44,7 @@ async function workspace(t, list = [entry], fixture = {}) {
   const read = async (name) => JSON.parse(await fs.readFile(path.join(dir, name), "utf8"));
   const run = async (script, env = {}, nextFixture = fixture) => {
     await write("fixture.json", nextFixture);
-    const output = await exec(process.execPath, ["--import", preload, path.join(root, "scripts", script)], { cwd: dir, env: { ...process.env, WEBRPG_APP_TOKEN: "mock", WEBRPG_SEARCH_TOKEN: "mock", WEBRPG_FORK_TOKEN: "mock", DRY_RUN: "false", REPO_NAME: "Alice-game", TEST_FIXTURE: path.join(dir, "fixture.json"), TEST_SNAPSHOT: path.join(dir, "snapshot.json"), SEARCH_DELAY_SECONDS: "0", CREATE_DELAY_SECONDS: "0", RETRY_BASE_DELAY_SECONDS: "0", RETRY_MAX_DELAY_SECONDS: "0", ...env } });
+    const output = await exec(process.execPath, ["--import", preload, path.join(root, "scripts", script)], { cwd: dir, env: { ...process.env, WEBRPG_APP_TOKEN: "mock", WEBRPG_SEARCH_TOKEN: "mock", WEBRPG_FORK_TOKEN: "mock", DRY_RUN: "false", REPO_NAME: "Alice-game", TEST_FIXTURE: path.join(dir, "fixture.json"), TEST_SNAPSHOT: path.join(dir, "snapshot.json"), SEARCH_DELAY_SECONDS: "0", CREATE_DELAY_SECONDS: "0", GITHUB_API_RETRY_BASE_DELAY_MS: "0", RETRY_BASE_DELAY_SECONDS: "0", RETRY_MAX_DELAY_SECONDS: "0", ...env } });
     return { ...output, snapshot: await read("snapshot.json") };
   };
   return { dir, read, write, run };
@@ -304,12 +304,813 @@ test("aggregation processes fork failures even with an empty prepare plan", asyn
 
 test("ambiguous App permission and tree races use bounded transient retries", async (t) => {
   const w = await workspace(t, [entry]);
-  for (const [status,message,kind] of [[403,"Resource not accessible by integration","transient"],[422,"Tree SHA does not exist","transient"],[429,"Too Many Requests","transient"],[404,"Not Found","permanent"],[422,"Invalid payload","permanent"]]) {
+  for (const [status,message,kind] of [
+    [403,"Resource not accessible by integration","transient"],
+    [422,"Tree SHA does not exist","transient"],
+    [422,"Sorry, your request timed out.  It's likely that your input was too large to process.","transient"],
+    [429,"Too Many Requests","transient"],
+    [404,"Not Found","permanent"],
+    [422,"Invalid payload","permanent"],
+  ]) {
     await w.run("process-fork-repo.mjs", {}, {failRequest:"/repos/WebRPG-org/Alice-game",failRequestStatus:status,failRequestMessage:message});
     const result=(await fs.readdir(path.join(w.dir,"workflow-results"))).find(name=>name.endsWith(".json"));
     const data=await w.read("workflow-results/"+result);
     assert.equal(data.failureKind,kind,message);
   }
+});
+
+test("githubRequest retries transient 5xx and 422 timeout errors until a retry succeeds", async (t) => {
+  const files = gameFiles({ prepared: true });
+  for (const [status, message] of [
+    [502, "Server Error"],
+    [503, "Service Unavailable"],
+    [504, "Gateway Timeout"],
+    [422, "Sorry, your request timed out.  It's likely that your input was too large to process."],
+  ]) {
+    const w = await workspace(t, [entry]);
+    const { snapshot } = await w.run("process-fork-repo.mjs", {}, {
+      files,
+      failRequest: "/repos/WebRPG-org/Alice-game",
+      failRequestStatus: status,
+      failRequestMessage: message,
+      failRequestTimes: 2,
+    });
+    const data = await w.read("workflow-results/Alice-game.json");
+    assert.equal(data.status, "verified", `HTTP ${status} should recover after retries`);
+    const repoGets = snapshot.requests.filter((req) => req.method === "GET" && req.pathname === "/repos/WebRPG-org/Alice-game");
+    assert.equal(repoGets.length, 3, `HTTP ${status} should retry twice before succeeding`);
+  }
+});
+
+test("githubRequest bounds transient retries and does not retry permanent 422 errors", async (t) => {
+  const w = await workspace(t, [entry]);
+  const transientRun = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+  });
+  const transientResult = await w.read("workflow-results/Alice-game.json");
+  assert.equal(transientResult.status, "check_error");
+  assert.equal(transientResult.failureKind, "transient");
+  assert.equal(
+    transientRun.snapshot.requests.filter((req) => req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    3,
+  );
+
+  const permanentRun = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestStatus: 422,
+    failRequestMessage: "Invalid payload",
+  });
+  const permanentResult = await w.read("workflow-results/Alice-game.json");
+  assert.equal(permanentResult.status, "check_error");
+  assert.equal(permanentResult.failureKind, "permanent");
+  assert.equal(
+    permanentRun.snapshot.requests.filter((req) => req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    1,
+  );
+});
+
+test("reconciles executed DELETE with lost 504 response instead of replaying into 404", async (t) => {
+  const w = await workspace(t, [entry]);
+  const { snapshot } = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: { "README.md": "not an rpg maker game" },
+    repo: { fork: true, parent: { full_name: "Alice/game" } },
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "DELETE",
+    failRequestStatus: 504,
+    failRequestMessage: "Gateway Timeout",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const data = await w.read("workflow-results/Alice-game.json");
+  assert.equal(data.status, "invalid_structure", data.error);
+  assert.equal(data.deleted, true);
+  assert.ok(data.deletedAt);
+  const deletes = snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game");
+  assert.equal(deletes.length, 1, "should not blindly replay DELETE after remote state confirms deletion");
+  const deleteIdx = snapshot.requests.findIndex((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game");
+  const reconcileGets = snapshot.requests.slice(deleteIdx + 1).filter((req) => req.method === "GET" && req.pathname === "/repos/WebRPG-org/Alice-game");
+  assert.equal(reconcileGets.length, 1, "should verify repository state with GET after ambiguous DELETE");
+});
+
+test("fails closed on unexecuted ambiguous DELETE instead of replaying after GET", async (t) => {
+  const w = await workspace(t, [entry]);
+  const { snapshot } = await w.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2", GITHUB_API_RETRY_BASE_DELAY_MS: "20" }, {
+    files: { "README.md": "not an rpg maker game" },
+    repo: { fork: true, parent: { full_name: "Alice/game" } },
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "DELETE",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+  });
+  const data = await w.read("workflow-results/Alice-game.json");
+  assert.equal(data.status, "check_error");
+  assert.equal(data.failureKind, "transient");
+  const deletes = snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game");
+  assert.equal(deletes.length, 1, "ambiguous unexecuted DELETE must fail closed without replaying");
+  assert.deepEqual(snapshot.deletedRepos, []);
+});
+
+test("reconciles executed PATCH ref and POST pages with lost responses without blind replay", async (t) => {
+  const w1 = await workspace(t, [entry]);
+  const patchRun = await w1.run("process-fork-repo.mjs", {}, {
+    files: gameFiles(),
+    failRequest: "/git/refs/heads/main",
+    failRequestMethod: "PATCH",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const patchResult = await w1.read("workflow-results/Alice-game.json");
+  assert.equal(patchResult.status, "verified", patchResult.error);
+  assert.equal(
+    patchRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+    1,
+    "should reconcile updated branch ref without replaying PATCH",
+  );
+
+  const w2 = await workspace(t, [entry]);
+  const pagesRun = await w2.run("process-fork-repo.mjs", {}, {
+    files: gameFiles({ prepared: true }),
+    pages: false,
+    failRequest: "/pages",
+    failRequestMethod: "POST",
+    failRequestStatus: 504,
+    failRequestMessage: "Gateway Timeout",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const pagesResult = await w2.read("workflow-results/Alice-game.json");
+  assert.equal(pagesResult.status, "verified", pagesResult.error);
+  assert.equal(pagesResult.pagesEnabled, true);
+  assert.equal(
+    pagesRun.snapshot.requests.filter((req) => req.method === "POST" && req.pathname.endsWith("/pages")).length,
+    1,
+    "should reconcile enabled Pages via GET without replaying POST into 409",
+  );
+});
+
+test("retries explicitly idempotent POST /git/trees on HTTP 422 timeout", async (t) => {
+  const w = await workspace(t, [entry]);
+  const { snapshot } = await w.run("process-fork-repo.mjs", {}, {
+    files: gameFiles(),
+    failRequest: "/git/trees",
+    failRequestMethod: "POST",
+    failRequestStatus: 422,
+    failRequestMessage: "Sorry, your request timed out.  It's likely that your input was too large to process.",
+    failRequestTimes: 2,
+  });
+  const data = await w.read("workflow-results/Alice-game.json");
+  assert.equal(data.status, "verified", data.error);
+  const treePosts = snapshot.requests.filter((req) => req.method === "POST" && req.pathname.endsWith("/git/trees"));
+  assert.equal(treePosts.length, 3, "content-addressed POST /git/trees should retry twice before succeeding");
+});
+
+test("updateBranchRef with force=true fails closed on unapplied PATCH and reconciles thrown response", async (t) => {
+  const baseRepo = { id: 1001, fork: true, parent: { full_name: "Alice/game" } };
+  const upstreamRule = {
+    match: "/repos/Alice/game/git/ref/heads/main",
+    method: "GET",
+    responses: [{ status: 200, body: { object: { sha: "upstream-new-sha" } } }],
+    sticky: true,
+  };
+  const upstreamCommitRule = {
+    match: "/repos/WebRPG-org/Alice-game/git/commits/upstream-new-sha",
+    method: "GET",
+    responses: [{ status: 200, body: { tree: { sha: "tree" } } }],
+    sticky: true,
+  };
+
+  // Case 1: concurrent third SHA must stop without replaying force PATCH.
+  const wThird = await workspace(t, [entry]);
+  const thirdRun = await wThird.run("process-fork-repo.mjs", {}, {
+    files: gameFiles({ prepared: true }),
+    repo: baseRepo,
+    failRequest: "/git/refs/heads/main",
+    failRequestMethod: "PATCH",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+    apiResponses: [
+      upstreamRule,
+      {
+        match: "/repos/WebRPG-org/Alice-game/git/ref/heads/main",
+        method: "GET",
+        responses: [
+          { status: 200, body: { object: { sha: "head" } } },
+          { status: 200, body: { object: { sha: "concurrent-third-sha" } } },
+        ],
+      },
+    ],
+  });
+  const thirdResult = await wThird.read("workflow-results/Alice-game.json");
+  assert.equal(thirdResult.status, "check_error");
+  assert.equal(thirdResult.failureKind, "transient");
+  assert.equal(
+    thirdRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+    1,
+    "force=true PATCH must NOT replay when branch moved to a concurrent third SHA",
+  );
+
+  // Case 2: unapplied force PATCH still at original SHA must fail closed without sleeping/replaying.
+  const wUnapplied = await workspace(t, [entry]);
+  const unappliedRun = await wUnapplied.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2", GITHUB_API_RETRY_BASE_DELAY_MS: "20" }, {
+    files: gameFiles({ prepared: true }),
+    repo: baseRepo,
+    failRequest: "/git/refs/heads/main",
+    failRequestMethod: "PATCH",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+    apiResponses: [upstreamRule, upstreamCommitRule],
+  });
+  const unappliedResult = await wUnapplied.read("workflow-results/Alice-game.json");
+  assert.equal(unappliedResult.status, "check_error");
+  assert.equal(unappliedResult.failureKind, "transient");
+  assert.equal(
+    unappliedRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+    1,
+    "unapplied force=true PATCH must fail closed instead of replaying after GET",
+  );
+  assert.equal(unappliedRun.snapshot.head, "head");
+
+  // Case 3: executed force PATCH with thrown transport exception reconciles to target SHA without replay.
+  const wThrown = await workspace(t, [entry]);
+  const thrownRun = await wThrown.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: gameFiles({ prepared: true }),
+    repo: baseRepo,
+    failRequest: "/git/refs/heads/main",
+    failRequestMethod: "PATCH",
+    failRequestNetworkError: true,
+    failRequestMessage: "ECONNRESET",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+    apiResponses: [upstreamRule, upstreamCommitRule],
+  });
+  const thrownResult = await wThrown.read("workflow-results/Alice-game.json");
+  assert.equal(thrownResult.status, "verified", thrownResult.error);
+  assert.equal(
+    thrownRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+    1,
+    "executed force=true PATCH with thrown network error should reconcile via GET without replaying",
+  );
+});
+
+test("deleteForkRepository stops on recreated non-fork or different repo ID/source and reconciles thrown responses", async (t) => {
+  const originalRepo = { id: 1001, name: "Alice-game", html_url: "https://github.com/WebRPG-org/Alice-game", default_branch: "main", fork: true, parent: { full_name: "Alice/game" }, size: 10 };
+
+  // Case 1: recreated non-fork with different repo ID must NOT reissue DELETE.
+  const wNonFork = await workspace(t, [entry]);
+  const nonForkRun = await wNonFork.run("process-fork-repo.mjs", {}, {
+    files: { "README.md": "not an rpg maker game" },
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "DELETE",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+    apiResponses: [
+      {
+        exactPath: "/repos/WebRPG-org/Alice-game",
+        method: "GET",
+        responses: [
+          { status: 200, body: originalRepo },
+          { status: 200, body: { ...originalRepo, id: 9999, fork: false, parent: null } },
+        ],
+      },
+    ],
+  });
+  const nonForkResult = await wNonFork.read("workflow-results/Alice-game.json");
+  assert.equal(nonForkResult.status, "check_error");
+  assert.equal(
+    nonForkRun.snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    1,
+    "DELETE must NOT replay when GET returns a recreated non-fork / different repo ID",
+  );
+
+  // Case 2: recreated fork with different ID and different parent source must NOT reissue DELETE.
+  const wDiffSource = await workspace(t, [entry]);
+  const diffSourceRun = await wDiffSource.run("process-fork-repo.mjs", {}, {
+    files: { "README.md": "not an rpg maker game" },
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "DELETE",
+    failRequestStatus: 504,
+    failRequestMessage: "Gateway Timeout",
+    failRequestTimes: 1,
+    apiResponses: [
+      {
+        exactPath: "/repos/WebRPG-org/Alice-game",
+        method: "GET",
+        responses: [
+          { status: 200, body: originalRepo },
+          { status: 200, body: { ...originalRepo, id: 2002, fork: true, parent: { full_name: "Bob/other-game" } } },
+        ],
+      },
+    ],
+  });
+  const diffSourceResult = await wDiffSource.read("workflow-results/Alice-game.json");
+  assert.equal(diffSourceResult.status, "check_error");
+  assert.equal(
+    diffSourceRun.snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    1,
+    "DELETE must NOT replay when GET returns a different repo ID/source",
+  );
+
+  // Case 3: executed DELETE + thrown transport error reconciles via GET 404 without replay.
+  const wThrown = await workspace(t, [entry]);
+  const thrownRun = await wThrown.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: { "README.md": "not an rpg maker game" },
+    repo: { id: 1001, fork: true, parent: { full_name: "Alice/game" } },
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "DELETE",
+    failRequestNetworkError: true,
+    failRequestMessage: "socket hang up",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const thrownResult = await wThrown.read("workflow-results/Alice-game.json");
+  assert.equal(thrownResult.status, "invalid_structure", thrownResult.error);
+  assert.equal(thrownResult.deleted, true);
+  assert.equal(
+    thrownRun.snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game").length,
+    1,
+    "executed DELETE with thrown network error should reconcile via GET 404 without replaying",
+  );
+});
+
+test("reconciles executed PATCH and POST pages on thrown response-body/transport exceptions", async (t) => {
+  const wPatch = await workspace(t, [entry]);
+  const patchRun = await wPatch.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: gameFiles(),
+    failRequest: "/git/refs/heads/main",
+    failRequestMethod: "PATCH",
+    failRequestBodyError: true,
+    failRequestMessage: "aborted while reading body",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const patchResult = await wPatch.read("workflow-results/Alice-game.json");
+  assert.equal(patchResult.status, "verified", patchResult.error);
+  assert.equal(
+    patchRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+    1,
+    "executed PATCH with thrown response-body error should reconcile via GET without replaying",
+  );
+
+  const wPages = await workspace(t, [entry]);
+  const pagesRun = await wPages.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: gameFiles({ prepared: true }),
+    pages: false,
+    failRequest: "/pages",
+    failRequestMethod: "POST",
+    failRequestNetworkError: true,
+    failRequestMessage: "ECONNRESET",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const pagesResult = await wPages.read("workflow-results/Alice-game.json");
+  assert.equal(pagesResult.status, "verified", pagesResult.error);
+  assert.equal(pagesResult.pagesEnabled, true);
+  assert.equal(
+    pagesRun.snapshot.requests.filter((req) => req.method === "POST" && req.pathname.endsWith("/pages")).length,
+    1,
+    "executed POST /pages with thrown transport error should reconcile via GET without replaying",
+  );
+});
+
+test("Pages PUT fails closed on unapplied or divergent config and reconciles thrown response", async (t) => {
+  // Case 1: concurrent divergent Pages configuration must stop without replaying PUT.
+  const wDivergent = await workspace(t, [entry]);
+  const divergentRun = await wDivergent.run("process-fork-repo.mjs", {}, {
+    files: gameFiles({ prepared: true }),
+    pages: { source: { branch: "gh-pages", path: "/" } },
+    failRequest: "/pages",
+    failRequestMethod: "PUT",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+    apiResponses: [
+      {
+        match: "/repos/WebRPG-org/Alice-game/pages",
+        method: "GET",
+        responses: [
+          { status: 200, body: { source: { branch: "gh-pages", path: "/" } } },
+          { status: 200, body: { source: { branch: "docs-branch", path: "/docs" } } },
+        ],
+      },
+    ],
+  });
+  const divergentResult = await wDivergent.read("workflow-results/Alice-game.json");
+  assert.equal(divergentResult.status, "check_error");
+  assert.equal(
+    divergentRun.snapshot.requests.filter((req) => req.method === "PUT" && req.pathname.endsWith("/pages")).length,
+    1,
+    "PUT /pages must NOT replay when remote Pages config diverged to a third configuration",
+  );
+
+  // Case 2: unapplied PUT /pages still at original config must fail closed without sleeping/replaying.
+  const wUnapplied = await workspace(t, [entry]);
+  const unappliedRun = await wUnapplied.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2", GITHUB_API_RETRY_BASE_DELAY_MS: "20" }, {
+    files: gameFiles({ prepared: true }),
+    pages: { source: { branch: "gh-pages", path: "/" } },
+    failRequest: "/pages",
+    failRequestMethod: "PUT",
+    failRequestStatus: 502,
+    failRequestMessage: "Server Error",
+    failRequestTimes: 1,
+  });
+  const unappliedResult = await wUnapplied.read("workflow-results/Alice-game.json");
+  assert.equal(unappliedResult.status, "check_error");
+  assert.equal(unappliedResult.failureKind, "transient");
+  assert.equal(
+    unappliedRun.snapshot.requests.filter((req) => req.method === "PUT" && req.pathname.endsWith("/pages")).length,
+    1,
+    "unapplied PUT /pages must fail closed instead of replaying after GET",
+  );
+  assert.deepEqual(unappliedRun.snapshot.pages, { source: { branch: "gh-pages", path: "/" } });
+
+  // Case 3: executed PUT /pages + thrown transport exception reconciles via GET without replay.
+  const wThrown = await workspace(t, [entry]);
+  const thrownRun = await wThrown.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "0" }, {
+    files: gameFiles({ prepared: true }),
+    pages: { source: { branch: "gh-pages", path: "/" } },
+    failRequest: "/pages",
+    failRequestMethod: "PUT",
+    failRequestNetworkError: true,
+    failRequestMessage: "ETIMEDOUT",
+    failRequestTimes: 1,
+    failRequestAfterExecute: true,
+  });
+  const thrownResult = await wThrown.read("workflow-results/Alice-game.json");
+  assert.equal(thrownResult.status, "verified", thrownResult.error);
+  assert.equal(
+    thrownRun.snapshot.requests.filter((req) => req.method === "PUT" && req.pathname.endsWith("/pages")).length,
+    1,
+    "executed PUT /pages with thrown transport error should reconcile via GET without replaying",
+  );
+});
+
+test("ambiguous PATCH, DELETE, and Pages writes fail closed when concurrent state changes during backoff (HTTP and thrown failures)", async (t) => {
+  const backoffEnv = { GITHUB_API_MAX_RETRIES: "2", GITHUB_API_RETRY_BASE_DELAY_MS: "30" };
+  const failureModes = [
+    {
+      label: "HTTP 502",
+      fixture: { failRequestStatus: 502, failRequestMessage: "Bad Gateway" },
+    },
+    {
+      label: "thrown network error",
+      fixture: { failRequestNetworkError: true, failRequestMessage: "ECONNRESET" },
+    },
+    {
+      label: "thrown response-body error",
+      fixture: { failRequestBodyError: true, failRequestMessage: "aborted while reading body" },
+    },
+  ];
+
+  // 1. PATCH /git/refs/heads/main (both force=false and force=true):
+  //    PATCH(base) -> failure, GET(base) sees base, then concurrent writer advances ref during backoff.
+  for (const mode of failureModes) {
+    // 1a. Non-force PATCH (commitHtmlUpdates)
+    const wPatch = await workspace(t, [entry]);
+    const patchRun = await wPatch.run("process-fork-repo.mjs", backoffEnv, {
+      files: gameFiles(),
+      failRequest: "/git/refs/heads/main",
+      failRequestMethod: "PATCH",
+      failRequestTimes: 1,
+      ...mode.fixture,
+      concurrentMutation: {
+        exactPath: "/repos/WebRPG-org/Alice-game/git/ref/heads/main",
+        method: "GET",
+        onHit: 2, // 1st GET is initial read, 2nd GET is post-failure reconciliation read
+        setHead: "concurrent-newer-sha",
+      },
+    });
+    const patchResult = await wPatch.read("workflow-results/Alice-game.json");
+    assert.equal(patchResult.status, "check_error", `PATCH (force=false) ${mode.label}`);
+    assert.equal(patchResult.failureKind, "transient", `PATCH (force=false) ${mode.label}`);
+    assert.equal(
+      patchRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+      1,
+      `PATCH (force=false) ${mode.label} must not replay after stale GET`,
+    );
+    assert.equal(
+      patchRun.snapshot.head,
+      "concurrent-newer-sha",
+      `PATCH (force=false) ${mode.label} must not clobber ref advanced during backoff`,
+    );
+
+    // 1b. Force PATCH (resetForkToSource)
+    const wForce = await workspace(t, [entry]);
+    const forceRun = await wForce.run("process-fork-repo.mjs", backoffEnv, {
+      files: gameFiles({ prepared: true }),
+      repo: { id: 1001, fork: true, parent: { full_name: "Alice/game" } },
+      failRequest: "/git/refs/heads/main",
+      failRequestMethod: "PATCH",
+      failRequestTimes: 1,
+      ...mode.fixture,
+      apiResponses: [
+        {
+          match: "/repos/Alice/game/git/ref/heads/main",
+          method: "GET",
+          responses: [{ status: 200, body: { object: { sha: "upstream-new-sha" } } }],
+          sticky: true,
+        },
+        {
+          match: "/repos/WebRPG-org/Alice-game/git/commits/upstream-new-sha",
+          method: "GET",
+          responses: [{ status: 200, body: { tree: { sha: "tree" } } }],
+          sticky: true,
+        },
+      ],
+      concurrentMutation: {
+        exactPath: "/repos/WebRPG-org/Alice-game/git/ref/heads/main",
+        method: "GET",
+        onHit: 2,
+        setHead: "concurrent-newer-sha",
+      },
+    });
+    const forceResult = await wForce.read("workflow-results/Alice-game.json");
+    assert.equal(forceResult.status, "check_error", `PATCH (force=true) ${mode.label}`);
+    assert.equal(forceResult.failureKind, "transient", `PATCH (force=true) ${mode.label}`);
+    assert.equal(
+      forceRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname.includes("/git/refs/heads/main")).length,
+      1,
+      `PATCH (force=true) ${mode.label} must not replay after stale GET`,
+    );
+    assert.equal(
+      forceRun.snapshot.head,
+      "concurrent-newer-sha",
+      `PATCH (force=true) ${mode.label} must not clobber ref advanced during backoff`,
+    );
+
+    // 2. DELETE /repos/WebRPG-org/Alice-game:
+    //    DELETE -> failure, GET sees original repo id=1001, then repo is concurrently replaced during backoff.
+    const wDelete = await workspace(t, [entry]);
+    const deleteRun = await wDelete.run("process-fork-repo.mjs", backoffEnv, {
+      files: { "README.md": "not an rpg maker game" },
+      repo: { id: 1001, fork: true, parent: { full_name: "Alice/game" } },
+      failRequest: "/repos/WebRPG-org/Alice-game",
+      failRequestMethod: "DELETE",
+      failRequestTimes: 1,
+      ...mode.fixture,
+      concurrentMutation: {
+        exactPath: "/repos/WebRPG-org/Alice-game",
+        method: "GET",
+        onHit: 2,
+        setRepo: { id: 9999, fork: false, parent: null },
+      },
+    });
+    const deleteResult = await wDelete.read("workflow-results/Alice-game.json");
+    assert.equal(deleteResult.status, "check_error", `DELETE ${mode.label}`);
+    assert.equal(deleteResult.failureKind, "transient", `DELETE ${mode.label}`);
+    assert.equal(
+      deleteRun.snapshot.requests.filter((req) => req.method === "DELETE" && req.pathname === "/repos/WebRPG-org/Alice-game").length,
+      1,
+      `DELETE ${mode.label} must not replay after stale GET`,
+    );
+    assert.deepEqual(
+      deleteRun.snapshot.deletedRepos,
+      [],
+      `DELETE ${mode.label} must not delete a concurrently recreated repo`,
+    );
+    assert.equal(deleteRun.snapshot.repo.id, 9999);
+
+    // 3. PUT /pages:
+    //    PUT -> failure, GET sees original config, then concurrent writer updates Pages during backoff.
+    const wPagesPut = await workspace(t, [entry]);
+    const pagesPutRun = await wPagesPut.run("process-fork-repo.mjs", backoffEnv, {
+      files: gameFiles({ prepared: true }),
+      pages: { source: { branch: "gh-pages", path: "/" } },
+      failRequest: "/pages",
+      failRequestMethod: "PUT",
+      failRequestTimes: 1,
+      ...mode.fixture,
+      concurrentMutation: {
+        exactPath: "/repos/WebRPG-org/Alice-game/pages",
+        method: "GET",
+        onHit: 2,
+        setPages: { source: { branch: "docs-branch", path: "/docs" } },
+      },
+    });
+    const pagesPutResult = await wPagesPut.read("workflow-results/Alice-game.json");
+    assert.equal(pagesPutResult.status, "check_error", `PUT /pages ${mode.label}`);
+    assert.equal(pagesPutResult.failureKind, "transient", `PUT /pages ${mode.label}`);
+    assert.equal(
+      pagesPutRun.snapshot.requests.filter((req) => req.method === "PUT" && req.pathname.endsWith("/pages")).length,
+      1,
+      `PUT /pages ${mode.label} must not replay after stale GET`,
+    );
+    assert.deepEqual(
+      pagesPutRun.snapshot.pages,
+      { source: { branch: "docs-branch", path: "/docs" } },
+      `PUT /pages ${mode.label} must not clobber Pages config changed during backoff`,
+    );
+
+    // 4. POST /pages:
+    //    POST -> failure, GET sees 404, then concurrent writer enables Pages with different config during backoff.
+    const wPagesPost = await workspace(t, [entry]);
+    const pagesPostRun = await wPagesPost.run("process-fork-repo.mjs", backoffEnv, {
+      files: gameFiles({ prepared: true }),
+      pages: false,
+      failRequest: "/pages",
+      failRequestMethod: "POST",
+      failRequestTimes: 1,
+      ...mode.fixture,
+      concurrentMutation: {
+        exactPath: "/repos/WebRPG-org/Alice-game/pages",
+        method: "GET",
+        onHit: 2,
+        setPages: { source: { branch: "docs-branch", path: "/docs" } },
+      },
+    });
+    const pagesPostResult = await wPagesPost.read("workflow-results/Alice-game.json");
+    assert.equal(pagesPostResult.status, "check_error", `POST /pages ${mode.label}`);
+    assert.equal(pagesPostResult.failureKind, "transient", `POST /pages ${mode.label}`);
+    assert.equal(
+      pagesPostRun.snapshot.requests.filter((req) => req.method === "POST" && req.pathname.endsWith("/pages")).length,
+      1,
+      `POST /pages ${mode.label} must not replay after stale GET`,
+    );
+    assert.deepEqual(
+      pagesPostRun.snapshot.pages,
+      { source: { branch: "docs-branch", path: "/docs" } },
+      `POST /pages ${mode.label} must preserve Pages config concurrently created during backoff`,
+    );
+  }
+});
+
+test("inconclusive readback on renamed default branch preserves transient classification and visible catalog state", async (t) => {
+  const verifiedEntry = {
+    ...entry,
+    status: "verified",
+    pagesUrl: "https://webrpg.org/Alice-game/",
+    entryPath: "index.html",
+    cover: "https://webrpg.org/Alice-game/cover.png",
+    coverPath: "cover.png",
+    validationScore: 100,
+    totalSize: 1024,
+    dataSize: 512,
+    sourceHeadSha: "old-source-sha",
+  };
+  const modes = [
+    {
+      label: "HTTP 502",
+      patchResponse: { status: 502, message: "Bad Gateway" },
+      errorPattern: /GitHub API 502: Bad Gateway \(reconciliation inconclusive: observation returned HTTP 404\)/,
+    },
+    {
+      label: "transport reset",
+      patchResponse: { networkError: true, message: "simulated network error: ECONNRESET" },
+      errorPattern: /simulated network error: ECONNRESET \(reconciliation inconclusive: observation returned HTTP 404\)/,
+    },
+  ];
+
+  for (const mode of modes) {
+    // 1. PATCH with force=true (resetForkToSource) -> ambiguous failure, then GET old renamed ref -> 404.
+    const wForce = await workspace(t, [verifiedEntry]);
+    const forceRun = await wForce.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+      files: gameFiles({ prepared: true }),
+      repo: { default_branch: "master", fork: true, parent: { full_name: "Alice/game" } },
+      apiResponses: [
+        { exactPath: "/repos/Alice/game", method: "GET", responses: [{ status: 200, body: { default_branch: "main", size: 10 } }] },
+        { exactPath: "/repos/Alice/game/git/ref/heads/main", method: "GET", responses: [{ status: 200, body: { object: { sha: "source-head-sha" } } }] },
+        {
+          exactPath: "/repos/WebRPG-org/Alice-game/git/ref/heads/master",
+          method: "GET",
+          responses: [
+            { status: 200, body: { object: { sha: "head" } } },
+            { status: 404, message: "Not Found" },
+          ],
+          sticky: true,
+        },
+        {
+          exactPath: "/repos/WebRPG-org/Alice-game/git/refs/heads/master",
+          method: "PATCH",
+          responses: [mode.patchResponse],
+          sticky: true,
+        },
+      ],
+    });
+    const forceResult = await wForce.read("workflow-results/Alice-game.json");
+    assert.equal(forceResult.status, "check_error", `force=true ${mode.label}`);
+    assert.equal(forceResult.failureKind, "transient", `force=true ${mode.label} must stay transient`);
+    assert.match(forceResult.error, mode.errorPattern, `force=true ${mode.label} must preserve original error and safe observation diagnostic`);
+    const forcePatches = forceRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname === "/repos/WebRPG-org/Alice-game/git/refs/heads/master");
+    assert.equal(forcePatches.length, 1, `force=true ${mode.label} must not replay PATCH`);
+    assert.equal(forcePatches[0].body.force, true);
+    const forceRefGets = forceRun.snapshot.requests.filter((req) => req.method === "GET" && req.pathname === "/repos/WebRPG-org/Alice-game/git/ref/heads/master");
+    assert.equal(forceRefGets.length, 2, `force=true ${mode.label} should perform initial GET and single reconcile GET`);
+
+    // Cross-layer: update-list-from-results must preserve the verified visible catalog entry.
+    await wForce.run("update-list-from-results.mjs");
+    const updatedForce = (await wForce.read("list.json"))[0];
+    assert.equal(updatedForce.status, "verified", `force=true ${mode.label} must not retire valid fork`);
+    assert.equal(updatedForce.pagesUrl, verifiedEntry.pagesUrl);
+    assert.equal(updatedForce.cover, verifiedEntry.cover);
+    assert.equal(updatedForce.entryPath, verifiedEntry.entryPath);
+    assert.equal(updatedForce.validationScore, verifiedEntry.validationScore);
+    assert.equal(updatedForce.totalSize, verifiedEntry.totalSize);
+    assert.equal(updatedForce.dataSize, verifiedEntry.dataSize);
+    assert.equal(updatedForce.invalidReason, undefined);
+    assert.equal(updatedForce.consecutiveFailures, 1);
+    assert.match(updatedForce.lastCheckError, mode.errorPattern);
+
+    // 2. PATCH with force=false (commit update) -> ambiguous failure, then GET old renamed ref -> 404.
+    const wCommit = await workspace(t, [verifiedEntry]);
+    const commitRun = await wCommit.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "2" }, {
+      files: gameFiles(),
+      repo: { default_branch: "master" },
+      apiResponses: [
+        {
+          exactPath: "/repos/WebRPG-org/Alice-game/git/ref/heads/master",
+          method: "GET",
+          responses: [
+            { status: 200, body: { object: { sha: "head" } } },
+            { status: 404, message: "Not Found" },
+          ],
+          sticky: true,
+        },
+        {
+          exactPath: "/repos/WebRPG-org/Alice-game/git/refs/heads/master",
+          method: "PATCH",
+          responses: [mode.patchResponse],
+          sticky: true,
+        },
+      ],
+    });
+    const commitResult = await wCommit.read("workflow-results/Alice-game.json");
+    assert.equal(commitResult.status, "check_error", `force=false ${mode.label}`);
+    assert.equal(commitResult.failureKind, "transient", `force=false ${mode.label} must stay transient`);
+    assert.match(commitResult.error, mode.errorPattern);
+    const commitPatches = commitRun.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname === "/repos/WebRPG-org/Alice-game/git/refs/heads/master");
+    assert.equal(commitPatches.length, 1, `force=false ${mode.label} must not replay PATCH`);
+    assert.equal(commitPatches[0].body.force, false);
+
+    await wCommit.run("update-list-from-results.mjs");
+    const updatedCommit = (await wCommit.read("list.json"))[0];
+    assert.equal(updatedCommit.status, "verified", `force=false ${mode.label} must preserve visible catalog state`);
+    assert.equal(updatedCommit.pagesUrl, verifiedEntry.pagesUrl);
+    assert.equal(updatedCommit.invalidReason, undefined);
+    assert.equal(updatedCommit.consecutiveFailures, 1);
+  }
+
+  // 3. Observation throwing non-404 permanent-looking error (403) or transport error during reconcile
+  //    must also preserve the underlying ambiguous mutation error without replaying.
+  const wObs403 = await workspace(t, [verifiedEntry]);
+  const obs403Run = await wObs403.run("process-fork-repo.mjs", { GITHUB_API_MAX_RETRIES: "1" }, {
+    files: gameFiles(),
+    repo: { default_branch: "master" },
+    apiResponses: [
+      {
+        exactPath: "/repos/WebRPG-org/Alice-game/git/ref/heads/master",
+        method: "GET",
+        responses: [
+          { status: 200, body: { object: { sha: "head" } } },
+          { status: 403, message: "Forbidden: secret-detail-should-not-leak" },
+        ],
+        sticky: true,
+      },
+      {
+        exactPath: "/repos/WebRPG-org/Alice-game/git/refs/heads/master",
+        method: "PATCH",
+        responses: [{ status: 502, message: "Bad Gateway" }],
+        sticky: true,
+      },
+    ],
+  });
+  const obs403Result = await wObs403.read("workflow-results/Alice-game.json");
+  assert.equal(obs403Result.status, "check_error");
+  assert.equal(obs403Result.failureKind, "transient");
+  assert.match(obs403Result.error, /GitHub API 502: Bad Gateway \(reconciliation inconclusive: observation returned HTTP 403\)/);
+  assert.doesNotMatch(obs403Result.error, /secret-detail-should-not-leak/);
+  assert.equal(
+    obs403Run.snapshot.requests.filter((req) => req.method === "PATCH" && req.pathname === "/repos/WebRPG-org/Alice-game/git/refs/heads/master").length,
+    1,
+  );
+
+  // 4. Control: ordinary first-read real 404 still retires the entry as permanent/unavailable.
+  const wReal404 = await workspace(t, [verifiedEntry]);
+  await wReal404.run("process-fork-repo.mjs", {}, {
+    files: gameFiles(),
+    failRequest: "/repos/WebRPG-org/Alice-game",
+    failRequestMethod: "GET",
+    failRequestStatus: 404,
+    failRequestMessage: "Not Found",
+  });
+  const real404Result = await wReal404.read("workflow-results/Alice-game.json");
+  assert.equal(real404Result.status, "check_error");
+  assert.equal(real404Result.failureKind, "permanent");
+  await wReal404.run("update-list-from-results.mjs");
+  const retiredEntry = (await wReal404.read("list.json"))[0];
+  assert.equal(retiredEntry.status, "unavailable");
+  assert.equal(retiredEntry.pagesUrl, undefined);
+  assert.equal(retiredEntry.cover, undefined);
+  assert.equal(retiredEntry.validationScore, undefined);
+  assert.equal(retiredEntry.totalSize, undefined);
+  assert.equal(retiredEntry.dataSize, undefined);
+  assert.match(retiredEntry.invalidReason, /GitHub API 404/);
 });
 
 test("transient failures preserve verified links until the threshold", async (t) => {

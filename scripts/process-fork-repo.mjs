@@ -25,6 +25,9 @@ const maxHtmlFiles = parseNonNegativeInt(process.env.MAX_HTML_FILES || "500");
 const maxHtmlTotalBytes = parseNonNegativeInt(process.env.MAX_HTML_TOTAL_BYTES || "52428800");
 const verifyDeployment = parseBoolean(process.env.VERIFY_DEPLOYMENT, true);
 const reachabilityTimeoutMs = parsePositiveInt(process.env.REACHABILITY_TIMEOUT_MS || "15000");
+const githubMaxRetries = parseNonNegativeInt(process.env.GITHUB_API_MAX_RETRIES || "3");
+const githubRetryBaseDelayMs = parseNonNegativeInt(process.env.GITHUB_API_RETRY_BASE_DELAY_MS || "2000");
+const githubRetryMaxDelayMs = parseNonNegativeInt(process.env.GITHUB_API_RETRY_MAX_DELAY_MS || "15000");
 
 const CHALLENGE_MARKERS = [
   "just a moment",
@@ -33,6 +36,7 @@ const CHALLENGE_MARKERS = [
   "challenges.cloudflare.com",
   "cf-mitigated",
 ];
+const SAFE_RETRY_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 if (!token) {
   throw new Error("WEBRPG_APP_TOKEN or GITHUB_TOKEN is required.");
@@ -76,8 +80,8 @@ function classifyFailure(error) {
   }
 
   if (status === 422) {
-    // A ref race can be won on the next attempt; a rejected payload cannot.
-    return /not a fast forward|tree sha does not exist/i.test(error.message) ? "transient" : "permanent";
+    // A ref race or API timeout can succeed on the next attempt; a rejected payload cannot.
+    return /not a fast forward|tree sha does not exist|timed out/i.test(error.message) ? "transient" : "permanent";
   }
 
   return "transient";
@@ -153,10 +157,7 @@ async function run() {
     console.log(`[hidden] ${targetOrg}/${repoName} is manually hidden`);
     summary.push(`Status: \`hidden\``);
     if (!dryRun && deleteInvalidRepos && result.sourceRepo) {
-      await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`, {
-        method: "DELETE",
-        ok: [204],
-      });
+      await deleteForkRepository();
       result.deleted = true;
       result.deletedAt = new Date().toISOString();
       console.log(`[deleted] ${targetOrg}/${repoName}`);
@@ -303,10 +304,7 @@ async function run() {
     console.log(`[invalid] ${targetOrg}/${repoName}: ${detection.reason}`);
 
     if (!dryRun && deleteInvalidRepos && sourceRepo) {
-      await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`, {
-        method: "DELETE",
-        ok: [204],
-      });
+      await deleteForkRepository();
       result.deleted = true;
       result.deletedAt = new Date().toISOString();
       console.log(`[deleted] ${targetOrg}/${repoName}`);
@@ -766,6 +764,7 @@ async function flattenProjectToRoot(branch, headSha, tree, projectRoot) {
     method: "POST",
     body: { tree: rootEntries },
     ok: [201],
+    retryable: true,
   });
 
   // Create commit
@@ -777,13 +776,11 @@ async function flattenProjectToRoot(branch, headSha, tree, projectRoot) {
       parents: [headSha],
     },
     ok: [201],
+    retryable: true,
   });
 
   // Update ref
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`, {
-    method: "PATCH",
-    body: { sha: newCommit.sha, force: false },
-  });
+  await updateBranchRef(branch, newCommit.sha, { force: false });
 
   console.log(`[flatten] Done, new commit: ${newCommit.sha.slice(0, 8)}`);
   return { headSha: newCommit.sha };
@@ -823,12 +820,14 @@ async function createSubtree(prefix, entries) {
         method: "POST",
         body: { tree: chunk },
         ok: [201],
+        retryable: true,
       });
     } else {
       result = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/trees`, {
         method: "POST",
         body: { base_tree: result.sha, tree: chunk },
         ok: [201],
+        retryable: true,
       });
     }
   }
@@ -852,6 +851,7 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
         encoding: "base64",
       },
       ok: [201],
+      retryable: true,
     });
     treeEntries.push({
       path: filePath,
@@ -868,6 +868,7 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
       tree: treeEntries,
     },
     ok: [201],
+    retryable: true,
   });
   const newCommit = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/commits`, {
     method: "POST",
@@ -877,14 +878,9 @@ async function commitHtmlUpdates({ branch, baseCommitSha, baseTreeSha, updates }
       parents: [baseCommitSha],
     },
     ok: [201],
+    retryable: true,
   });
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`, {
-    method: "PATCH",
-    body: {
-      sha: newCommit.sha,
-      force: false,
-    },
-  });
+  await updateBranchRef(branch, newCommit.sha, { force: false });
 
   return { headSha: newCommit.sha };
 }
@@ -913,12 +909,13 @@ function injectScript(content, tag, needle) {
 }
 
 async function ensurePages(branch, sourcePath) {
-  const current = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+  const pagesPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`;
+  const current = await githubRequest(pagesPath, {
     ok: [200, 404],
   });
 
   if (current?.status === 404 || current === null) {
-    const created = await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+    const created = await githubRequest(pagesPath, {
       method: "POST",
       body: {
         source: {
@@ -927,6 +924,17 @@ async function ensurePages(branch, sourcePath) {
         },
       },
       ok: [201],
+      reconcile: async () => {
+        const latest = await githubRequest(pagesPath, { ok: [200, 404] });
+        if (latest?.status === 404) {
+          return { applied: false };
+        }
+        const latestSource = latest?.source || {};
+        if (latestSource.branch === branch && latestSource.path === sourcePath) {
+          return { applied: true, data: latest };
+        }
+        return { applied: false };
+      },
     });
     console.log(`[pages] enabled ${getPagesUrl()}`);
     return { pages: created, created: true };
@@ -938,7 +946,7 @@ async function ensurePages(branch, sourcePath) {
     return { pages: current, created: false };
   }
 
-  await githubRequest(`/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/pages`, {
+  await githubRequest(pagesPath, {
     method: "PUT",
     body: {
       source: {
@@ -947,51 +955,214 @@ async function ensurePages(branch, sourcePath) {
       },
     },
     ok: [204],
+    reconcile: async () => {
+      const latest = await githubRequest(pagesPath, { ok: [200, 404] });
+      if (latest?.status === 404) {
+        return { applied: false };
+      }
+      const latestSource = latest?.source || {};
+      if (latestSource.branch === branch && latestSource.path === sourcePath) {
+        return { applied: true, data: null };
+      }
+      return { applied: false };
+    },
   });
   console.log(`[pages] updated ${getPagesUrl()}`);
   return { pages: current, created: true };
 }
 
-async function resetForkToSource(branch, sourceHeadSha) {
-  await githubRequest(
-    `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodeGitRefPath(branch)}`,
-    {
-      method: "PATCH",
-      body: {
-        sha: sourceHeadSha,
-        force: true,
-      },
-      ok: [200],
+async function deleteForkRepository() {
+  const repoPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}`;
+  await githubRequest(repoPath, {
+    method: "DELETE",
+    ok: [204],
+    reconcile: async () => {
+      const current = await githubRequest(repoPath, { ok: [200, 404] });
+      if (current?.status === 404) {
+        return { applied: true, data: null };
+      }
+      return { applied: false };
     },
-  );
+  });
+}
+
+async function updateBranchRef(branch, targetSha, { force = false } = {}) {
+  const encodedBranch = encodeGitRefPath(branch);
+  const refPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/refs/heads/${encodedBranch}`;
+  const readRefPath = `/repos/${encodeURIComponent(targetOrg)}/${encodeURIComponent(repoName)}/git/ref/heads/${encodedBranch}`;
+  return githubRequest(refPath, {
+    method: "PATCH",
+    body: {
+      sha: targetSha,
+      force,
+    },
+    ok: [200],
+    reconcile: async () => {
+      const current = await githubRequest(readRefPath, { ok: [200, 404] });
+      if (current?.status === 404) {
+        return { applied: false, diagnostic: "observation returned HTTP 404" };
+      }
+      if (current?.object?.sha === targetSha) {
+        return { applied: true, data: current };
+      }
+      return { applied: false };
+    },
+  });
+}
+
+async function resetForkToSource(branch, sourceHeadSha) {
+  await updateBranchRef(branch, sourceHeadSha, { force: true });
+}
+
+function sanitizeDiagnostic(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+}
+
+function formatObservationDiagnostic(error) {
+  if (error instanceof GitHubApiError) {
+    return `observation returned HTTP ${error.status}`;
+  }
+  const name = error?.name && error.name !== "Error" ? `${error.name}: ` : "";
+  const detail = sanitizeDiagnostic(error?.message || String(error));
+  return detail ? `observation failed (${name}${detail})` : "observation failed";
+}
+
+async function runReconcile(reconcile, context) {
+  try {
+    const outcome = await reconcile(context);
+    if (outcome?.applied) {
+      return { applied: true, data: outcome.data, diagnostic: null };
+    }
+    return {
+      applied: false,
+      data: undefined,
+      diagnostic: outcome?.diagnostic ? sanitizeDiagnostic(outcome.diagnostic) : null,
+    };
+  } catch (observationError) {
+    return {
+      applied: false,
+      data: undefined,
+      diagnostic: formatObservationDiagnostic(observationError),
+    };
+  }
 }
 
 async function githubRequest(apiPath, options = {}) {
-  const response = await fetch(`${apiBase}${apiPath}`, {
-    method: options.method || "GET",
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "WebRPG-index/1.0",
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-
-  const text = await response.text();
-  const data = parseResponseBody(text);
+  const method = (options.method || "GET").toUpperCase();
   const ok = options.ok || [200];
+  const retryable = options.retryable ?? SAFE_RETRY_METHODS.has(method);
+  const reconcile = typeof options.reconcile === "function" ? options.reconcile : null;
 
-  if (ok.includes(response.status)) {
-    if (response.status === 404) {
-      return { status: 404 };
+  for (let attempt = 0; attempt <= githubMaxRetries; attempt += 1) {
+    let response;
+    let text;
+    try {
+      response = await fetch(`${apiBase}${apiPath}`, {
+        method,
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "WebRPG-index/1.0",
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      text = await response.text();
+    } catch (error) {
+      const errorMessage = error?.message || String(error);
+      if (reconcile) {
+        const outcome = await runReconcile(reconcile, { status: 0, message: errorMessage, error, attempt });
+        if (outcome.applied) {
+          console.log(`[github-reconcile] ${method} ${apiPath} threw (${errorMessage.slice(0, 80)}) but remote state confirms write succeeded`);
+          return outcome.data;
+        }
+        if (outcome.diagnostic) {
+          console.log(`[github-reconcile] ${method} ${apiPath} threw (${errorMessage.slice(0, 80)}) and verification was inconclusive (${outcome.diagnostic})`);
+          throw new Error(`${errorMessage} (reconciliation inconclusive: ${outcome.diagnostic})`, { cause: error });
+        }
+        throw error;
+      }
+
+      if (retryable && attempt < githubMaxRetries) {
+        const delayMs = getGitHubRetryDelayMs(null, attempt, githubRetryBaseDelayMs, githubRetryMaxDelayMs);
+        console.log(`[github-retry] ${method} ${apiPath} threw (${errorMessage.slice(0, 80)}); waiting ${delayMs}ms before retry ${attempt + 1}/${githubMaxRetries}`);
+        await sleep(delayMs);
+        continue;
+      }
+
+      throw error;
     }
-    return data;
+
+    const data = parseResponseBody(text);
+
+    if (ok.includes(response.status)) {
+      if (response.status === 404) {
+        return { status: 404 };
+      }
+      return data;
+    }
+
+    const message = data?.message || response.statusText || "";
+    const isAmbiguous = isRetryableGitHubResponse(response.status, message);
+
+    if (reconcile && isAmbiguous) {
+      const outcome = await runReconcile(reconcile, { status: response.status, message, attempt });
+      if (outcome.applied) {
+        console.log(`[github-reconcile] ${method} ${apiPath} returned HTTP ${response.status} but remote state confirms write succeeded`);
+        return outcome.data;
+      }
+      if (outcome.diagnostic) {
+        console.log(`[github-reconcile] ${method} ${apiPath} returned HTTP ${response.status} and verification was inconclusive (${outcome.diagnostic})`);
+        const detail = message
+          ? `${message} (reconciliation inconclusive: ${outcome.diagnostic})`
+          : `reconciliation inconclusive: ${outcome.diagnostic}`;
+        throw new GitHubApiError(response.status, detail);
+      }
+      throw new GitHubApiError(response.status, message);
+    }
+
+    if (retryable && attempt < githubMaxRetries && isAmbiguous) {
+      const delayMs = getGitHubRetryDelayMs(response, attempt, githubRetryBaseDelayMs, githubRetryMaxDelayMs);
+      console.log(`[github-retry] ${method} ${apiPath} failed with HTTP ${response.status} (${message.slice(0, 80)}); waiting ${delayMs}ms before retry ${attempt + 1}/${githubMaxRetries}`);
+      await sleep(delayMs);
+      continue;
+    }
+
+    throw new GitHubApiError(response.status, message);
+  }
+}
+
+function isRetryableGitHubResponse(status, message) {
+  if (status === 502 || status === 503 || status === 504) {
+    return true;
   }
 
-  const message = data?.message || response.statusText;
-  throw new GitHubApiError(response.status, message);
+  return status === 422 && /timed out/i.test(message || "");
+}
+
+function getGitHubRetryDelayMs(response, attempt, baseDelayMs, maxDelayMs) {
+  if (baseDelayMs === 0) {
+    return 0;
+  }
+
+  const retryAfterSeconds = Number.parseInt(response?.headers?.get?.("retry-after") || "", 10);
+  if (Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0) {
+    return Math.min(retryAfterSeconds * 1000, maxDelayMs);
+  }
+
+  return Math.min(baseDelayMs * (2 ** attempt), maxDelayMs);
+}
+
+function sleep(ms) {
+  if (ms <= 0) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => { setTimeout(resolve, ms); });
 }
 
 function shouldSkipPath(repoPath) {
