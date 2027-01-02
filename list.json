@@ -18289,6 +18289,19 @@
     "reachabilityDetail": "https://webrpg.org/wongcyrus-k8s-isekai/ served an RPG Maker entry point and its startup resources"
   },
   {
+    "id": "gveit-255-kudasai-land-of-ashes-web",
+    "title": "Kudasai: Land of Ashes",
+    "repo": "https://github.com/gveit-255/kudasai-land-of-ashes-web",
+    "owner": "gveit-255",
+    "name": "kudasai-land-of-ashes-web",
+    "engine": "RPG Maker MV",
+    "status": "indexed",
+    "discoveredAt": "2027-01-02T00:50:32.145Z",
+    "source": "github-code-search",
+    "sourcePath": "public/demo/index.html",
+    "plannedForkName": "gveit-255-kudasai-land-of-ashes-web"
+  },
+  {
     "id": "heronat-si28-test",
     "title": "L'Ombre de la Guerre",
     "repo": "https://github.com/heronat/SI28_Test",
